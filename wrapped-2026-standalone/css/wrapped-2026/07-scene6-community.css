@@ -1,0 +1,230 @@
+/* ==========================================================================
+   @module 07-scene6-community.css
+   @owns   Scene 6: "Birlikte Yarattığımız Mucize" (Dernek Geneli 2026)
+           Chromatic Evolution from Scene 5 Royal Velvet Sapphire ->
+           Bright Make-A-Wish Daytime Sky & Golden Sunrise Horizon
+           with Starry Turkey Constellation Silhouette + Mod A / Mod B support
+   ========================================================================== */
+
+.wr-s6 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Gradual world shift: opens from Royal Sapphire into bright Make-A-Wish sky & warm golden sunrise horizon */
+  background:
+    radial-gradient(ellipse 122% 50% at 50% 98%, rgba(255, 224, 128, 0.38) 0%, rgba(112, 210, 252, 0.34) 38%, transparent 74%),
+    radial-gradient(ellipse 104% 62% at 50% 34%, #007ad6 0%, #00469e 54%, #061d54 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 66px 24px 34px;
+}
+
+/* 60fps Starry Turkey Constellation & Unity Arcs Canvas */
+.wr-s6-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Soft Atmospheric Contrast Veil */
+.wr-s6-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(4, 18, 56, 0.42) 0%,
+      transparent 16%,
+      transparent 52%,
+      rgba(2, 24, 66, 0.56) 76%,
+      rgba(2, 16, 48, 0.84) 100%
+    );
+}
+
+/* Upper Sky Sanctuary Dedicated to the Starry Turkey Map */
+.wr-s6-map-space {
+  position: relative;
+  z-index: 3;
+  height: 36%;
+  min-height: 186px;
+  pointer-events: none;
+}
+
+/* Lower Community Totals & Unity Copy */
+.wr-s6-content {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.wr-s6-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffe89e;
+  text-shadow: 0 2px 14px rgba(0, 18, 54, 0.6);
+  animation: wrS6FadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+/* Hero Primary Community Stat (312 Gerçekleşen Dilek) */
+.wr-s6-hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  animation: wrS6FadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+}
+
+.wr-s6-big-num {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(74px, 20vw, 96px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  padding: 0 12px;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #ffffff 0%, #fff6d2 48%, #f8cb50 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 8px 24px rgba(0, 22, 68, 0.52))
+    drop-shadow(0 0 18px rgba(255, 226, 130, 0.3));
+}
+
+.wr-s6-big-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff6d8;
+  text-shadow: 0 2px 10px rgba(0, 18, 52, 0.5);
+}
+
+/* Two Supporting National Totals Side-by-Side */
+.wr-s6-stats-row {
+  width: 100%;
+  max-width: 326px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 4px;
+  animation: wrS6FadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.56s both;
+}
+
+.wr-s6-stat-card {
+  padding: 10px 10px 9px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 240, 192, 0.28);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgba(0, 20, 62, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.wr-s6-stat-val {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.05;
+  color: #fff9e4;
+  font-variant-numeric: tabular-nums;
+}
+
+.wr-s6-stat-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(226, 244, 255, 0.88);
+}
+
+/* Unity Editorial Copy (Adapts for Mod A Active vs Mod B Community-Only) */
+.wr-s6-headline {
+  margin: 6px 0 0;
+  max-width: 332px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(23px, 5.9vw, 27px);
+  font-weight: 700;
+  line-height: 1.24;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(0, 18, 52, 0.58);
+  animation: wrS6FadeUp 0.74s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
+}
+
+.wr-s6-headline em {
+  font-style: italic;
+  background: linear-gradient(120deg, #fff9dd 0%, #fbd66c 58%, #ffeaa6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wr-s6-sub {
+  margin: 0;
+  max-width: 306px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.54;
+  color: rgba(234, 246, 255, 0.9);
+  text-shadow: 0 2px 12px rgba(0, 16, 48, 0.45);
+  animation: wrS6FadeUp 0.74s cubic-bezier(0.22, 1, 0.36, 1) 1.02s both;
+}
+
+.wr-s6-modb-badge {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 224, 130, 0.16);
+  border: 1px solid rgba(255, 232, 158, 0.44);
+  color: #fff5cf;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  animation: wrS6FadeUp 0.72s ease 1.2s both;
+}
+
+@keyframes wrS6FadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-s6-eyebrow,
+  .wr-s6-hero-stat,
+  .wr-s6-stats-row,
+  .wr-s6-headline,
+  .wr-s6-sub,
+  .wr-s6-modb-badge {
+    animation: none !important;
+  }
+}

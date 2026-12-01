@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Make-A-Wish Wrapped 2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <link rel="stylesheet" href="../css/wrapped-2026/01-stage-shell.css?v=19" />
+  <link rel="stylesheet" href="../css/wrapped-2026/02-scene1-opening.css?v=16" />
+  <link rel="stylesheet" href="../css/wrapped-2026/03-scene2-taken.css?v=16" />
+  <link rel="stylesheet" href="../css/wrapped-2026/04-scene3-fulfilled.css?v=16" />
+  <link rel="stylesheet" href="../css/wrapped-2026/05-scene4-hours.css?v=16" />
+  <link rel="stylesheet" href="../css/wrapped-2026/06-scene5-archetype.css?v=16" />
+  <link rel="stylesheet" href="../css/wrapped-2026/07-scene6-community.css?v=16" />
+  <link rel="stylesheet" href="../css/wrapped-2026/08-scene7-share.css?v=27" />
+</head>
+<body data-scene="scene1">
+  <div class="wr-desktop-backdrop" aria-hidden="true">
+    <div class="wr-backdrop-world wr-backdrop-world--scene2"></div>
+    <div class="wr-backdrop-world wr-backdrop-world--scene3"></div>
+    <div class="wr-backdrop-world wr-backdrop-world--scene4"></div>
+    <div class="wr-backdrop-world wr-backdrop-world--scene5"></div>
+    <div class="wr-backdrop-world wr-backdrop-world--scene6"></div>
+    <div class="wr-backdrop-world wr-backdrop-world--scene7"></div>
+  </div>
+
+  <main class="wr-outer-stage">
+    <!-- Subtle External Presentation Controls (Outside the 9:16 Story Frame — Never in Exports) -->
+    <div class="wr-external-bar" aria-label="Önizleme Kontrolleri">
+      <div class="wr-ext-brand">
+        <span class="wr-ext-star">★</span>
+        <span>Make-A-Wish Wrapped 2026</span>
+      </div>
+      <div class="wr-ext-actions">
+        <button type="button" class="wr-ext-btn wr-ext-btn--icon" id="wrBtnPrev" title="Önceki Sahne (←)">
+          <i class="ph-bold ph-caret-left"></i>
+        </button>
+        <button type="button" class="wr-ext-btn wr-ext-btn--icon" id="wrBtnPause" title="Duraklat (Space)" aria-pressed="false">
+          <i class="ph-fill ph-pause"></i>
+        </button>
+        <button type="button" class="wr-ext-btn wr-ext-btn--icon" id="wrBtnNext" title="Sonraki Sahne (→)">
+          <i class="ph-bold ph-caret-right"></i>
+        </button>
+        <button type="button" class="wr-ext-btn" id="wrBtnReplay" title="Sahneyi Baştan Oynat (R)">
+          <i class="ph-bold ph-arrow-counter-clockwise"></i> Tekrar
+        </button>
+      </div>
+    </div>
+
+    <!-- True 9:16 Vertical Story Viewport -->
+    <section class="wr-phone-frame" id="wrPhoneFrame" aria-label="Make-A-Wish Wrapped 2026 Hikayesi">
+      <!-- Top Segmented Story Progress Bars -->
+      <div class="wr-progress-row" id="wrProgressRow" role="progressbar" aria-label="Hikaye İlerlemesi"></div>
+
+      <!-- Top Brand Micro-Header inside Story -->
+      <header class="wr-story-hud">
+        <div class="wr-hud-brand">
+          <span class="wr-hud-dot">★</span>
+          <span>MAKE-A-WISH TÜRKİYE</span>
+        </div>
+        <div class="wr-hud-right">
+          <span class="wr-hud-pause" id="wrHudPause" aria-live="polite">
+            <i class="ph-fill ph-pause"></i> Duraklatıldı
+          </span>
+          <span class="wr-hud-year">2026 WRAPPED</span>
+        </div>
+      </header>
+
+      <!-- Layered Active Scene Mount Root (Smooth Cross-Fade Between Worlds) -->
+      <div class="wr-scene-viewport" id="wrSceneViewport"></div>
+
+      <!-- Subtle Global Status Toast -->
+      <div class="wr-global-toast" id="wrGlobalToast" role="status" aria-live="polite"></div>
+
+      <!-- Full-Frame Golden Transition Flash Layer -->
+      <div class="wr-transition-flash" id="wrTransitionFlash" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="../js/wrapped-2026/00-wrapped-mock-data.js?v=29"></script>
+  <script src="../js/wrapped-2026/00b-wrapped-test-drawer.js?v=16"></script>
+  <script src="../js/wrapped-2026/01-scene1-opening.js?v=16"></script>
+  <script src="../js/wrapped-2026/02-scene2-taken.js?v=16"></script>
+  <script src="../js/wrapped-2026/03-scene3-fulfilled.js?v=16"></script>
+  <script src="../js/wrapped-2026/04-scene4-hours.js?v=16"></script>
+  <script src="../js/wrapped-2026/05-scene5-archetype.js?v=24"></script>
+  <script src="../js/wrapped-2026/06b-turkey-geo.js?v=16"></script>
+  <script src="../js/wrapped-2026/06-scene6-community.js?v=16"></script>
+  <script src="../js/wrapped-2026/07b-story-card-exporter.js?v=28"></script>
+  <script src="../js/wrapped-2026/07-scene7-share.js?v=28"></script>
+  <script src="../js/wrapped-2026/99-wrapped-engine.js?v=16"></script>
+</body>
+</html>

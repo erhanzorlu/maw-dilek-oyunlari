@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Make-A-Wish · Dernek Ritmi Kod Stüdyosu & Tarayıcı</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <link rel="stylesheet" href="../css/wrapped-2026/09-rhythm-studio.css?v=2" />
+</head>
+<body>
+  <main class="rs-wrap">
+    <header class="rs-header">
+      <div class="rs-brand">
+        <div class="rs-brand-star">★</div>
+        <div>
+          <h1>Dernek Ritmi · Kod Stüdyosu</h1>
+          <p>Make-A-Wish Wrapped 2026 için kişiye özel taranabilir ses dalgası kodu üretici &amp; canlı tarayıcı</p>
+        </div>
+      </div>
+
+      <nav class="rs-tabs" role="tablist" aria-label="Stüdyo Sekmeleri">
+        <button type="button" class="rs-tab is-active" data-rs-tab="generator">
+          <i class="ph-bold ph-waveform"></i> Kod Üretici
+        </button>
+        <button type="button" class="rs-tab" data-rs-tab="scanner">
+          <i class="ph-bold ph-camera"></i> Canlı Tarayıcı
+        </button>
+      </nav>
+    </header>
+
+    <!-- SEKME 1: RİTİM KODU ÜRETİCİ -->
+    <section class="rs-panel is-active" data-rs-panel="generator">
+      <div class="rs-gen-grid">
+        <!-- Sol: Gönüllü Listesi + Seçili Kişiyi Düzenle / Yeni Ekle -->
+        <aside class="rs-card">
+          <h2 class="rs-section-title">
+            <span>Gönüllü Listesi (<span id="rsPeopleCount">4</span>)</span>
+            <button type="button" class="rs-mini-btn" id="rsBtnNewMode">
+              <i class="ph-bold ph-plus"></i> Yeni Kişi
+            </button>
+          </h2>
+          <div class="rs-people-list" id="rsPeopleList"></div>
+
+          <form class="rs-form" id="rsPersonForm">
+            <h3 class="rs-section-title" style="margin-bottom:4px;">
+              <span id="rsFormTitle">Seçili Kişiyi Düzenle</span>
+              <span id="rsFormIdBadge" class="rs-person-id">#1042</span>
+            </h3>
+            <div class="rs-field">
+              <label for="rsInputName">Ad Soyad</label>
+              <input class="rs-input" id="rsInputName" type="text" placeholder="Örn: Selin Kaya" required maxlength="40" />
+            </div>
+            <div class="rs-row-2">
+              <div class="rs-field">
+                <label for="rsInputTaken">Dilek Alımı</label>
+                <input class="rs-input" id="rsInputTaken" type="number" min="0" max="250" value="0" />
+              </div>
+              <div class="rs-field">
+                <label for="rsInputFul">Gerçekleştirme</label>
+                <input class="rs-input" id="rsInputFul" type="number" min="0" max="50" value="0" />
+              </div>
+            </div>
+            <div class="rs-row-3">
+              <div class="rs-field">
+                <label for="rsInputEvents">Etkinlik</label>
+                <input class="rs-input" id="rsInputEvents" type="number" min="0" max="50" value="0" />
+              </div>
+              <div class="rs-field">
+                <label for="rsInputHospital">Hastane Ziy.</label>
+                <input class="rs-input" id="rsInputHospital" type="number" min="0" max="50" value="0" />
+              </div>
+              <div class="rs-field">
+                <label for="rsInputOffice">Ofis Desteği</label>
+                <input class="rs-input" id="rsInputOffice" type="number" min="0" max="100" value="0" />
+              </div>
+            </div>
+            <div class="rs-field">
+              <label for="rsInputUrl">Özel Hedef Link (Boş → Kişisel Wrapped)</label>
+              <input class="rs-input" id="rsInputUrl" type="url" placeholder="https://... (opsiyonel)" />
+            </div>
+            <div class="rs-form-actions">
+              <button type="submit" class="rs-btn rs-btn--gold" id="rsBtnSavePerson" style="flex:1; justify-content:center;">
+                <i class="ph-bold ph-check"></i> Değişiklikleri Kaydet
+              </button>
+              <button type="button" class="rs-btn rs-btn--danger" id="rsBtnDeletePerson" title="Seçili kişiyi sil">
+                <i class="ph-bold ph-trash"></i>
+              </button>
+            </div>
+            <button type="button" class="rs-btn rs-btn--sky" id="rsBtnExportJs" style="width:100%; justify-content:center;">
+              <i class="ph-bold ph-file-code"></i> volunteers-2026.js İndir (Vercel)
+            </button>
+          </form>
+        </aside>
+
+        <!-- Sağ: Baskıya Hazır Beyaz Zemin Siyah Ritim Kodu Önizleme -->
+        <div class="rs-card">
+          <h2 class="rs-section-title">
+            <span>Baskıya Hazır Dernek Ritmi (300 DPI)</span>
+            <span>25 İğne · CRC-8 + Onarma</span>
+          </h2>
+
+          <div class="rs-preview-paper">
+            <canvas class="rs-preview-canvas" id="rsPreviewCanvas"></canvas>
+          </div>
+
+          <div class="rs-preview-bar">
+            <div class="rs-field" style="flex:1; min-width:210px;">
+              <label for="rsCaptionInput">Alt Yazı</label>
+              <input class="rs-input" id="rsCaptionInput" type="text" value="Bu yılki dernek ritmin için okut" maxlength="48" />
+            </div>
+            <label class="rs-toggle" style="margin-top:16px;">
+              <input type="checkbox" id="rsShowNameCheck" />
+              <span>Baskı köşesinde isim göster</span>
+            </label>
+          </div>
+
+          <div class="rs-btn-group">
+            <button type="button" class="rs-btn rs-btn--gold" id="rsBtnPng">
+              <i class="ph-bold ph-download-simple"></i> PNG İndir (Baskı)
+            </button>
+            <button type="button" class="rs-btn" id="rsBtnSvg">
+              <i class="ph-bold ph-bezier-curve"></i> SVG İndir (Matbaa)
+            </button>
+            <button type="button" class="rs-btn rs-btn--sky" id="rsBtnSelfTest">
+              <i class="ph-bold ph-scan"></i> Optik Okuma Testi Yap
+            </button>
+            <a class="rs-btn" id="rsBtnOpenWrapped" href="./wrapped-2026-demo.html" target="_blank" rel="noopener">
+              <i class="ph-bold ph-sparkle"></i> Wrapped'ini Aç
+            </a>
+          </div>
+
+          <div class="rs-status-box" id="rsGenStatus"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 2: CANLI KAMERA & FOTOĞRAF TARAYICI -->
+    <section class="rs-panel" data-rs-panel="scanner">
+      <div class="rs-card rs-scan-shell">
+        <h2 class="rs-section-title">
+          <span>Dernek Ritmi Canlı Tarayıcı</span>
+          <span>Kamera + Fotoğraf Destekli</span>
+        </h2>
+
+        <div class="rs-viewport-wrap">
+          <video class="rs-video" id="rsVideo" muted playsinline></video>
+          <div class="rs-camera-placeholder" id="rsCamPlaceholder">
+            <i class="ph-duotone ph-camera"></i>
+            <div style="font-size:14px; font-weight:700;">Kamerayı başlat veya indirdiğin ritim görselini seç</div>
+            <div style="font-size:12px; color:rgba(206,228,255,0.72); max-width:360px;">
+              Ödülün veya ekranın üzerindeki siyah ritim dalgasını sarı çerçeve içine yatay olarak hizala.
+            </div>
+          </div>
+          <div class="rs-reticle-overlay">
+            <div class="rs-reticle-box" id="rsReticleBox">
+              <div class="rs-scan-beam"></div>
+            </div>
+            <div class="rs-reticle-hint">Siyah ritim dalgasını yatay olarak çerçeveye hizala</div>
+          </div>
+        </div>
+
+        <div class="rs-btn-group">
+          <button type="button" class="rs-btn rs-btn--gold" id="rsBtnStartCam">
+            <i class="ph-bold ph-camera"></i> Kamerayı Başlat
+          </button>
+          <button type="button" class="rs-btn" id="rsBtnStopCam" disabled>
+            <i class="ph-bold ph-stop"></i> Durdur
+          </button>
+          <label class="rs-btn rs-btn--sky" style="cursor:pointer;">
+            <i class="ph-bold ph-image"></i> Fotoğraf / PNG Yükle
+            <input type="file" id="rsPhotoInput" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <div class="rs-preview-bar" style="margin-top:12px;">
+          <label class="rs-toggle">
+            <input type="checkbox" id="rsAutoNavCheck" />
+            <span>Okuyunca otomatik o kişinin Wrapped'ine git</span>
+          </label>
+          <label class="rs-toggle">
+            <input type="checkbox" id="rsDebugCheck" />
+            <span>Tarayıcı Gözü (Teşhis)</span>
+          </label>
+        </div>
+
+        <div class="rs-status-box" id="rsScanStatus">
+          Test etmek için kamerayı başlatıp başka ekrandaki/kağıttaki kodu okutabilir veya <strong>Fotoğraf / PNG Yükle</strong> ile doğrudan doğrulayabilirsin.
+        </div>
+
+        <div class="rs-result-card" id="rsResultCard">
+          <div>
+            <div class="rs-result-name" id="rsResultName"></div>
+            <div class="rs-result-sub" id="rsResultSub"></div>
+          </div>
+          <a class="rs-btn rs-btn--gold" id="rsResultGoBtn" href="./wrapped-2026-demo.html">
+            <i class="ph-bold ph-arrow-right"></i> Wrapped'i Aç
+          </a>
+        </div>
+
+        <div class="rs-debug-wrap" id="rsDebugWrap">
+          <div style="font-size:11px; font-weight:700; color:#ffe38f; margin-bottom:6px;">
+            Tarayıcı Gözü — Siyah İğne Eşikleme &amp; 25 Çubuk Algılama
+          </div>
+          <canvas class="rs-debug-canvas" id="rsDebugCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/wrapped-2026/10-rhythm-codec.js?v=3"></script>
+  <script src="../js/wrapped-2026/11-rhythm-renderer.js?v=3"></script>
+  <script src="../js/wrapped-2026/12-rhythm-scanner.js?v=2"></script>
+  <script src="../js/wrapped-2026/13-rhythm-studio-app.js?v=2"></script>
+</body>
+</html>

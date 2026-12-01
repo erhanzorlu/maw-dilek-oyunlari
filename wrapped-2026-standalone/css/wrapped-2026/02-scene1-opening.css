@@ -1,0 +1,395 @@
+/* ==========================================================================
+   @module 02-scene1-opening.css
+   @owns   Scene 1: "Açılış Perdesi" — Hybrid Fikir 1 + Fikir 2
+           Shooting Golden Comet + 130+ Pixie Dust Canvas + Monumental 2026
+           Editorial Watermark Typography + Celestial 3D Gold Star Crest
+           + Tactile "✦ Yolculuğu Başlat" Golden Seal CTA
+   ========================================================================== */
+
+.wr-s1 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 100% 62% at 50% 18%, #003b96 0%, #001a4d 48%, #000a22 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 68px 26px 34px;
+}
+
+/* Full-Bleed 60fps Shooting Star & Pixie Dust Canvas */
+.wr-s1-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Subtle Soft Vignette & Fine Editorial Grain Depth */
+.wr-s1-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 34%, transparent 32%, rgba(0, 7, 24, 0.52) 100%),
+    linear-gradient(180deg, rgba(0, 10, 34, 0.35) 0%, transparent 24%, transparent 66%, rgba(0, 8, 28, 0.82) 100%);
+}
+
+/* Monumental Background "2026" Editorial Watermark Typography (Fikir 1) */
+.wr-s1-watermark {
+  position: absolute;
+  left: 50%;
+  top: 21%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  pointer-events: none;
+  padding: 0 18px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(114px, 29vw, 146px);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 251, 232, 0.96) 0%,
+    rgba(250, 218, 122, 0.82) 52%,
+    rgba(222, 166, 44, 0.52) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.6px rgba(255, 244, 198, 0.35);
+  filter: drop-shadow(0 8px 28px rgba(246, 204, 82, 0.32));
+  animation: wrS1WatermarkReveal 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+/* Center-Upper Celestial Emblem Area (Astrolabe + 3D Faceted Golden Star) */
+.wr-s1-celestial {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 76px;
+}
+
+.wr-s1-crest {
+  position: relative;
+  width: 164px;
+  height: 164px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s ease-out;
+}
+
+/* Warm Golden Corona behind the Star */
+.wr-s1-corona {
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 231, 146, 0.46) 0%,
+    rgba(240, 195, 75, 0.18) 38%,
+    rgba(0, 169, 224, 0.1) 60%,
+    transparent 74%
+  );
+  filter: blur(8px);
+  animation:
+    wrS1CrestFade 0.9s ease 0.72s both,
+    wrS1CoronaBreath 3.2s ease-in-out 1.4s infinite alternate;
+}
+
+/* 3-Layer Fine Golden Celestial Astrolabe Rings */
+.wr-s1-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.wr-s1-ring--outer {
+  inset: 0;
+  border: 1px dashed rgba(255, 232, 158, 0.38);
+  animation:
+    wrS1CrestFade 0.8s ease 0.8s both,
+    wrS1SpinCW 28s linear infinite;
+}
+
+.wr-s1-ring--outer::before,
+.wr-s1-ring--outer::after {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: #fff0b8;
+  text-shadow: 0 0 10px rgba(255, 224, 128, 0.95);
+}
+
+.wr-s1-ring--outer::before { top: -6px; }
+.wr-s1-ring--outer::after { bottom: -6px; }
+
+.wr-s1-ring--mid {
+  inset: 18px;
+  border: 1px solid rgba(154, 218, 255, 0.26);
+  animation:
+    wrS1CrestFade 0.8s ease 0.88s both,
+    wrS1SpinCCW 20s linear infinite;
+}
+
+.wr-s1-ring--mid::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8fdcff;
+  box-shadow: 0 0 10px #8fdcff;
+}
+
+.wr-s1-ring--inner {
+  inset: 36px;
+  border: 1px solid rgba(255, 232, 158, 0.42);
+  animation: wrS1CrestFade 0.8s ease 0.94s both;
+}
+
+/* Sculpted 10-Facet 3D Metallic Golden Make-A-Wish Star */
+.wr-s1-star-svg {
+  position: relative;
+  z-index: 3;
+  width: 86px;
+  height: 86px;
+  filter:
+    drop-shadow(0 0 24px rgba(255, 214, 92, 0.72))
+    drop-shadow(0 12px 24px rgba(0, 8, 30, 0.6));
+  animation:
+    wrS1StarBloom 0.95s cubic-bezier(0.22, 1.34, 0.36, 1) 0.76s both,
+    wrS1StarFloat 4.2s ease-in-out 1.8s infinite alternate;
+}
+
+/* Bottom Editorial Storytelling Typography & Tactile Golden CTA */
+.wr-s1-copy {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding-bottom: 4px;
+}
+
+.wr-s1-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fce28b;
+  text-shadow: 0 0 14px rgba(252, 226, 139, 0.4);
+  animation: wrS1FadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.02s both;
+}
+
+.wr-s1-headline {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(29px, 7.2vw, 35px);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  text-shadow: 0 4px 24px rgba(0, 10, 38, 0.72);
+  animation: wrS1FadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1.18s both;
+}
+
+.wr-s1-headline em {
+  font-style: italic;
+  background: linear-gradient(120deg, #fff6cf 0%, #f5c84c 52%, #ffe99e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wr-s1-sub {
+  margin: 0;
+  max-width: 310px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.58;
+  color: rgba(224, 238, 255, 0.86);
+  animation: wrS1FadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1.34s both;
+}
+
+/* Tactile Golden "✦ Yolculuğu Başlat" Seal CTA */
+.wr-s1-cta-wrap {
+  margin-top: 10px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: wrS1FadeUp 0.74s cubic-bezier(0.22, 1, 0.36, 1) 1.52s both;
+}
+
+.wr-s1-cta {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 245, 204, 0.78);
+  background: linear-gradient(135deg, #fbe088 0%, #e6b235 48%, #c78b12 100%);
+  color: #00143b;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 14px 30px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-shadow:
+    0 12px 32px rgba(212, 155, 30, 0.36),
+    0 0 0 5px rgba(246, 212, 108, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.65) inset;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.18s ease;
+}
+
+.wr-s1-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.62) 50%, transparent 80%);
+  animation: wrS1CtaSheen 3.6s ease-in-out 2.2s infinite;
+}
+
+.wr-s1-cta:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.05);
+  box-shadow:
+    0 16px 38px rgba(230, 178, 53, 0.48),
+    0 0 0 7px rgba(246, 212, 108, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.75) inset;
+}
+
+.wr-s1-cta:active {
+  transform: scale(0.97);
+}
+
+.wr-s1-hint {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(196, 220, 255, 0.56);
+  letter-spacing: 0.03em;
+}
+
+/* Status Pill Shown Temporarily Until Scene 2 Is Built */
+.wr-s1-next-toast {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 22px;
+  z-index: 35;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(0, 22, 64, 0.92);
+  border: 1px solid rgba(252, 226, 139, 0.45);
+  backdrop-filter: blur(12px);
+  color: #fff6d6;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 16px 36px rgba(0, 8, 28, 0.55);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.wr-s1-next-toast.is-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Keyframes */
+@keyframes wrS1WatermarkReveal {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -44%) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes wrS1CrestFade {
+  from { opacity: 0; transform: scale(0.75); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes wrS1StarBloom {
+  0% { opacity: 0; transform: scale(0.18) rotate(-36deg); }
+  64% { opacity: 1; transform: scale(1.1) rotate(5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes wrS1StarFloat {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-6px); }
+}
+
+@keyframes wrS1CoronaBreath {
+  from { transform: scale(0.92); opacity: 0.78; }
+  to { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes wrS1SpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wrS1SpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes wrS1FadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wrS1CtaSheen {
+  0%, 72% { left: -110%; }
+  100% { left: 145%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-s1-watermark,
+  .wr-s1-corona,
+  .wr-s1-ring,
+  .wr-s1-star-svg,
+  .wr-s1-eyebrow,
+  .wr-s1-headline,
+  .wr-s1-sub,
+  .wr-s1-cta-wrap,
+  .wr-s1-cta::after {
+    animation: none !important;
+  }
+}

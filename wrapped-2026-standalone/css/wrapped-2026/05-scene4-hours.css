@@ -1,0 +1,245 @@
+/* ==========================================================================
+   @module 05-scene4-hours.css
+   @owns   Scene 4: "Altın Yıldız Tozu Kum Saati" (Hediye Ettiğin Zaman)
+           Chromatic Evolution from Scene 3 Twilight Indigo + Amber ->
+           Warm Sunset Plum-Indigo & Golden Hourglass Amber
+   ========================================================================== */
+
+.wr-s4 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Gradual world shift: Scene 3's twilight amber warms into golden sunset plum & deep dusk indigo */
+  background:
+    radial-gradient(ellipse 118% 52% at 50% 96%, rgba(248, 178, 76, 0.38) 0%, rgba(196, 94, 58, 0.28) 38%, transparent 74%),
+    radial-gradient(ellipse 96% 58% at 50% 34%, #472852 0%, #241c49 52%, #111334 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 66px 26px 34px;
+}
+
+/* Full-Bleed 60fps Sculpted Golden Hourglass & Flowing Stardust Canvas */
+.wr-s4-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Soft Warm Sunset Scrim for Effortless Contrast */
+.wr-s4-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(14, 12, 38, 0.4) 0%,
+      transparent 18%,
+      transparent 54%,
+      rgba(22, 12, 32, 0.56) 76%,
+      rgba(16, 8, 24, 0.86) 100%
+    );
+}
+
+/* Upper Sanctuary Dedicated Exclusively to the Sculpted Hourglass */
+.wr-s4-hourglass-space {
+  position: relative;
+  z-index: 3;
+  height: 41%;
+  min-height: 215px;
+  pointer-events: none;
+}
+
+/* Lower Hero Stat + Breakdown + Dynamic Human-Scale Storytelling */
+.wr-s4-content {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.wr-s4-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffd98a;
+  text-shadow: 0 2px 14px rgba(24, 10, 26, 0.65);
+  animation: wrS4FadeUp 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.wr-s4-stat-row {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  padding: 2px 14px;
+  animation: wrS4FadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+}
+
+.wr-s4-stat-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 210px;
+  height: 110px;
+  transform: translate(-50%, -50%) scale(0.86);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 222, 134, 0.34) 0%,
+    rgba(232, 138, 66, 0.16) 52%,
+    transparent 76%
+  );
+  filter: blur(14px);
+  opacity: 0.75;
+  pointer-events: none;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+}
+
+.wr-s4-stat-row.is-landed .wr-s4-stat-glow {
+  transform: translate(-50%, -50%) scale(1.16);
+  opacity: 1;
+}
+
+.wr-s4-number {
+  position: relative;
+  z-index: 2;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(78px, 21vw, 102px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  padding-right: 6px;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fffdf5 0%, #ffe8a8 48%, #f0ad38 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(28, 10, 24, 0.56));
+  transition: transform 0.42s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.wr-s4-stat-row.is-landed .wr-s4-number {
+  transform: scale(1.04);
+}
+
+.wr-s4-unit {
+  position: relative;
+  z-index: 2;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(26px, 6.4vw, 32px);
+  color: #ffe3a0;
+  text-shadow: 0 4px 16px rgba(24, 10, 26, 0.55);
+}
+
+/* Crisp Two-Part Formula Breakdown Pills */
+.wr-s4-breakdown {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2px;
+  animation: wrS4FadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both;
+}
+
+.wr-s4-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff6e4;
+  background: rgba(255, 224, 160, 0.12);
+  border: 1px solid rgba(255, 214, 134, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.wr-s4-chip--sky {
+  background: rgba(114, 206, 255, 0.14);
+  border-color: rgba(142, 218, 255, 0.3);
+  color: #e6f7ff;
+}
+
+.wr-s4-chip i,
+.wr-s4-chip span {
+  color: #ffd875;
+}
+
+.wr-s4-chip--sky span {
+  color: #8ee0ff;
+}
+
+/* Dynamic Human-Scale Editorial Storytelling (Fikir 3) */
+.wr-s4-headline {
+  margin: 6px 0 0;
+  max-width: 334px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(23px, 5.8vw, 27px);
+  font-weight: 700;
+  line-height: 1.26;
+  color: #fffaf2;
+  text-shadow: 0 4px 22px rgba(18, 8, 24, 0.72);
+  animation: wrS4FadeUp 0.76s cubic-bezier(0.22, 1, 0.36, 1) 0.84s both;
+}
+
+.wr-s4-headline em {
+  font-style: italic;
+  background: linear-gradient(120deg, #fff5d4 0%, #ffc75f 56%, #ffe59e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wr-s4-sub {
+  margin: 0;
+  max-width: 304px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.54;
+  color: rgba(255, 236, 210, 0.86);
+  text-shadow: 0 2px 12px rgba(18, 8, 22, 0.56);
+  animation: wrS4FadeUp 0.76s cubic-bezier(0.22, 1, 0.36, 1) 1.08s both;
+}
+
+@keyframes wrS4FadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-s4-eyebrow,
+  .wr-s4-stat-row,
+  .wr-s4-breakdown,
+  .wr-s4-headline,
+  .wr-s4-sub {
+    animation: none !important;
+  }
+}

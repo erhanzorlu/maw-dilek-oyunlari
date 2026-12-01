@@ -1,0 +1,142 @@
+/* ==========================================================================
+   @module 04-scene3-fulfilled.css
+   @owns   Scene 3: "Altın Dilek Fenerleri" (Dilek Gerçekleştirme)
+           Chromatic Evolution from Scene 2 Dawn Cerulean ->
+           Disney Tangled Twilight Indigo & Warm Golden Lantern Glow
+           (Zero giant plain number — exact N floating sculpted lanterns!)
+   ========================================================================== */
+
+.wr-s3 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Gradual world shift: Scene 2's cerulean softens into twilight indigo & warm candlelit amber horizon */
+  background:
+    radial-gradient(ellipse 115% 48% at 50% 94%, rgba(255, 186, 74, 0.32) 0%, rgba(204, 108, 38, 0.24) 38%, transparent 74%),
+    radial-gradient(ellipse 92% 54% at 50% 42%, #1d356b 0%, #10204c 54%, #081230 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 68px 26px 36px;
+}
+
+/* Full-Bleed 60fps Volumetric Golden Lanterns & Embers Canvas */
+.wr-s3-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Soft Warm Twilight Horizon Scrim so Lower Editorial Copy Stays Effortlessly Legible */
+.wr-s3-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(6, 14, 38, 0.42) 0%,
+      transparent 18%,
+      transparent 58%,
+      rgba(12, 14, 34, 0.62) 78%,
+      rgba(10, 10, 26, 0.88) 100%
+    );
+}
+
+/* Poetic Editorial Copy Docked Gracefully Below the Lantern Sky */
+.wr-s3-copy {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.wr-s3-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #ffd982;
+  text-shadow: 0 2px 14px rgba(18, 10, 24, 0.68);
+  animation: wrS3FadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+
+.wr-s3-headline {
+  margin: 0;
+  max-width: 334px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(27px, 6.8vw, 33px);
+  font-weight: 700;
+  line-height: 1.22;
+  color: #fffaf0;
+  text-shadow: 0 4px 24px rgba(12, 8, 22, 0.72);
+  animation: wrS3FadeUp 0.76s cubic-bezier(0.22, 1, 0.36, 1) 0.82s both;
+}
+
+.wr-s3-headline em {
+  font-style: italic;
+  background: linear-gradient(120deg, #fff5cf 0%, #ffc857 52%, #ffe399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wr-s3-sub {
+  margin: 0;
+  max-width: 306px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.56;
+  color: rgba(255, 240, 214, 0.88);
+  text-shadow: 0 2px 12px rgba(14, 8, 22, 0.56);
+  animation: wrS3FadeUp 0.76s cubic-bezier(0.22, 1, 0.36, 1) 1.06s both;
+}
+
+.wr-s3-whisper {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 220, 142, 0.76);
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(255, 200, 92, 0.1);
+  border: 1px solid rgba(255, 218, 132, 0.24);
+  backdrop-filter: blur(8px);
+  animation: wrS3FadeUp 0.72s ease 1.38s both;
+}
+
+@keyframes wrS3FadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-s3-eyebrow,
+  .wr-s3-headline,
+  .wr-s3-sub,
+  .wr-s3-whisper {
+    animation: none !important;
+  }
+}
