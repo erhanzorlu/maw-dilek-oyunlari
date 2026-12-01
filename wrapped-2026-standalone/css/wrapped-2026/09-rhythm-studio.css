@@ -473,6 +473,16 @@ body {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.rs-reticle-box.is-seeing {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 999px rgba(1, 8, 24, 0.50), 0 0 22px rgba(251, 191, 36, 0.45);
+}
+
+.rs-reticle-box.is-locking {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 999px rgba(1, 14, 28, 0.54), 0 0 24px rgba(56, 189, 248, 0.6);
+}
+
 .rs-reticle-box.is-locked {
   border-color: #34d399;
   box-shadow: 0 0 0 999px rgba(1, 24, 18, 0.56), 0 0 28px rgba(52, 211, 153, 0.7);

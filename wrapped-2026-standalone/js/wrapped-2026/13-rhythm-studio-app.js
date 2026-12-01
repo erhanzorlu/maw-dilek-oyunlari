@@ -180,6 +180,7 @@
     var videoEl = document.getElementById("rsVideo");
     var camPlaceholder = document.getElementById("rsCamPlaceholder");
     var reticleBox = document.getElementById("rsReticleBox");
+    var reticleHint = document.getElementById("rsReticleHint");
     var btnStartCam = document.getElementById("rsBtnStartCam");
     var btnStopCam = document.getElementById("rsBtnStopCam");
     var photoInput = document.getElementById("rsPhotoInput");
@@ -420,25 +421,39 @@
     }
 
     // Scanner handling
+    function setReticleUi(state, text) {
+      if (reticleBox) {
+        reticleBox.classList.toggle("is-seeing", state === "seeing");
+        reticleBox.classList.toggle("is-locking", state === "locking");
+        reticleBox.classList.toggle("is-locked", state === "locked");
+      }
+      if (reticleHint && text) {
+        reticleHint.textContent = text;
+      }
+    }
+
     function handleDecoded(decoded, sourceLabel) {
       if (autoRedirectTimer) {
         clearTimeout(autoRedirectTimer);
         autoRedirectTimer = null;
       }
 
-      if (reticleBox) {
-        reticleBox.classList.add("is-locked");
-        setTimeout(function () { reticleBox.classList.remove("is-locked"); }, 1200);
+      if (navigator.vibrate) {
+        try { navigator.vibrate(55); } catch (_) {}
       }
 
       var person = findById(decoded.id);
       if (!person) {
+        setReticleUi("seeing", "Kod #" + decoded.id + " okundu (bu cihazda kayıtlı değil)");
         scanStatus.className = "rs-status-box is-err";
         scanStatus.innerHTML =
-          "Kod okundu (<strong>#" + decoded.id + "</strong>) ancak bu test listesinde kayıtlı kişi bulunamadı.";
+          "Kod okundu (<strong>#" + decoded.id + "</strong>) ancak bu cihazdaki listede kayıtlı kişi bulunamadı. " +
+          "(Demo için <strong>#1042</strong>, <strong>#2084</strong>, <strong>#3195</strong> veya <strong>#4210</strong> kullanabilirsin.)";
         if (resultCard) resultCard.classList.remove("is-show");
         return;
       }
+
+      setReticleUi("locked", "✓ " + person.fullName + " okundu!");
 
       var targetUrl = buildTargetUrl(person);
       var flipTxt = decoded.flipped ? " · 180° ters çevrildi" : "";
@@ -460,9 +475,14 @@
 
       if (autoNavCheck && autoNavCheck.checked) {
         stopCameraUi();
+        setReticleUi("locked", "✓ " + person.fullName + " açılıyor…");
         autoRedirectTimer = setTimeout(function () {
           global.location.href = targetUrl;
-        }, 900);
+        }, 700);
+      } else {
+        setTimeout(function () {
+          if (reticleBox) reticleBox.classList.remove("is-locked");
+        }, 1200);
       }
     }
 
@@ -471,11 +491,24 @@
       if (camPlaceholder) camPlaceholder.classList.remove("is-hidden");
       if (btnStartCam) btnStartCam.disabled = false;
       if (btnStopCam) btnStopCam.disabled = true;
+      setReticleUi("idle", "Siyah ritim dalgasını yatay olarak çerçeveye hizala");
     }
 
     cameraCtrl = global.WrappedRhythmScanner.createCameraScanner(videoEl, {
+      reticleEl: reticleBox,
       requiredStreak: 2,
       getDebugCanvas: function () { return (debugCheck && debugCheck.checked) ? debugCanvas : null; },
+      onStatus: function (state) {
+        if (state === "locking") {
+          setReticleUi("locking", "Kilitleniyor… Sabit tut");
+        } else if (state === "seeing") {
+          setReticleUi("seeing", "Dalga görüldü · Sabit tut…");
+        } else if (state === "edge") {
+          setReticleUi("idle", "Biraz yakınlaştır — sadece beyaz kart kutuda olsun");
+        } else if (state === "searching") {
+          setReticleUi("idle", "Taranıyor… Siyah dalgayı sarı kutuya hizala");
+        }
+      },
       onDetect: function (decoded) {
         handleDecoded(decoded, "Canlı Kamera");
       }

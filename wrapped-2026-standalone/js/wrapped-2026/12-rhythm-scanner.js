@@ -76,25 +76,72 @@
         }
       }
     }
-    return { mask: mask, luma: luma };
+    return { mask: mask, luma: luma, colBg: colBg, smoothBg: smoothBg };
   }
 
-  // Isolate the main horizontal waveform ink band (automatically excludes bottom caption text!)
-  function isolateWaveformBand(mask, w, h) {
+  // Identify interior white-paper columns (excludes dark screen/table/plaque bezels on left & right!)
+  function detectPaperColumns(mask, w, h, colBg) {
+    var colDark = new Int32Array(w);
+    var isPaper = new Uint8Array(w);
+    var paperCount = 0;
+    var inkPaperCount = 0;
+    var inkLightCount = 0;
+
+    for (var x = 0; x < w; x++) {
+      var d = 0;
+      for (var y = 0; y < h; y++) {
+        if (mask[y * w + x]) d++;
+      }
+      colDark[x] = d;
+      var bgOk = !colBg || colBg[x] >= 115;
+      if (bgOk && d < h * 0.92) {
+        isPaper[x] = 1;
+        paperCount++;
+        if (d >= 3) {
+          inkPaperCount++;
+          if (d < h * 0.72) inkLightCount++;
+        }
+      }
+    }
+
+    // If most inked paper columns have plenty of white vertical margin (<72% dark), also strip dark card-edge borders (>=72% dark)
+    if (inkPaperCount > 0 && inkLightCount >= Math.floor(inkPaperCount * 0.45)) {
+      paperCount = 0;
+      for (var xx = 0; xx < w; xx++) {
+        if (isPaper[xx] && colDark[xx] >= h * 0.72) {
+          isPaper[xx] = 0;
+        }
+        if (isPaper[xx]) paperCount++;
+      }
+    }
+
+    if (paperCount < Math.floor(w * 0.25)) {
+      isPaper.fill(1);
+    }
+    return isPaper;
+  }
+
+  // Isolate candidate horizontal waveform ink bands (excludes dark page/table borders & caption text!)
+  function findCandidateBands(mask, w, h, isPaper) {
     var rowCounts = new Int32Array(h);
+    var activePaperCols = 0;
+    for (var px = 0; px < w; px++) {
+      if (!isPaper || isPaper[px]) activePaperCols++;
+    }
     for (var y = 0; y < h; y++) {
       var rowOff = y * w;
       var c = 0;
-      for (var x = 0; x < w; x++) c += mask[rowOff + x];
+      for (var x = 0; x < w; x++) {
+        if (mask[rowOff + x] && (!isPaper || isPaper[x])) c++;
+      }
       rowCounts[y] = c;
     }
 
-    // Find contiguous vertical runs with dark pixels; pick the tallest/strongest waveform band
-    var bestRun = null;
+    var runs = [];
     var inRun = false;
     var runStart = 0;
     var runMass = 0;
-    var minRowPx = Math.max(4, Math.floor(w * 0.01));
+    var minRowPx = Math.max(4, Math.floor(activePaperCols * 0.01));
 
     for (var yy = 0; yy <= h; yy++) {
       var active = yy < h && rowCounts[yy] >= minRowPx;
@@ -106,56 +153,49 @@
         runMass += rowCounts[yy];
       } else if (!active && inRun) {
         inRun = false;
-        var runH = yy - runStart;
-        // Prefer tall band with high ink mass (the soundwave is much taller than 1-line caption text!)
-        var score = runMass * Math.pow(runH, 1.35);
-        if (runH >= 14 && (!bestRun || score > bestRun.score)) {
-          bestRun = { y0: runStart, y1: yy - 1, mass: runMass, score: score };
+        var y0 = runStart;
+        var y1 = yy - 1;
+        var runH = y1 - y0 + 1;
+        if (runH < 14) continue;
+
+        // Estimate active horizontal span & ink density inside this band (on paper columns)
+        var minX = w, maxX = -1;
+        for (var ry = y0; ry <= y1; ry += 2) {
+          var ro = ry * w;
+          for (var rx = 0; rx < w; rx++) {
+            if (mask[ro + rx] && (!isPaper || isPaper[rx])) {
+              if (rx < minX) minX = rx;
+              if (rx > maxX) maxX = rx;
+            }
+          }
         }
+        var spanX = Math.max(1, maxX - minX + 1);
+        var fillRatio = runMass / (spanX * runH);
+        var touchesEdge = (y0 <= 2 || y1 >= h - 3);
+        var centerDist = Math.abs(((y0 + y1) * 0.5) - h * 0.5) / h;
+
+        var score = runMass * Math.pow(runH, 1.35);
+        // Demote dark screen/table borders touching top/bottom edges and solid dark bars
+        if (touchesEdge) score *= 0.14;
+        if (fillRatio > 0.72) score *= 0.18;
+        score *= (1.28 - centerDist);
+
+        runs.push({
+          y0: Math.max(0, y0 - 4),
+          y1: Math.min(h - 1, y1 + 4),
+          mass: runMass,
+          score: score,
+          touchesEdge: touchesEdge,
+          fillRatio: fillRatio
+        });
       }
     }
 
-    if (!bestRun) return null;
-    return {
-      y0: Math.max(0, bestRun.y0 - 4),
-      y1: Math.min(h - 1, bestRun.y1 + 4)
-    };
+    runs.sort(function (a, b) { return b.score - a.score; });
+    return runs.slice(0, 3);
   }
 
-  // Measure horizontal bounds [xMin, xMax] and mild camera tilt angle inside the isolated waveform band
-  function findHorizontalBoundsAndTilt(mask, w, band) {
-    var colCounts = new Int32Array(w);
-    var colCenterSum = new Float32Array(w);
-    for (var x = 0; x < w; x++) {
-      var cnt = 0, ySum = 0;
-      for (var y = band.y0; y <= band.y1; y++) {
-        if (mask[y * w + x]) {
-          cnt++;
-          ySum += y;
-        }
-      }
-      colCounts[x] = cnt;
-      colCenterSum[x] = cnt > 0 ? ySum / cnt : 0;
-    }
-
-    // Require at least 3 dark pixels in a column to ignore single-pixel dust
-    var minCol = 3;
-    var xMin = -1, xMax = -1;
-    for (var lx = 2; lx < w - 2; lx++) {
-      if (colCounts[lx] >= minCol && (colCounts[lx + 1] >= minCol || colCounts[lx + 2] >= minCol)) {
-        xMin = lx;
-        break;
-      }
-    }
-    for (var rx = w - 3; rx >= 2; rx--) {
-      if (colCounts[rx] >= minCol && (colCounts[rx - 1] >= minCol || colCounts[rx - 2] >= minCol)) {
-        xMax = rx;
-        break;
-      }
-    }
-    if (xMin < 0 || xMax <= xMin + 80) return null;
-
-    // Estimate tilt slope from weighted Y centroids of left third vs right third of the wave
+  function computeTiltForSpan(colCounts, colCenterSum, xMin, xMax, minCol) {
     var span = xMax - xMin;
     var lSum = 0, lW = 0, rSum = 0, rW = 0;
     var lEnd = xMin + Math.floor(span * 0.35);
@@ -173,11 +213,86 @@
       var yR = rSum / rW;
       var dx = span * 0.65;
       slope = (yR - yL) / Math.max(1, dx);
-      // Clamp to realistic +/- 14 degrees
       if (Math.abs(slope) > 0.25) slope = 0;
     }
+    return slope;
+  }
 
-    return { xMin: xMin, xMax: xMax, slope: slope };
+  // Measure horizontal bounds [xMin, xMax] and mild camera tilt angle inside an isolated waveform band.
+  // Excludes dark left/right borders via isPaper & checks interior clusters if bezels touch frame edges.
+  function findHorizontalBoundsCandidates(mask, w, band, isPaper) {
+    var colCounts = new Int32Array(w);
+    var colCenterSum = new Float32Array(w);
+    for (var x = 0; x < w; x++) {
+      if (isPaper && !isPaper[x]) continue;
+      var cnt = 0, ySum = 0;
+      for (var y = band.y0; y <= band.y1; y++) {
+        if (mask[y * w + x]) {
+          cnt++;
+          ySum += y;
+        }
+      }
+      colCounts[x] = cnt;
+      colCenterSum[x] = cnt > 0 ? ySum / cnt : 0;
+    }
+
+    var minCol = 3;
+    var xMin = -1, xMax = -1;
+    for (var lx = 2; lx < w - 2; lx++) {
+      if (colCounts[lx] >= minCol && (colCounts[lx + 1] >= minCol || colCounts[lx + 2] >= minCol)) {
+        xMin = lx;
+        break;
+      }
+    }
+    for (var rx = w - 3; rx >= 2; rx--) {
+      if (colCounts[rx] >= minCol && (colCounts[rx - 1] >= minCol || colCounts[rx - 2] >= minCol)) {
+        xMax = rx;
+        break;
+      }
+    }
+    if (xMin < 0 || xMax <= xMin + 80) return [];
+
+    var out = [];
+
+    // Check for cleanly separated interior wave cluster (handles dark side rims touching card edge!)
+    var clusters = [];
+    var inC = false, cStart = 0, cMass = 0, gap = 0;
+    for (var cx = xMin; cx <= xMax + 1; cx++) {
+      var dark = cx <= xMax && colCounts[cx] >= minCol;
+      if (dark) {
+        if (!inC) { inC = true; cStart = cx; cMass = 0; }
+        cMass += colCounts[cx];
+        gap = 0;
+      } else if (inC) {
+        gap++;
+        if (gap >= 6 || cx > xMax) {
+          var cEnd = cx - gap;
+          if (cEnd - cStart >= 80) {
+            clusters.push({ xMin: cStart, xMax: cEnd, mass: cMass });
+          }
+          inC = false;
+          gap = 0;
+        }
+      }
+    }
+    if (clusters.length > 1) {
+      clusters.sort(function (a, b) { return b.mass - a.mass; });
+      var bestC = clusters[0];
+      if (bestC.xMin !== xMin || bestC.xMax !== xMax) {
+        out.push({
+          xMin: bestC.xMin,
+          xMax: bestC.xMax,
+          slope: computeTiltForSpan(colCounts, colCenterSum, bestC.xMin, bestC.xMax, minCol)
+        });
+      }
+    }
+
+    out.push({
+      xMin: xMin,
+      xMax: xMax,
+      slope: computeTiltForSpan(colCounts, colCenterSum, xMin, xMax, minCol)
+    });
+    return out;
   }
 
   // Measure vertical span of each of the 25 spikes inside [xMin, xMax]
@@ -308,45 +423,52 @@
     return ctx.getImageData(0, 0, PROC_W, PROC_H);
   }
 
-  // Try decoding a single already-drawn workCanvas frame across adaptive dark ratios
+  // Try decoding a single already-drawn workCanvas frame across adaptive dark ratios & top candidate bands
   function tryDecodeImageData(imgData, ratios, debugCanvas) {
     var lastDebug = null;
 
     for (var r = 0; r < ratios.length; r++) {
       var res = buildDarkMask(imgData, PROC_W, PROC_H, ratios[r]);
-      var band = isolateWaveformBand(res.mask, PROC_W, PROC_H);
-      if (!band) {
+      var isPaper = detectPaperColumns(res.mask, PROC_W, PROC_H, res.colBg);
+      var bands = findCandidateBands(res.mask, PROC_W, PROC_H, isPaper);
+      if (!bands.length) {
         if (!lastDebug) lastDebug = { mask: res.mask, band: null, bounds: null, heights: null };
         continue;
       }
-      var bounds = findHorizontalBoundsAndTilt(res.mask, PROC_W, band);
-      if (!bounds) {
-        if (!lastDebug) lastDebug = { mask: res.mask, band: band, bounds: null, heights: null };
-        continue;
-      }
 
-      // Test slight sub-pixel left/right trim adjustments (compensates for tapered edge spikes!)
-      var span = bounds.xMax - bounds.xMin;
-      var trims = [
-        [0, 0],
-        [-span * 0.008, span * 0.008],
-        [span * 0.006, -span * 0.006],
-        [-span * 0.015, span * 0.015]
-      ];
-
-      for (var tIdx = 0; tIdx < trims.length; tIdx++) {
-        var x0 = Math.max(0, bounds.xMin + trims[tIdx][0]);
-        var x1 = Math.min(PROC_W - 1, bounds.xMax + trims[tIdx][1]);
-        var heights = measure25Spikes(res.mask, PROC_W, PROC_H, band, x0, x1, bounds.slope);
-        if (tIdx === 0 && !lastDebug) {
-          lastDebug = { mask: res.mask, band: band, bounds: bounds, heights: heights };
+      for (var bIdx = 0; bIdx < bands.length; bIdx++) {
+        var band = bands[bIdx];
+        var boundsList = findHorizontalBoundsCandidates(res.mask, PROC_W, band, isPaper);
+        if (!boundsList.length) {
+          if (!lastDebug) lastDebug = { mask: res.mask, band: band, bounds: null, heights: null };
+          continue;
         }
-        var decoded = global.WrappedRhythmCodec.decodeHeights(heights);
-        if (decoded) {
-          if (debugCanvas) {
-            renderDebugView(debugCanvas, res.mask, PROC_W, PROC_H, band, { xMin: x0, xMax: x1 }, heights, decoded);
+
+        for (var hIdx = 0; hIdx < boundsList.length; hIdx++) {
+          var bounds = boundsList[hIdx];
+          var span = bounds.xMax - bounds.xMin;
+          var trims = [
+            [0, 0],
+            [-span * 0.008, span * 0.008],
+            [span * 0.006, -span * 0.006],
+            [-span * 0.015, span * 0.015]
+          ];
+
+          for (var tIdx = 0; tIdx < trims.length; tIdx++) {
+            var x0 = Math.max(0, bounds.xMin + trims[tIdx][0]);
+            var x1 = Math.min(PROC_W - 1, bounds.xMax + trims[tIdx][1]);
+            var heights = measure25Spikes(res.mask, PROC_W, PROC_H, band, x0, x1, bounds.slope);
+            if (bIdx === 0 && hIdx === 0 && tIdx === 0 && !lastDebug) {
+              lastDebug = { mask: res.mask, band: band, bounds: bounds, heights: heights };
+            }
+            var decoded = global.WrappedRhythmCodec.decodeHeights(heights);
+            if (decoded) {
+              if (debugCanvas) {
+                renderDebugView(debugCanvas, res.mask, PROC_W, PROC_H, band, { xMin: x0, xMax: x1 }, heights, decoded);
+              }
+              return { decoded: decoded, debug: lastDebug };
+            }
           }
-          return { decoded: decoded, debug: lastDebug };
         }
       }
     }
@@ -411,10 +533,58 @@
     if (opts.debugCanvas && pass0.debug) {
       renderDebugView(opts.debugCanvas, pass0.debug.mask, PROC_W, PROC_H, pass0.debug.band, pass0.debug.bounds, pass0.debug.heights, null);
     }
+    if (typeof opts.onDiagnostics === "function") {
+      var dbg = pass0.debug;
+      opts.onDiagnostics({
+        hasBand: Boolean(dbg && dbg.band && dbg.bounds),
+        touchesEdge: Boolean(dbg && dbg.band && dbg.band.touchesEdge)
+      });
+    }
     return null;
   }
 
-  // Live Camera Controller with 2-frame consensus lock
+  // Exact mapping of the on-screen reticle box onto the intrinsic video frame
+  // accounting for CSS object-fit: cover cropping (critical on portrait mobile cameras!)
+  function computeCoverRoi(videoEl, reticleEl, fallbackRoi) {
+    if (!videoEl || !reticleEl) return fallbackRoi;
+    var vw = videoEl.videoWidth;
+    var vh = videoEl.videoHeight;
+    var vr = videoEl.getBoundingClientRect();
+    var rr = reticleEl.getBoundingClientRect();
+    if (!vw || !vh || !vr.width || !vr.height || !rr.width || !rr.height) {
+      return fallbackRoi;
+    }
+
+    var scale = Math.max(vr.width / vw, vr.height / vh);
+    var renderedW = vw * scale;
+    var renderedH = vh * scale;
+    var offsetX = (vr.width - renderedW) * 0.5;
+    var offsetY = (vr.height - renderedH) * 0.5;
+
+    var rx0 = (rr.left - vr.left - offsetX) / scale;
+    var ry0 = (rr.top - vr.top - offsetY) / scale;
+    var rx1 = (rr.right - vr.left - offsetX) / scale;
+    var ry1 = (rr.bottom - vr.top - offsetY) / scale;
+
+    // Slight breathing margin so slightly-oversized waves still decode smoothly
+    var padX = (rx1 - rx0) * 0.03;
+    var padY = (ry1 - ry0) * 0.06;
+    rx0 = Math.max(0, rx0 - padX);
+    ry0 = Math.max(0, ry0 - padY);
+    rx1 = Math.min(vw, rx1 + padX);
+    ry1 = Math.min(vh, ry1 + padY);
+
+    var rw = Math.max(16, rx1 - rx0);
+    var rh = Math.max(16, ry1 - ry0);
+    return {
+      x: rx0 / vw,
+      y: ry0 / vh,
+      w: rw / vw,
+      h: rh / vh
+    };
+  }
+
+  // Live Camera Controller with 2-frame consensus lock & real-time framing feedback
   function createCameraScanner(videoEl, options) {
     var opts = options || {};
     var stream = null;
@@ -422,6 +592,15 @@
     var running = false;
     var lastCandidateId = null;
     var streak = 0;
+    var lastStatusEmit = 0;
+
+    function emitStatus(state, extra) {
+      if (typeof opts.onStatus !== "function") return;
+      var now = Date.now();
+      if (state !== "locked" && state !== "locking" && now - lastStatusEmit < 220) return;
+      lastStatusEmit = now;
+      opts.onStatus(state, extra || {});
+    }
 
     function stop() {
       running = false;
@@ -456,10 +635,17 @@
         running = true;
         timer = setInterval(function () {
           if (!running || !videoEl || videoEl.readyState < 2) return;
+          var fallbackRoi = opts.roi || { x: 0.06, y: 0.24, w: 0.88, h: 0.52 };
+          var activeRoi = opts.reticleEl
+            ? computeCoverRoi(videoEl, opts.reticleEl, fallbackRoi)
+            : fallbackRoi;
+
+          var frameDiag = null;
           var decoded = decodeSource(videoEl, {
-            roi: opts.roi || { x: 0.06, y: 0.24, w: 0.88, h: 0.52 },
+            roi: activeRoi,
             fastMode: true,
-            debugCanvas: opts.getDebugCanvas ? opts.getDebugCanvas() : null
+            debugCanvas: opts.getDebugCanvas ? opts.getDebugCanvas() : null,
+            onDiagnostics: function (d) { frameDiag = d; }
           });
 
           if (decoded) {
@@ -472,12 +658,20 @@
             if (streak >= (opts.requiredStreak || 2)) {
               streak = 0;
               lastCandidateId = null;
+              emitStatus("locked", { id: decoded.id });
               if (typeof opts.onDetect === "function") {
                 opts.onDetect(decoded);
               }
+            } else {
+              emitStatus("locking", { id: decoded.id });
             }
           } else {
             streak = 0;
+            if (frameDiag && frameDiag.hasBand) {
+              emitStatus(frameDiag.touchesEdge ? "edge" : "seeing");
+            } else {
+              emitStatus("searching");
+            }
           }
         }, 70);
       });
