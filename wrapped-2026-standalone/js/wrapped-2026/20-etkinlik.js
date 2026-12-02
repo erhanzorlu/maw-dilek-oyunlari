@@ -1,49 +1,78 @@
 /* ==========================================================================
    @module 20-etkinlik.js
    @owns   "Etkinlik" — 9:16 dikey mobil Story animasyonu.
-           Referans masal geçidi illüstrasyonunun tüm karakterleriyle canlı hali:
-           Balerin (parlayan yıldız değneğiyle), Pilot çocuk (uçak & atkı),
-           Prenses (trompet & dalgalanan kurdeleler), Kovboy kız (tahta at),
-           Korsan kız & Denizci çocuk (dürbün) + Dost canlısı kahverengi ayı,
-           Yeşil şapkalı elf (pelerin taşıyan) ve Taçlı küçük kral (parlayan fener).
+           "Dilek Kaşifi" ile birebir aynı risograf + kuru boya el çizimi
+           tekniği: birleşik sıcak renkli kontur (feMorphology dilate +
+           feDisplacementMap line-boil), hacimli organik silüetler, kuru
+           boya gölge/parlaklık taramaları, parlak oval gözler, resimsel
+           ışık izi, kayan çiçekli çayır ve dalgalanan ipek kurdeleler.
    @usage  var et = EtkinlikAnimasyon.mount(el, { speed: 1 });
            et.play(); et.pause(); et.toggle(); et.setSpeed(1.3); et.destroy();
    ========================================================================== */
 (function (global) {
   "use strict";
 
-  var SVG_NS = "http://www.w3.org/2000/svg";
   var instanceCount = 0;
+  var TILE = 300;
 
-  var P = {
-    ink: "#3E2D28",
-    skin: "#F8D8C4",
-    skinWarm: "#C99674",
-    cheek: "#E99A94",
-    lantern: "#FFE670",
-    lanternCore: "#FFFCE0",
-    lanternRim: "#D99422",
-    capeRed: "#C42230",
-    capeDark: "#961824",
-    crown: "#EE7D2C",
-    crownGold: "#F5B83D",
-    elfGreen: "#3A8738",
-    elfLight: "#7DC28C",
-    bear: "#7D4C26",
-    bearDark: "#5A3316",
-    bearSnout: "#A36B3F",
-    princessRose: "#B55D76",
-    princessPink: "#F2A5BE",
-    pilotRed: "#DE463B",
-    pilotGold: "#D4A446",
-    tutuPink: "#F9C2D4",
-    cowgirlPink: "#EE6B9E",
-    cowgirlHat: "#A68454",
-    ribbonTeal: "#2A98A8",
-    ribbonPink: "#E87BA5",
-    ribbonCoral: "#DE4C42"
+  var C = {
+    ink: "#C45322",
+    inkSoft: "#9A3F1B",
+    eye: "#33201A",
+    mouth: "#D83430",
+    tongue: "#FF949A",
+    cheek: "#FF6B93",
+    skin: "#FFE0C6",
+    skinShade: "#F2B892",
+    skinWarm: "#D89A70",
+    skinWarmShade: "#B87A52",
+    // Vibrant Dilek Kaşifi-family risograph palette
+    star: "#FFCF3F",
+    starHi: "#FFF4B8",
+    starShade: "#F29A22",
+    lantern: "#FFE65A",
+    lanternHi: "#FFFCE2",
+    lanternShade: "#F5A822",
+    lanternCap: "#D97420",
+    cape: "#E8362B",
+    capeDark: "#B9221C",
+    capeHi: "#FF7668",
+    crown: "#FF9224",
+    crownHi: "#FFE078",
+    tunicTeal: "#33BFA9",
+    tunicTealDark: "#1F9382",
+    tunicTealHi: "#70E6D2",
+    elfGreen: "#2EB872",
+    elfDark: "#1B8A54",
+    elfLight: "#76E6AC",
+    bear: "#9C5A2B",
+    bearDark: "#753E18",
+    bearHi: "#C77D46",
+    bearSnout: "#D99C6B",
+    princessRose: "#E05282",
+    princessDark: "#B43662",
+    princessPink: "#FF9EC4",
+    princessHi: "#FFD2E4",
+    pilotRed: "#F04838",
+    pilotDark: "#C42E22",
+    pilotGold: "#FFBF38",
+    pilotCap: "#B88C5A",
+    tutuPink: "#FF9EC4",
+    tutuLight: "#FFD4E6",
+    tutuDeep: "#EB6A9C",
+    cowgirlPink: "#FF669B",
+    cowgirlDark: "#D63F76",
+    cowgirlHat: "#D98A3B",
+    cowgirlHatHi: "#F7BE6D",
+    horseBody: "#FFF5E8",
+    horseShade: "#DEC9B2",
+    ribbonTeal: "#29C7B8",
+    ribbonPink: "#FF7EB0",
+    ribbonCoral: "#FF6847",
+    magic: ["#FF8FB8", "#8E7CF2", "#3FE0C4", "#FF8A2A", "#9BEA6A", "#FFE34D", "#FFFFFF", "#C9A8FF"]
   };
 
+  /* ---------- helpers (matching 14-dilek-kasifi.js) ---------- */
   function seeded(seed) {
     var s = seed >>> 0;
     return function () {
@@ -59,19 +88,6 @@
     return Math.round(n * 10) / 10;
   }
 
-  function el(tag, attrs, parent) {
-    var node = document.createElementNS(SVG_NS, tag);
-    if (attrs) {
-      for (var k in attrs) {
-        if (Object.prototype.hasOwnProperty.call(attrs, k)) {
-          node.setAttribute(k, String(attrs[k]));
-        }
-      }
-    }
-    if (parent) parent.appendChild(node);
-    return node;
-  }
-
   function starPath(cx, cy, R, r, rotDeg, points) {
     var n = points || 5;
     var d = "";
@@ -83,62 +99,682 @@
     return d + "Z";
   }
 
-  function snowflakeStar(cx, cy, r) {
-    var d = "";
-    for (var i = 0; i < 8; i++) {
-      var a = (i * Math.PI) / 4;
-      var len = i % 2 === 0 ? r : r * 0.62;
-      d += "M " + f(cx) + " " + f(cy) + " L " + f(cx + Math.cos(a) * len) + " " + f(cy + Math.sin(a) * len) + " ";
-    }
-    return d;
+  function roundStar(cx, cy, R, r, rot, fill, extra) {
+    return (
+      '<path d="' + starPath(cx, cy, R, r, rot) + '" fill="' + fill + '" stroke="' + fill +
+      '" stroke-width="' + f(R * 0.32) + '" stroke-linejoin="round"' + (extra || "") + "/>"
+    );
   }
 
+  function sparkle(cx, cy, s, fill) {
+    return '<path d="' + starPath(cx, cy, s, s * 0.22, 0, 4) + '" fill="' + fill + '"/>';
+  }
+
+  function bezier(p0, p1, p2, p3, t) {
+    var m = 1 - t;
+    return {
+      x: m * m * m * p0.x + 3 * m * m * t * p1.x + 3 * m * t * t * p2.x + t * t * t * p3.x,
+      y: m * m * m * p0.y + 3 * m * m * t * p1.y + 3 * m * t * t * p2.y + t * t * t * p3.y
+    };
+  }
+
+  // Expressive Dilek Kaşifi-style glossy blinking oval eyes + rosy cheeks + happy smile
+  function buildCuteFace(cx, cy, dir, blinkDelay, openMouth) {
+    var ox = dir || 1;
+    var e1x = f(cx + ox * 2.5);
+    var e2x = f(cx + ox * 10.5);
+    var ey = f(cy - 1);
+    var smile = openMouth
+      ? '<path d="M' + f(cx + ox * 3) + " " + f(cy + 6.5) + " Q" + f(cx + ox * 7.5) + " " + f(cy + 14.5) + " " + f(cx + ox * 12) + " " + f(cy + 6.5) + " Q" + f(cx + ox * 7.5) + " " + f(cy + 8.5) + " " + f(cx + ox * 3) + " " + f(cy + 6.5) + 'Z" fill="' + C.mouth + '"/>' +
+        '<path d="M' + f(cx + ox * 5.2) + " " + f(cy + 10.2) + " Q" + f(cx + ox * 7.5) + " " + f(cy + 13.2) + " " + f(cx + ox * 9.8) + " " + f(cy + 10.2) + 'Z" fill="' + C.tongue + '"/>'
+      : '<path d="M' + f(cx + ox * 4) + " " + f(cy + 7) + " Q" + f(cx + ox * 7.5) + " " + f(cy + 11.2) + " " + f(cx + ox * 11) + " " + f(cy + 7) + '" fill="none" stroke="' + C.eye + '" stroke-width="2.1" stroke-linecap="round"/>';
+
+    return (
+      '<g>' +
+        '<path d="M' + f(e1x - 3) + " " + f(ey - 6.8) + " Q" + e1x + " " + f(ey - 9.2) + " " + f(e1x + 3) + " " + f(ey - 6.8) +
+        " M" + f(e2x - 2.6) + " " + f(ey - 6.8) + " Q" + e2x + " " + f(ey - 9.2) + " " + f(e2x + 2.6) + " " + f(ey - 6.8) +
+        '" fill="none" stroke="' + C.eye + '" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<g class="et-eyes" style="animation-delay:' + (blinkDelay || "0s") + '">' +
+          '<ellipse cx="' + e1x + '" cy="' + ey + '" rx="3.1" ry="4.5" fill="' + C.eye + '"/>' +
+          '<ellipse cx="' + e2x + '" cy="' + ey + '" rx="2.8" ry="4.2" fill="' + C.eye + '"/>' +
+          '<circle cx="' + f(e1x + 1.1) + '" cy="' + f(ey - 1.8) + '" r="1.3" fill="#fff"/>' +
+          '<circle cx="' + f(e2x + 1.0) + '" cy="' + f(ey - 1.7) + '" r="1.2" fill="#fff"/>' +
+          '<circle cx="' + f(e1x - 0.9) + '" cy="' + f(ey + 1.5) + '" r="0.7" fill="#fff" opacity="0.85"/>' +
+          '<circle cx="' + f(e2x - 0.8) + '" cy="' + f(ey + 1.4) + '" r="0.65" fill="#fff" opacity="0.85"/>' +
+        "</g>" +
+        '<ellipse cx="' + f(cx - ox * 1.5) + '" cy="' + f(cy + 5.6) + '" rx="4.6" ry="2.8" fill="' + C.cheek + '" opacity="0.62"/>' +
+        '<ellipse cx="' + f(cx + ox * 13.5) + '" cy="' + f(cy + 5.2) + '" rx="3.4" ry="2.3" fill="' + C.cheek + '" opacity="0.52"/>' +
+        smile +
+      "</g>"
+    );
+  }
+
+  // Hand-drawn crayon diagonal hatch marks (signature Dilek Kaşifi texture)
+  function buildHatch(x0, y0, count, dx, dy, color, opacity) {
+    var out = "";
+    for (var i = 0; i < count; i++) {
+      out +=
+        '<path d="M' + f(x0 + i * dx) + " " + f(y0 + i * dy) +
+        ' l6 -8" stroke="' + color + '" stroke-width="2.2" stroke-linecap="round" opacity="' + (opacity || 0.42) + '"/>';
+    }
+    return out;
+  }
+
+  /* ---------- defs (Dilek Kaşifi unified ink + painterly glow + wobble) ---------- */
   function buildDefs(id) {
     return (
       "<defs>" +
-        // Delicate storybook hand-drawn pencil line-boil
-        '<filter id="etDraw-' + id + '" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">' +
-          '<feTurbulence class="et-boil" type="fractalNoise" baseFrequency="0.042" numOctaves="1" seed="2" result="n"/>' +
-          '<feDisplacementMap in="SourceGraphic" in2="n" scale="1.9" xChannelSelector="R" yChannelSelector="G"/>' +
+        // Unified warm crayon ink outline + 8fps hand-drawn line-boil (exact Dilek Kaşifi method!)
+        '<filter id="etInk-' + id + '" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">' +
+          '<feTurbulence class="et-boil" type="fractalNoise" baseFrequency="0.036" numOctaves="1" seed="2" result="warp"/>' +
+          '<feDisplacementMap in="SourceGraphic" in2="warp" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="wob"/>' +
+          '<feMorphology in="wob" operator="dilate" radius="2.0" result="fat"/>' +
+          '<feFlood flood-color="' + C.ink + '" result="inkColor"/>' +
+          '<feComposite in="inkColor" in2="fat" operator="in" result="outline"/>' +
+          '<feMerge><feMergeNode in="outline"/><feMergeNode in="wob"/></feMerge>' +
         "</filter>" +
-        '<filter id="etGlow-' + id + '" x="-60%" y="-60%" width="220%" height="220%">' +
-          '<feGaussianBlur stdDeviation="12"/>' +
+        // Softer midground ink for back-row figures
+        '<filter id="etInkBack-' + id + '" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">' +
+          '<feTurbulence class="et-boil" type="fractalNoise" baseFrequency="0.036" numOctaves="1" seed="5" result="warp"/>' +
+          '<feDisplacementMap in="SourceGraphic" in2="warp" scale="3.0" xChannelSelector="R" yChannelSelector="G" result="wob"/>' +
+          '<feMorphology in="wob" operator="dilate" radius="1.8" result="fat"/>' +
+          '<feFlood flood-color="' + C.inkSoft + '" result="inkColor"/>' +
+          '<feComposite in="inkColor" in2="fat" operator="in" result="outline"/>' +
+          '<feMerge><feMergeNode in="outline"/><feMergeNode in="wob"/></feMerge>' +
         "</filter>" +
-        '<filter id="etWandGlow-' + id + '" x="-60%" y="-60%" width="220%" height="220%">' +
-          '<feGaussianBlur stdDeviation="6"/>' +
+        // Painterly magic wake & lantern burst edges (exact Dilek Kaşifi dkGlow!)
+        '<filter id="etGlow-' + id + '" x="-35%" y="-45%" width="170%" height="190%" color-interpolation-filters="sRGB">' +
+          '<feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/>' +
+          '<feDisplacementMap in="SourceGraphic" in2="n" scale="36" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+          '<feGaussianBlur in="d" stdDeviation="5"/>' +
         "</filter>" +
-        // Warm glowing paper lantern halo
+        // Hand-drawn wobbly crayon streaks & ribbons (exact Dilek Kaşifi dkWobble!)
+        '<filter id="etWobble-' + id + '" x="-12%" y="-12%" width="124%" height="124%">' +
+          '<feTurbulence class="et-boil" type="fractalNoise" baseFrequency="0.048" numOctaves="1" seed="2" result="w"/>' +
+          '<feDisplacementMap in="SourceGraphic" in2="w" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>' +
+        "</filter>" +
+        // Painterly magic festival tail gradient
+        '<linearGradient id="etTail-' + id + '" gradientUnits="userSpaceOnUse" x1="425" y1="365" x2="20" y2="210">' +
+          '<stop offset="0" stop-color="#FFE866" stop-opacity="0.92"/>' +
+          '<stop offset="0.45" stop-color="#66F0D2" stop-opacity="0.65"/>' +
+          '<stop offset="1" stop-color="#FF9EC4" stop-opacity="0"/>' +
+        "</linearGradient>" +
+        // Warm radial lantern sun aura
         '<radialGradient id="etLanternAura-' + id + '" cx="0.5" cy="0.5" r="0.5">' +
-          '<stop offset="0" stop-color="#FFFCE0" stop-opacity="0.95"/>' +
-          '<stop offset="0.38" stop-color="#FFE66D" stop-opacity="0.62"/>' +
-          '<stop offset="0.74" stop-color="#FFD24C" stop-opacity="0.18"/>' +
-          '<stop offset="1" stop-color="#FFD24C" stop-opacity="0"/>' +
+          '<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/>' +
+          '<stop offset="0.42" stop-color="#FFF294" stop-opacity="0.68"/>' +
+          '<stop offset="0.75" stop-color="#FFD44A" stop-opacity="0.22"/>' +
+          '<stop offset="1" stop-color="#FFD44A" stop-opacity="0"/>' +
         "</radialGradient>" +
-        '<radialGradient id="etLanternFill-' + id + '" cx="0.46" cy="0.42" r="0.58">' +
-          '<stop offset="0" stop-color="#FFFDE8"/>' +
-          '<stop offset="0.62" stop-color="#FFE675"/>' +
-          '<stop offset="1" stop-color="#F2B836"/>' +
+        // Lantern spherical fill
+        '<radialGradient id="etLanternFill-' + id + '" cx="0.42" cy="0.38" r="0.62">' +
+          '<stop offset="0" stop-color="#FFFEE8"/>' +
+          '<stop offset="0.55" stop-color="#FFE65E"/>' +
+          '<stop offset="1" stop-color="#F2A422"/>' +
         "</radialGradient>" +
-        // Floral polka-dot pattern for Princess gown
-        '<pattern id="etFloral-' + id + '" width="10" height="10" patternUnits="userSpaceOnUse">' +
-          '<rect width="10" height="10" fill="#B25972"/>' +
-          '<circle cx="3" cy="3" r="1.2" fill="#F9DCE4" opacity="0.8"/>' +
-          '<circle cx="8" cy="7.5" r="1.1" fill="#F4C7D4" opacity="0.72"/>' +
+        // Floral risograph dot pattern for Princess gown
+        '<pattern id="etFloral-' + id + '" width="12" height="12" patternUnits="userSpaceOnUse">' +
+          '<rect width="12" height="12" fill="' + C.princessRose + '"/>' +
+          '<circle cx="3.5" cy="3.5" r="1.8" fill="#FFE0EC" opacity="0.88"/>' +
+          '<circle cx="9.2" cy="8.6" r="1.5" fill="#FFCF5C" opacity="0.82"/>' +
         "</pattern>" +
-        // Plaid pattern for Prince bloomers & Cowgirl shirt
-        '<pattern id="etPlaidTeal-' + id + '" width="8" height="8" patternUnits="userSpaceOnUse">' +
-          '<rect width="8" height="8" fill="#89C4BE"/>' +
-          '<path d="M0 4 H8 M4 0 V8" stroke="#4D8F8A" stroke-width="1.5" opacity="0.6"/>' +
+        // Risograph teal plaid for Prince bloomers
+        '<pattern id="etPlaidTeal-' + id + '" width="9" height="9" patternUnits="userSpaceOnUse">' +
+          '<rect width="9" height="9" fill="#6FE2CF"/>' +
+          '<path d="M0 4.5 H9 M4.5 0 V9" stroke="#229987" stroke-width="1.8" opacity="0.58"/>' +
         "</pattern>" +
-        '<pattern id="etPlaidPink-' + id + '" width="7" height="7" patternUnits="userSpaceOnUse">' +
-          '<rect width="7" height="7" fill="#F794B6"/>' +
-          '<path d="M0 3.5 H7 M3.5 0 V7" stroke="#D14E7E" stroke-width="1.3" opacity="0.55"/>' +
+        // Risograph pink plaid for Cowgirl shirt
+        '<pattern id="etPlaidPink-' + id + '" width="8" height="8" patternUnits="userSpaceOnUse">' +
+          '<rect width="8" height="8" fill="#FF92B8"/>' +
+          '<path d="M0 4 H8 M4 0 V8" stroke="#D94579" stroke-width="1.6" opacity="0.55"/>' +
         "</pattern>" +
       "</defs>"
     );
   }
 
-  /* ---------- Dynamic Waving Ribbon Path Generator (60fps) ---------- */
+  /* ---------- Sculpted Plump Organic Leg & Boot Helper (ZERO stick lines!) ---------- */
+  function buildPlumpLeg(cls, x, y, legFill, bootFill, bootHi, scale, delayStyle) {
+    var sc = scale || 1;
+    return (
+      '<g transform="translate(' + f(x) + " " + f(y) + ") scale(" + f(sc) + ')">' +
+        '<g class="et-leg ' + cls + '"' + (delayStyle ? ' style="' + delayStyle + '"' : "") + ">" +
+          // Plump tapered leg silhouette
+          '<path d="M-8 -4 C-9 12 -7 24 -5 32 Q0 36 6 32 C8 24 9 12 8 -4 Z" fill="' + legFill + '"/>' +
+          // Chunky rounded storybook boot facing right
+          '<path d="M-7 28 Q0 31 7 28 C7 34 8 39 10 42 Q20 44 21 50 Q14 54 1 53 Q-9 53 -9 45 C-9 38 -8 33 -7 28 Z" fill="' + bootFill + '"/>' +
+          '<path d="M-5 32 Q0 34 5 32" fill="none" stroke="' + (bootHi || "#FFF4D6") + '" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>' +
+        "</g>" +
+      "</g>"
+    );
+  }
+
+  /* ---------- 1. BACK ROW: FRIENDLY PLUMP BROWN BEAR + PIRATE + SAILOR ---------- */
+  function buildBearAndRiders(id) {
+    return (
+      // Soft ground shadow outside ink filter
+      '<g transform="translate(298 674)"><ellipse class="et-shadow" cx="0" cy="0" rx="88" ry="12" fill="#D98A14" opacity="0.24"/></g>' +
+      '<g filter="url(#etInkBack-' + id + ')">' +
+        '<g transform="translate(296 588)"><g class="et-bob--bear">' +
+
+          // Bear plump back legs (far pair)
+          '<g transform="translate(-52 38)"><g class="et-leg--bear">' +
+            '<path d="M-13 -8 C-16 14 -14 34 -12 46 Q-2 52 12 46 C14 32 14 12 12 -8 Z" fill="' + C.bearDark + '"/>' +
+          "</g></g>" +
+          '<g transform="translate(38 38)"><g class="et-leg--bear et-leg--bear-b">' +
+            '<path d="M-13 -8 C-14 14 -12 34 -10 46 Q2 52 15 46 C16 32 15 12 12 -8 Z" fill="' + C.bearDark + '"/>' +
+          "</g></g>" +
+
+          // --- PIRATE GIRL (Chunky risograph rider on bear's back) ---
+          '<g transform="translate(-18 -34)"><g class="et-rider-bob" style="animation-delay:-0.18s">' +
+            // Riding leg & boot tucked onto bear side
+            '<path d="M-5 24 C-3 40 0 50 4 58 Q12 62 16 56 C14 46 11 34 9 22 Z" fill="#6E442A"/>' +
+            '<path d="M1 52 Q12 52 18 62 Q10 67 -2 65 Z" fill="#D98A3B"/>' +
+            // Plump mint-striped sailor-pirate tunic
+            '<path d="M-16 -12 Q0 -16 16 -12 C19 4 18 18 14 28 Q0 32 -14 28 C-18 18 -19 4 -16 -12 Z" fill="#3FE0C4"/>' +
+            '<path d="M-16 -2 H16 M-16 7 H16 M-15 16 H15" stroke="#FFFDF5" stroke-width="3" opacity="0.82"/>' +
+            // Bright red bandana neckerchief
+            '<path d="M-14 -14 Q0 -8 14 -14 L2 4 Z" fill="' + C.cape + '"/>' +
+            '<circle cx="1" cy="-6" r="1.6" fill="#FFF4D6"/>' +
+            // Flowing brown hair + plump head
+            '<path d="M-14 -28 C-22 -14 -22 -2 -16 4 C-10 2 -8 -8 -8 -20 Z" fill="#6B3D24"/>' +
+            '<circle cx="2" cy="-29" r="16.5" fill="' + C.skin + '"/>' +
+            '<path d="M-12 -32 C-10 -44 10 -46 16 -36 C6 -38 -4 -34 -12 -32 Z" fill="#6B3D24"/>' +
+            // Cute eye + playful pirate eyepatch + big smile
+            '<path d="M-13 -34 L17 -26" stroke="' + C.eye + '" stroke-width="2.2"/>' +
+            '<ellipse cx="5" cy="-30" rx="4.6" ry="3.8" fill="#2A1F5C"/>' +
+            '<g class="et-eyes" style="animation-delay:-1.2s"><ellipse cx="13.5" cy="-29.5" rx="2.7" ry="4" fill="' + C.eye + '"/><circle cx="14.4" cy="-31" r="1.1" fill="#fff"/></g>' +
+            '<ellipse cx="1" cy="-22" rx="4.2" ry="2.4" fill="' + C.cheek + '" opacity="0.58"/>' +
+            '<path d="M5 -22 Q9 -18 13 -22" fill="none" stroke="' + C.eye + '" stroke-width="2" stroke-linecap="round"/>' +
+            // Chunky midnight-indigo Pirate Tricorne Hat with golden star emblem!
+            '<path d="M-25 -36 C-16 -60 18 -62 28 -38 Q2 -30 -25 -36 Z" fill="#2A1F5C"/>' +
+            '<path d="M-16 -44 Q2 -52 18 -43" fill="none" stroke="#534696" stroke-width="3" stroke-linecap="round" opacity="0.65"/>' +
+            roundStar(2, -46, 6.2, 2.8, 0, C.starHi) +
+          "</g></g>" +
+
+          // --- SAILOR BOY WITH GOLDEN SPYGLASS (Front rider on bear!) ---
+          '<g transform="translate(26 -40)"><g class="et-rider-bob">' +
+            // Plump blue-white striped sailor shirt
+            '<path d="M-16 -10 Q0 -14 16 -10 C19 4 17 18 14 28 Q0 32 -14 28 C-17 18 -19 4 -16 -10 Z" fill="#FFFDF6"/>' +
+            '<path d="M-16 -2 H16 M-16 7 H16 M-15 16 H15" stroke="#2D7DD2" stroke-width="3.6"/>' +
+            // Plump head + expressive cute face
+            '<circle cx="4" cy="-29" r="16.5" fill="' + C.skin + '"/>' +
+            buildCuteFace(0, -28, 1, "-0.6s", false) +
+            // Floppy creamy sailor hood cap
+            '<path d="M-20 -28 C-18 -52 12 -54 20 -38 C8 -40 -4 -30 -14 -14 Z" fill="#FFF8E8"/>' +
+            '<path d="M-14 -36 Q2 -45 14 -38" fill="none" stroke="#90D4F8" stroke-width="3" stroke-linecap="round" opacity="0.7"/>' +
+            // Raised plump arm holding GOLDEN BRASS SPYGLASS scanning the horizon!
+            '<g transform="translate(12 -8)"><g class="et-spyglass-scan">' +
+              '<path d="M-4 4 C6 0 18 -4 25 -16 C28 -22 20 -26 15 -20 C10 -12 2 -8 -6 -6 Z" fill="#2D7DD2"/>' +
+              '<circle cx="22" cy="-20" r="6" fill="' + C.skin + '"/>' +
+              '<path d="M4 -24 L46 -30 L48 -17 L4 -18 Z" fill="' + C.star + '"/>' +
+              '<path d="M8 -22 L43 -26" stroke="' + C.starHi + '" stroke-width="2.6" stroke-linecap="round"/>' +
+              '<path d="M22 -27 L22 -18 M35 -29 L35 -17" stroke="' + C.starShade + '" stroke-width="2.4"/>' +
+            "</g></g>" +
+          "</g></g>" +
+
+          // --- PLUMP FURRY FRIENDLY BROWN BEAR BODY (Risograph crayon modeled!) ---
+          '<path d="M-74 20 C-78 -18 -38 -32 18 -26 C48 -24 68 -42 88 -42 C110 -42 122 -24 126 -12 ' +
+            'C130 -2 122 14 106 20 C90 34 66 52 38 56 L-50 56 C-70 52 -76 38 -74 20 Z" fill="' + C.bear + '"/>' +
+          // Bear crayon sunlit top highlight + belly shade + hatch texture
+          '<path d="M-56 6 C-34 -16 14 -20 50 -14" fill="none" stroke="' + C.bearHi + '" stroke-width="7" stroke-linecap="round" opacity="0.65"/>' +
+          '<path d="M-52 46 Q8 54 64 42" fill="none" stroke="' + C.bearDark + '" stroke-width="10" stroke-linecap="round" opacity="0.45"/>' +
+          buildHatch(-38, 34, 5, 9, -2, C.bearDark, 0.38) +
+          // Bear round ear, warm snout, shiny nose, Dilek Kaşifi glossy eye & rosy cheek!
+          '<circle cx="78" cy="-40" r="10.5" fill="' + C.bearDark + '"/>' +
+          '<circle cx="78" cy="-40" r="5" fill="' + C.bearSnout + '"/>' +
+          '<ellipse cx="114" cy="-12" rx="13" ry="9.5" fill="' + C.bearSnout + '"/>' +
+          '<ellipse cx="123" cy="-15" rx="5.2" ry="4" fill="#33201A"/>' +
+          '<circle cx="124.5" cy="-16.5" r="1.4" fill="#fff" opacity="0.75"/>' +
+          '<g class="et-eyes" style="animation-delay:-2.1s">' +
+            '<ellipse cx="99" cy="-22" rx="4" ry="5.5" fill="' + C.eye + '"/>' +
+            '<circle cx="100.3" cy="-24" r="1.6" fill="#fff"/>' +
+          "</g>" +
+          '<ellipse cx="94" cy="-13" rx="6" ry="3.5" fill="' + C.cheek + '" opacity="0.58"/>' +
+          '<path d="M106 -6 Q113 -2 119 -7" fill="none" stroke="' + C.eye + '" stroke-width="2" stroke-linecap="round"/>' +
+
+          // Bear plump foreground legs
+          '<g transform="translate(-32 42)"><g class="et-leg--bear et-leg--bear-b">' +
+            '<path d="M-13 -8 C-16 14 -14 34 -10 46 Q2 52 14 46 C16 32 15 12 12 -8 Z" fill="' + C.bear + '"/>' +
+            '<path d="M-6 2 Q-8 20 -5 36" fill="none" stroke="' + C.bearHi + '" stroke-width="4" stroke-linecap="round" opacity="0.55"/>' +
+          "</g></g>" +
+          '<g transform="translate(54 42)"><g class="et-leg--bear">' +
+            '<path d="M-13 -8 C-14 14 -12 34 -8 46 Q4 52 16 46 C18 32 16 12 12 -8 Z" fill="' + C.bear + '"/>' +
+            '<path d="M-4 2 Q-6 20 -3 36" fill="none" stroke="' + C.bearHi + '" stroke-width="4" stroke-linecap="round" opacity="0.55"/>' +
+          "</g></g>" +
+
+        "</g></g>" +
+      "</g>"
+    );
+  }
+
+  /* ---------- 2. BACK ROW: PRINCESS WITH TALL PINK HAT & HERALD TRUMPET ---------- */
+  function buildPrincess(id) {
+    return (
+      '<g transform="translate(154 684)"><ellipse class="et-shadow" cx="0" cy="0" rx="40" ry="8" fill="#D98A14" opacity="0.22"/></g>' +
+      '<g filter="url(#etInkBack-' + id + ')">' +
+        '<g transform="translate(156 592)"><g class="et-bob" style="animation-delay:-0.25s"><g class="et-sway" style="animation-delay:-0.25s">' +
+          // Plump rose-berry polka-dot medieval gown with crayon fold shading
+          '<path d="M-22 -26 C-42 18 -52 64 -46 94 Q-6 104 28 92 C34 56 24 8 12 -26 Q-4 -32 -22 -26 Z" fill="url(#etFloral-' + id + ')"/>' +
+          '<path d="M-36 88 Q-6 98 22 87" fill="none" stroke="' + C.princessHi + '" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>' +
+          '<path d="M16 4 C24 34 26 62 20 86" fill="none" stroke="' + C.princessDark + '" stroke-width="8" stroke-linecap="round" opacity="0.38"/>' +
+          // Cute hair bun & plump head
+          '<circle cx="-15" cy="-48" r="7.5" fill="#6E3D26"/>' +
+          '<circle cx="2" cy="-54" r="18" fill="' + C.skin + '"/>' +
+          '<path d="M-16 -56 C-16 -74 6 -76 14 -64 C2 -64 -4 -50 -12 -42 Z" fill="#6E3D26"/>' +
+          buildCuteFace(-1, -53, 1, "-1.8s", false) +
+          // Iconic tall pastel-pink cone hat (ribbon anchor matches tip!)
+          '<path d="M-16 -62 L-52 -128 L 12 -74 Q-2 -64 -16 -62 Z" fill="' + C.princessPink + '"/>' +
+          '<path d="M-44 -116 L-12 -70" fill="none" stroke="' + C.princessHi + '" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>' +
+          // Raised plump sleeve arm + golden-silver herald trumpet!
+          '<g transform="translate(10 -24)"><g class="et-trumpet-bob">' +
+            '<path d="M-4 4 C8 -2 18 -10 24 -24 C28 -30 18 -34 14 -26 C9 -16 2 -10 -8 -6 Z" fill="' + C.princessRose + '"/>' +
+            '<circle cx="22" cy="-28" r="6" fill="' + C.skin + '"/>' +
+            '<path d="M12 -33 L56 -47 L59 -25 L12 -27 Z" fill="#FFF2B8"/>' +
+            '<path d="M16 -30 L52 -40" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>' +
+            '<ellipse cx="57" cy="-36" rx="4.5" ry="11" fill="' + C.star + '"/>' +
+          "</g></g>" +
+        "</g></g></g>" +
+      "</g>"
+    );
+  }
+
+  /* ---------- 3. FRONT ROW: BALLERINA WITH GLOWING STAR WAND (Left Hero) ---------- */
+  function buildBallerina(id) {
+    return (
+      '<g transform="translate(76 764)"><ellipse class="et-shadow" cx="0" cy="0" rx="34" ry="7" fill="#D98A14" opacity="0.24"/></g>' +
+      '<g filter="url(#etInk-' + id + ')">' +
+        '<g transform="translate(76 668)"><g class="et-bob--leap">' +
+          // Extended graceful back arabesque leg (plump Bezier, zero sticks!)
+          '<path d="M-6 14 C-24 18 -40 24 -54 28 C-58 30 -56 38 -48 37 C-34 34 -18 28 -2 24 Z" fill="#FFF7FA"/>' +
+          '<ellipse cx="-54" cy="33" rx="9" ry="5" transform="rotate(-14 -54 33)" fill="' + C.tutuDeep + '"/>' +
+          // Standing pointe leg (plump tapered leg + ballet slipper)
+          '<path d="M-5 16 C-6 36 -5 54 -3 68 Q2 72 6 68 C7 54 7 36 6 16 Z" fill="#FFF7FA"/>' +
+          '<ellipse cx="2" cy="72" rx="6" ry="10" fill="' + C.tutuDeep + '"/>' +
+          // Back arm raising GLOWING STAR WAND!
+          '<g transform="translate(10 -22)"><g class="et-wand-wave">' +
+            '<path d="M-4 4 C8 -2 20 -10 28 -18 C32 -22 25 -28 20 -23 C12 -16 2 -10 -6 -4 Z" fill="' + C.skinWarm + '"/>' +
+            '<path d="M26 -20 L16 -72" stroke="#FFF4D6" stroke-width="4.2" stroke-linecap="round"/>' +
+            roundStar(15, -76, 15.5, 7, -10, C.star) +
+            roundStar(15, -76, 8, 3.6, -10, C.starHi) +
+          "</g></g>" +
+          // Plump layered risograph ballet tutu skirt
+          '<path d="M-32 4 C-44 20 -26 30 2 30 C30 30 42 18 30 2 Q0 12 -32 4 Z" fill="' + C.tutuPink + '"/>' +
+          '<path d="M-24 14 Q0 24 24 14" fill="none" stroke="' + C.tutuLight + '" stroke-width="4" stroke-linecap="round"/>' +
+          // Bodice + crayon highlight
+          '<path d="M-13 -28 Q2 -33 16 -26 C19 -14 19 -4 17 8 Q2 13 -15 8 C-17 -4 -17 -14 -13 -28 Z" fill="' + C.tutuDeep + '"/>' +
+          '<path d="M-8 -20 Q-10 -8 -7 2" fill="none" stroke="' + C.tutuLight + '" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>' +
+          // Graceful outstretched front arm
+          '<path d="M12 -18 C22 -16 32 -16 40 -19 C44 -20 44 -12 39 -10 C30 -8 20 -9 10 -10 Z" fill="' + C.skinWarm + '"/>' +
+          // Hair bun + pink bow + plump warm-toned head & expressive Dilek Kaşifi face!
+          '<circle cx="-13" cy="-58" r="9.5" fill="#3B241C"/>' +
+          '<path d="M-6 -55 L5 -63 L7 -50 Z" fill="' + C.tutuPink + '"/>' +
+          '<circle cx="4" cy="-48" r="17.5" fill="' + C.skinWarm + '"/>' +
+          '<path d="M-13 -50 C-12 -68 14 -68 19 -52 C8 -56 -4 -54 -13 -50 Z" fill="#3B241C"/>' +
+          buildCuteFace(1, -47, 1, "-0.3s", true) +
+        "</g></g>" +
+      "</g>"
+    );
+  }
+
+  /* ---------- 4. FRONT ROW: LITTLE AVIATOR BOY WITH RED AIRPLANE ---------- */
+  function buildAviator(id) {
+    return (
+      '<g transform="translate(166 764)"><ellipse class="et-shadow" cx="0" cy="0" rx="34" ry="7" fill="#D98A14" opacity="0.24"/></g>' +
+      '<g filter="url(#etInk-' + id + ')">' +
+        '<g transform="translate(166 680)"><g class="et-bob" style="animation-delay:-0.12s"><g class="et-sway" style="animation-delay:-0.12s">' +
+          // Plump running legs + chunky boots
+          buildPlumpLeg("et-leg--a", -8, 22, C.skinShade, "#A65C2E", "#E09A60", 0.96, "animation-delay:-0.1s") +
+          buildPlumpLeg("et-leg--b", 9, 22, C.skin, "#B86834", "#F2B072", 0.96, "animation-delay:-0.6s") +
+          // Fluttering cream pilot scarf behind
+          '<g transform="translate(-8 -18)"><g class="et-scarf-flutter">' +
+            '<path d="M0 0 C-26 -4 -44 8 -66 2 C-52 16 -28 14 2 10 Z" fill="#FFF8E6"/>' +
+            '<path d="M-10 5 Q-32 10 -52 6" fill="none" stroke="#F0D090" stroke-width="2.6" stroke-linecap="round"/>' +
+          "</g></g>" +
+          // Golden ochre shorts
+          '<path d="M-18 6 L18 8 C20 18 19 26 16 32 L-16 32 C-19 26 -20 18 -18 6 Z" fill="' + C.pilotGold + '"/>' +
+          // Plump bright red aviator sweater + crayon shading & hatch
+          '<path d="M-17 -26 Q1 -31 18 -24 C21 -12 20 2 18 12 L-18 10 C-20 0 -20 -14 -17 -26 Z" fill="' + C.pilotRed + '"/>' +
+          '<path d="M-11 -18 Q-13 -4 -10 4" fill="none" stroke="#FF8474" stroke-width="4" stroke-linecap="round" opacity="0.8"/>' +
+          buildHatch(2, 2, 3, 5, -3, C.pilotDark, 0.4) +
+          // Raised arm zooming vintage RED PROPELLER AIRPLANE!
+          '<g transform="translate(-10 -18)"><g class="et-plane-zoom">' +
+            '<path d="M-5 4 C-10 -8 -16 -22 -20 -34 C-22 -40 -12 -43 -8 -36 C-3 -24 2 -12 6 0 Z" fill="' + C.pilotRed + '"/>' +
+            '<circle cx="-16" cy="-38" r="6" fill="' + C.skin + '"/>' +
+            // Chunky red risograph toy airplane
+            '<g transform="translate(-14 -54) rotate(10)">' +
+              '<path d="M-28 -4 L20 -9 L30 0 L20 9 L-28 6 Z" fill="' + C.capeDark + '"/>' +
+              '<path d="M-8 -18 L11 -18 L13 18 L-6 18 Z" fill="' + C.pilotRed + '"/>' +
+              '<path d="M-22 -1 L18 -4" stroke="#FF8C80" stroke-width="3" stroke-linecap="round"/>' +
+              '<path d="M31 -12 L31 12" stroke="' + C.star + '" stroke-width="4" stroke-linecap="round"/>' +
+            "</g>" +
+          "</g></g>" +
+          // Front swinging arm
+          '<g transform="translate(14 -14)"><g class="et-arm-swing">' +
+            '<path d="M-4 -4 C6 0 16 6 22 12 C26 16 20 22 14 18 C6 13 -2 8 -8 4 Z" fill="' + C.pilotRed + '"/>' +
+            '<circle cx="20" cy="15" r="5.5" fill="' + C.skin + '"/>' +
+          "</g></g>" +
+          // Plump head + leather aviator helmet + big bright goggles!
+          '<circle cx="4" cy="-42" r="17.5" fill="' + C.skin + '"/>' +
+          '<path d="M-15 -42 C-17 -66 16 -70 25 -50 C14 -54 0 -48 -8 -32 Z" fill="' + C.pilotCap + '"/>' +
+          '<ellipse cx="7" cy="-56" rx="7.5" ry="5.8" fill="#FFFDF4"/>' +
+          '<ellipse cx="7" cy="-56" rx="4.5" ry="3.2" fill="#8CD8FF"/>' +
+          '<ellipse cx="19" cy="-53" rx="6.5" ry="5.2" fill="#FFFDF4"/>' +
+          '<ellipse cx="19" cy="-53" rx="3.8" ry="2.8" fill="#8CD8FF"/>' +
+          buildCuteFace(1, -41, 1, "-1.5s", true) +
+        "</g></g></g>" +
+      "</g>"
+    );
+  }
+
+  /* ---------- 5. FRONT ROW: COWGIRL ON WOODEN HOBBY HORSE ---------- */
+  function buildCowgirl(id) {
+    return (
+      '<g transform="translate(266 764)"><ellipse class="et-shadow" cx="0" cy="0" rx="42" ry="8" fill="#D98A14" opacity="0.24"/></g>' +
+      '<g filter="url(#etInk-' + id + ')">' +
+        '<g transform="translate(266 682)"><g class="et-bob--gallop">' +
+          // Hobby horse wooden stick + turquoise rolling wheel + cute dappled horse head!
+          '<g class="et-hobby-rock">' +
+            '<path d="M-44 64 L38 -14" stroke="#D99852" stroke-width="7.5" stroke-linecap="round"/>' +
+            '<circle cx="-46" cy="66" r="8.5" fill="#33BFA9"/>' +
+            '<circle cx="-46" cy="66" r="3" fill="#FFF8E6"/>' +
+            '<g transform="translate(42 -18) rotate(12)">' +
+              '<path d="M-14 16 L-8 -16 C2 -26 20 -18 26 -4 L20 14 L4 9 L-4 20 Z" fill="' + C.horseBody + '"/>' +
+              '<path d="M-11 -12 L-19 8" stroke="#9C7A5B" stroke-width="7" stroke-linecap="round"/>' +
+              '<circle cx="9" cy="-7" r="2.6" fill="' + C.eye + '"/>' +
+              '<circle cx="10" cy="-8" r="0.9" fill="#fff"/>' +
+              '<path d="M-4 -9 L20 -2 M6 -13 L10 5" stroke="' + C.cape + '" stroke-width="2.4" stroke-linecap="round"/>' +
+            "</g>" +
+          "</g>" +
+          // Plump galloping pink pants legs & chunky cream cowboy boots
+          buildPlumpLeg("et-leg--a", -7, 18, C.cowgirlDark, "#FFF7EC", "#FFE2B2", 1.0, "animation-delay:-0.35s") +
+          buildPlumpLeg("et-leg--b", 9, 18, C.cowgirlPink, "#FFF7EC", "#FFE2B2", 1.0, "animation-delay:-0.85s") +
+          // Plump pink plaid western shirt
+          '<path d="M-15 -24 Q0 -28 16 -22 C19 -8 18 8 16 22 L-16 22 C-18 8 -18 -8 -15 -24 Z" fill="url(#etPlaidPink-' + id + ')"/>' +
+          // Arm holding reins
+          '<path d="M6 -14 C16 -12 24 -10 30 -8 C34 -6 32 2 26 1 C18 0 10 -2 4 -4 Z" fill="url(#etPlaidPink-' + id + ')"/>' +
+          '<circle cx="30" cy="-4" r="5.5" fill="' + C.skin + '"/>' +
+          // Flowing hair + plump head + cute Dilek Kaşifi face
+          '<path d="M-14 -40 C-24 -26 -24 -12 -14 -8 C-8 -12 -8 -26 -8 -36 Z" fill="#7D4624"/>' +
+          '<circle cx="2" cy="-40" r="17" fill="' + C.skin + '"/>' +
+          buildCuteFace(0, -39, 1, "-2.4s", true) +
+          // Big iconic warm straw Cowboy Hat with sunlit highlight!
+          '<path d="M-32 -45 Q0 -40 32 -52 Q18 -57 14 -57 L8 -74 Q-8 -76 -16 -58 Q-26 -52 -32 -45 Z" fill="' + C.cowgirlHat + '"/>' +
+          '<path d="M-12 -64 Q0 -69 8 -65" fill="none" stroke="' + C.cowgirlHatHi + '" stroke-width="3.6" stroke-linecap="round"/>' +
+          '<path d="M-15 -56 Q0 -52 14 -56" fill="none" stroke="' + C.cape + '" stroke-width="3.2" stroke-linecap="round"/>' +
+        "</g></g>" +
+      "</g>"
+    );
+  }
+
+  /* ---------- 6. FRONT ROW: GREEN ELF CARRYING ROYAL CAPE ---------- */
+  function buildGreenElf(id) {
+    return (
+      '<g transform="translate(362 764)"><ellipse class="et-shadow" cx="0" cy="0" rx="34" ry="7" fill="#D98A14" opacity="0.24"/></g>' +
+      '<g filter="url(#etInk-' + id + ')">' +
+        '<g transform="translate(362 678)"><g class="et-bob" style="animation-delay:-0.32s"><g class="et-sway" style="animation-delay:-0.32s">' +
+          // Plump marching emerald legs & warm ochre boots
+          buildPlumpLeg("et-leg--a", -8, 20, C.elfDark, "#C46E2B", "#F5B86A", 1.0, "animation-delay:-0.25s") +
+          buildPlumpLeg("et-leg--b", 9, 20, C.elfGreen, "#D97E34", "#FFD08A", 1.0, "animation-delay:-0.75s") +
+          // Plump green elf tunic + Make-A-Wish golden star badge + crayon shading
+          '<path d="M-17 -26 Q0 -30 17 -24 C20 -8 19 8 17 24 L-17 24 C-19 8 -20 -8 -17 -26 Z" fill="' + C.elfGreen + '"/>' +
+          '<path d="M-11 -16 Q-13 0 -10 14" fill="none" stroke="' + C.elfLight + '" stroke-width="4" stroke-linecap="round" opacity="0.72"/>' +
+          roundStar(7, 2, 6.2, 2.8, 8, C.star) +
+          // Outstretched arm joyfully lifting the Prince's crimson cape!
+          '<path d="M10 -12 C20 -10 28 -6 34 -3 C38 0 34 8 28 6 C20 4 12 0 6 -2 Z" fill="' + C.elfGreen + '"/>' +
+          '<circle cx="33" cy="1" r="5.5" fill="' + C.skin + '"/>' +
+          // Plump head + chestnut bangs + cute face
+          '<circle cx="3" cy="-42" r="17" fill="' + C.skin + '"/>' +
+          '<path d="M-13 -48 C-4 -58 10 -56 17 -46 L-4 -38 Z" fill="#7D4826"/>' +
+          buildCuteFace(0, -41, 1, "-0.9s", true) +
+          // Pointy striped mint-green elf hat with glowing cream pom-pom!
+          '<path d="M-15 -47 L-30 -98 L19 -54 Q2 -45 -15 -47 Z" fill="' + C.elfLight + '"/>' +
+          '<path d="M-19 -62 L10 -62 M-24 -76 L1 -74" stroke="' + C.elfGreen + '" stroke-width="3.6" stroke-linecap="round"/>' +
+          '<circle cx="-31" cy="-100" r="7" fill="' + C.starHi + '"/>' +
+        "</g></g></g>" +
+      "</g>"
+    );
+  }
+
+  /* ---------- 7. FRONT ROW LEADER: LITTLE PRINCE WITH CROWN, RED CAPE & GLOWING LANTERN ---------- */
+  function buildPrinceLeader(id) {
+    return (
+      '<g transform="translate(454 764)"><ellipse class="et-shadow" cx="0" cy="0" rx="44" ry="8.5" fill="#D98A14" opacity="0.26"/></g>' +
+      '<g filter="url(#etInk-' + id + ')">' +
+        '<g transform="translate(454 666)"><g class="et-bob"><g class="et-sway">' +
+
+          // Flowing Crimson Royal Cape trailing back to the Elf's hand!
+          '<g transform="translate(-6 -26)"><g class="et-cape-flutter">' +
+            '<path d="M0 0 C-22 30 -44 76 -76 74 C-92 72 -96 50 -78 24 C-64 2 -28 -16 0 0 Z" fill="' + C.cape + '"/>' +
+            '<path d="M-10 14 C-28 40 -48 64 -74 64" fill="none" stroke="' + C.capeDark + '" stroke-width="5" stroke-linecap="round" opacity="0.52"/>' +
+            '<path d="M-16 2 C-38 14 -58 32 -70 46" fill="none" stroke="' + C.capeHi + '" stroke-width="3.5" stroke-linecap="round" opacity="0.72"/>' +
+          "</g></g>" +
+
+          // Tall Rustic Wooden Lantern Pole & BIG SWINGING GLOWING YELLOW PAPER LANTERN!
+          '<g transform="translate(18 14)">' +
+            '<path d="M12 68 C7 -24 -4 -160 -20 -344" fill="none" stroke="#B87436" stroke-width="7.5" stroke-linecap="round"/>' +
+            '<path d="M10 62 C5 -24 -6 -160 -22 -340" fill="none" stroke="#F0B870" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>' +
+            // Swinging plump ribbed yellow paper lantern hanging near top of staff!
+            '<g transform="translate(-38 -310)"><g class="et-lantern-swing">' +
+              '<path d="M-12 -14 Q0 -34 16 -14" fill="none" stroke="' + C.lanternCap + '" stroke-width="3.5" stroke-linecap="round"/>' +
+              '<ellipse cx="0" cy="28" rx="40" ry="44" fill="url(#etLanternFill-' + id + ')"/>' +
+              // Warm crayon paper ribs & sunlit glow highlights
+              '<path d="M-34 10 Q0 18 34 10 M-39 27 Q0 35 39 27 M-35 45 Q0 52 35 45" fill="none" stroke="' + C.lanternShade + '" stroke-width="2.6" stroke-linecap="round" opacity="0.68"/>' +
+              '<path d="M-22 6 Q-26 26 -18 48" fill="none" stroke="' + C.lanternHi + '" stroke-width="5.5" stroke-linecap="round" opacity="0.88"/>' +
+              // Glowing Make-A-Wish star motif right on the lantern face!
+              roundStar(0, 27, 13, 5.8, 0, "#FFFDF2", ' opacity="0.92"') +
+              // Lantern wooden caps & bright coral tassel!
+              '<rect x="-15" y="-16" width="30" height="7" rx="3" fill="' + C.lanternCap + '"/>' +
+              '<rect x="-14" y="69" width="28" height="7" rx="3" fill="' + C.lanternCap + '"/>' +
+              '<path d="M0 76 L-8 98 L0 92 L8 98 Z" fill="' + C.cape + '"/>' +
+            "</g></g>" +
+          "</g>" +
+
+          // Plump marching Prince legs (white socks + chunky buckled shoes)
+          buildPlumpLeg("et-leg--a", -8, 30, "#FFFDF6", "#2A1F5C", "#FFE078", 1.06, "animation-delay:0s") +
+          buildPlumpLeg("et-leg--b", 9, 30, "#FFFDF6", "#2A1F5C", "#FFE078", 1.06, "animation-delay:-0.5s") +
+
+          // Plump teal-plaid royal bloomers
+          '<path d="M-18 8 L20 8 C26 22 24 38 10 40 L-14 38 C-24 34 -24 20 -18 8 Z" fill="url(#etPlaidTeal-' + id + ')"/>' +
+          // Plump turquoise tunic + crayon highlight + hatch
+          '<path d="M-17 -28 Q0 -33 17 -26 C20 -12 19 4 17 16 L-17 16 C-19 4 -20 -12 -17 -28 Z" fill="' + C.tunicTeal + '"/>' +
+          '<path d="M-10 -18 Q-12 -4 -9 8" fill="none" stroke="' + C.tunicTealHi + '" stroke-width="4" stroke-linecap="round" opacity="0.82"/>' +
+          buildHatch(2, 4, 3, 5, -3, C.tunicTealDark, 0.36) +
+          // Crimson cape neck clasp & bow
+          '<path d="M-13 -30 Q2 -22 18 -27 L26 -18 L12 -20 Z" fill="' + C.cape + '"/>' +
+          // Plump arm gripping the lantern pole
+          '<path d="M6 -18 C14 -12 20 -2 24 6 C27 11 19 16 14 10 C10 2 4 -6 0 -10 Z" fill="' + C.tunicTeal + '"/>' +
+          '<circle cx="22" cy="8" r="6" fill="' + C.skin + '"/>' +
+
+          // Plump Prince head + sunny blonde curls + expressive Dilek Kaşifi face!
+          '<circle cx="2" cy="-48" r="18.5" fill="' + C.skin + '"/>' +
+          '<path d="M-17 -48 C-20 -70 8 -74 19 -58 C6 -60 -4 -50 -10 -36 Z" fill="#F2C85B"/>' +
+          buildCuteFace(0, -47, 1, "-0.1s", true) +
+          // Bold Regal Orange-Gold Crown perched proudly on top!
+          '<path d="M-23 -60 L-32 -86 L-12 -76 L0 -96 L12 -76 L28 -86 L17 -60 Z" fill="' + C.crown + '"/>' +
+          '<path d="M-18 -64 L12 -64" stroke="' + C.crownHi + '" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<circle cx="-13" cy="-70" r="2.8" fill="' + C.crownHi + '"/>' +
+          '<circle cx="0" cy="-73" r="3.4" fill="#FFFBE2"/>' +
+          '<circle cx="12" cy="-70" r="2.8" fill="' + C.crownHi + '"/>' +
+
+        "</g></g></g>" +
+      "</g>"
+    );
+  }
+
+  /* ---------- Painterly Festival Magic Wake & Crayon Streaks (exact Dilek Kaşifi buildTail!) ---------- */
+  function buildFestivalWake(id, rnd) {
+    var P0 = { x: 430, y: 392 }, P1 = { x: 320, y: 318 }, P2 = { x: 185, y: 268 }, P3 = { x: 18, y: 215 };
+    var streaks = "";
+    var cols = ["#FFFFFF", "#3FE0C4", "#FFE65A", "#FF8FB8", "#A68CFF", "#FF9A3C", "#9BEA6A"];
+    for (var i = 0; i < 30; i++) {
+      var t = 0.06 + rnd() * 0.86;
+      var p = bezier(P0, P1, P2, P3, t);
+      var q = bezier(P0, P1, P2, P3, Math.min(1, t + 0.02));
+      var ang = Math.atan2(q.y - p.y, q.x - p.x);
+      var off = (rnd() - 0.5) * (28 + 130 * t);
+      var px = p.x - Math.sin(ang) * off;
+      var py = p.y + Math.cos(ang) * off;
+      var len = 14 + rnd() * 34;
+      var a2 = ang + (rnd() - 0.5) * 0.35;
+      streaks +=
+        '<line x1="' + f(px) + '" y1="' + f(py) + '" x2="' + f(px + Math.cos(a2) * len) + '" y2="' + f(py + Math.sin(a2) * len) +
+        '" stroke="' + cols[Math.floor(rnd() * cols.length)] + '" stroke-width="' + f(2.6 + rnd() * 3.8) +
+        '" stroke-linecap="round" opacity="' + f(0.5 + rnd() * 0.45) + '"/>';
+    }
+    var sparks = "";
+    for (var k = 0; k < 10; k++) {
+      var pt = bezier(P0, P1, P2, P3, 0.08 + rnd() * 0.84);
+      sparks +=
+        '<g class="et-twinkle" style="animation-delay:-' + f(rnd() * 2.4) + 's">' +
+          sparkle(f(pt.x + (rnd() - 0.5) * 95), f(pt.y + (rnd() - 0.5) * 85), f(4.5 + rnd() * 5.5), "#FFFFFF") +
+        "</g>";
+    }
+    return (
+      '<g class="et-tail">' +
+        // Glowing sun-aura behind the swinging paper lantern
+        '<circle class="et-lantern-glow" filter="url(#etGlow-' + id + ')" cx="432" cy="396" r="120" fill="url(#etLanternAura-' + id + ')"/>' +
+        // Painterly sweeping festival magic stream
+        '<path filter="url(#etGlow-' + id + ')" fill="url(#etTail-' + id + ')" d="M442 362 C335 288 188 214 14 176 L0 318 C172 332 325 384 426 426 Z"/>' +
+        '<g filter="url(#etWobble-' + id + ')">' + streaks + "</g>" +
+        sparks +
+      "</g>"
+    );
+  }
+
+  /* ---------- Floating Magic Particles from Lantern, Trumpet & Ballerina Wand (CSS driven!) ---------- */
+  function buildParticles(rnd) {
+    var sources = [
+      { x: 428, y: 396, n: 18, dirX: -1 }, // Lantern trail
+      { x: 222, y: 530, n: 9, dirX: 0.45 }, // Princess trumpet notes
+      { x: 102, y: 572, n: 11, dirX: -0.65 } // Ballerina star wand
+    ];
+    var out = "";
+    sources.forEach(function (src) {
+      out += '<g transform="translate(' + src.x + " " + src.y + ')">';
+      for (var i = 0; i < src.n; i++) {
+        var dx = src.dirX * (90 + rnd() * 210);
+        var dy = -(40 + rnd() * 130);
+        var dur = 2.0 + rnd() * 1.9;
+        var col = C.magic[Math.floor(rnd() * C.magic.length)];
+        var type = rnd();
+        var shape;
+        if (type < 0.45) {
+          var len = 12 + rnd() * 20;
+          var deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+          shape = '<line x1="' + f(-len / 2) + '" y1="0" x2="' + f(len / 2) + '" y2="0" transform="rotate(' + f(deg) +
+            ')" stroke="' + col + '" stroke-width="' + f(2.8 + rnd() * 2.6) + '" stroke-linecap="round"/>';
+        } else if (type < 0.82) {
+          var R = 4.5 + rnd() * 6;
+          shape = roundStar(0, 0, R, R * 0.46, rnd() * 60, col === "#FFFFFF" ? "#FFE34D" : col);
+        } else {
+          shape = '<circle r="' + f(2 + rnd() * 1.8) + '" fill="#FFFFFF"/>';
+        }
+        out += '<g class="et-p" style="--dx:' + f(dx) + "px;--dy:" + f(dy) + "px;--dur:" + f(dur) + "s;animation-delay:-" + f(rnd() * dur) + 's">' + shape + "</g>";
+      }
+      out += "</g>";
+    });
+    return out;
+  }
+
+  /* ---------- Drifting Risograph Misprint Stars + Festive Overhead Bunting ---------- */
+  function buildSkyAndBunting(id, rnd) {
+    var cols = ["#FF9EC4", "#FFCF3F", "#A68CFF", "#FF9A3C", "#3FE0C4", "#FF7FA8"];
+    var out = "<g>";
+    // Drifting spinning risograph offset-print stars (exact Dilek Kaşifi signature!)
+    for (var i = 0; i < 9; i++) {
+      var y = 62 + rnd() * 255;
+      var R = 12 + rnd() * 20;
+      var col = cols[i % cols.length];
+      var dur = 24 + rnd() * 22;
+      out +=
+        '<g class="et-drift" style="--dur:' + f(dur) + "s;animation-delay:-" + f(rnd() * dur) + 's">' +
+          '<g transform="translate(720 ' + f(y) + ')">' +
+            '<g class="et-spin" style="--spin:' + f(14 + rnd() * 18) + "s;animation-direction:" + (rnd() > 0.5 ? "normal" : "reverse") + '">' +
+              roundStar(3, 2.5, R, R * 0.46, 0, col, ' opacity="0.44"') +
+              roundStar(0, 0, R, R * 0.46, 0, col, ' opacity="0.82"') +
+              '<path d="M' + f(-R * 0.25) + " " + f(-R * 0.35) + " l" + f(R * 0.18) + " " + f(R * 0.3) +
+              '" stroke="#FFFFFF" stroke-width="' + f(R * 0.1) + '" stroke-linecap="round" opacity="0.78"/>' +
+            "</g>" +
+          "</g>" +
+        "</g>";
+    }
+    // Twinkling 4-point white sparkles across sky
+    for (var k = 0; k < 16; k++) {
+      out +=
+        '<g class="et-twinkle" style="animation-delay:-' + f(rnd() * 2.6) + 's">' +
+          sparkle(f(16 + rnd() * 508), f(36 + rnd() * 380), f(3.5 + rnd() * 5), "#FFFFFF") +
+        "</g>";
+    }
+
+    // Celebratory hand-drawn Risograph Festival Bunting Pennants across top!
+    var flagCols = ["#FF6B93", "#FFCF3F", "#33BFA9", "#FF8A2A", "#8E7CF2", "#E8362B", "#6FE2CF", "#FF9EC4"];
+    var flags = "";
+    var count = 10;
+    for (var fi = 0; fi < count; fi++) {
+      var u0 = (fi + 0.15) / count;
+      var u1 = (fi + 0.85) / count;
+      var um = (u0 + u1) * 0.5;
+      var x0 = -10 + u0 * 560;
+      var x1 = -10 + u1 * 560;
+      var xm = -10 + um * 560;
+      var sag0 = Math.sin(u0 * Math.PI) * 62 + 34;
+      var sag1 = Math.sin(u1 * Math.PI) * 62 + 34;
+      var sagM = Math.sin(um * Math.PI) * 62 + 76;
+      var fc = flagCols[fi % flagCols.length];
+      flags +=
+        '<path d="M' + f(x0) + " " + f(sag0) + " L" + f(x1) + " " + f(sag1) + " L" + f(xm) + " " + f(sagM) + ' Z" fill="' + fc + '"/>' +
+        '<circle cx="' + f(xm) + '" cy="' + f((sag0 + sag1) * 0.5 + 14) + '" r="2.6" fill="#FFFDF5" opacity="0.82"/>';
+    }
+    out +=
+      '<g class="et-bunting-sway" filter="url(#etWobble-' + id + ')">' +
+        '<path d="M-12 32 Q270 158 552 32" fill="none" stroke="' + C.ink + '" stroke-width="3.2" stroke-linecap="round"/>' +
+        flags +
+      "</g>";
+
+    return out + "</g>";
+  }
+
+  /* ---------- Seamless Scrolling Sunlit Meadow Ground (exact Dilek Kaşifi buildGround!) ---------- */
+  function buildGroundTile(x0) {
+    var g = '<g transform="translate(' + x0 + ' 0)">';
+    // Hand-drawn wavy crayon horizon line
+    g += '<path d="M0 756 Q75 751 150 756 Q225 761 300 756" fill="none" stroke="#E0731A" stroke-width="3.8" stroke-linecap="round" opacity="0.9"/>';
+    // Warm crayon ground texture dashes
+    [[24, 780], [92, 796], [166, 776], [238, 790], [274, 808], [130, 814]].forEach(function (d) {
+      g += '<path d="M' + d[0] + " " + d[1] + ' l16 -2.5" stroke="#E88B14" stroke-width="2.8" stroke-linecap="round" opacity="0.52"/>';
+    });
+    // Fresh green grass tufts
+    [36, 138, 242].forEach(function (x) {
+      g += '<path d="M' + x + " 756 q-2 -11 -7 -16 M" + x + " 756 q1 -14 3 -20 M" + x + ' 756 q3 -10 9 -13" fill="none" stroke="#36B357" stroke-width="2.8" stroke-linecap="round"/>';
+    });
+    // Cute 5-petal risograph wildflowers
+    [[94, "#FF7EA8"], [194, "#8E7CF2"], [280, "#29C7B8"]].forEach(function (fl) {
+      var x = fl[0];
+      g += '<path d="M' + x + ' 756 q-1 -11 1 -18" fill="none" stroke="#36B357" stroke-width="2.5" stroke-linecap="round"/>';
+      for (var p = 0; p < 5; p++) {
+        var a = (p / 5) * Math.PI * 2;
+        g += '<circle cx="' + f(x + 1 + Math.cos(a) * 4.8) + '" cy="' + f(736 + Math.sin(a) * 4.8) + '" r="3.6" fill="' + fl[1] + '"/>';
+      }
+      g += '<circle cx="' + (x + 1) + '" cy="736" r="2.7" fill="#FF9A1F"/>';
+    });
+    // Warm golden pebbles
+    g += '<ellipse cx="64" cy="762" rx="6.5" ry="3.2" fill="#F0A524"/><ellipse cx="218" cy="763" rx="5" ry="2.6" fill="#F0A524"/>';
+    return g + "</g>";
+  }
+
+  function buildGround() {
+    var tiles = "";
+    for (var k = -1; k <= 4; k++) tiles += buildGroundTile(k * TILE);
+    return (
+      "<g>" +
+        '<rect x="-600" y="756" width="2000" height="420" fill="#FFC933" opacity="0.92"/>' +
+        '<rect x="-600" y="756" width="2000" height="42" fill="#FFE066" opacity="0.55"/>' +
+        '<g class="et-ground-scroll">' + tiles + "</g>" +
+      "</g>"
+    );
+  }
+
+  /* ---------- Dynamic Waving Silk Ribbon Path Generator ---------- */
   function waveRibbon(anchorX, anchorY, len, dirX, dirY, t, phase, amp, freq) {
     var segs = 12;
     var perpX = -dirY;
@@ -146,8 +782,8 @@
     var d = "";
     for (var i = 0; i <= segs; i++) {
       var u = i / segs;
-      var w = (Math.sin(u * freq - t * 4.8 + phase) + 0.35 * Math.sin(u * (freq * 1.9) - t * 7.6 + phase)) * amp * Math.pow(u, 1.15);
-      var arch = Math.sin(u * Math.PI) * (amp * 0.55);
+      var w = (Math.sin(u * freq - t * 4.8 + phase) + 0.35 * Math.sin(u * (freq * 1.8) - t * 7.4 + phase)) * amp * Math.pow(u, 1.12);
+      var arch = Math.sin(u * Math.PI) * (amp * 0.5);
       var px = anchorX + dirX * (u * len) + perpX * (w - arch);
       var py = anchorY + dirY * (u * len) + perpY * (w - arch);
       d += (i === 0 ? "M " : " L ") + f(px) + " " + f(py);
@@ -155,514 +791,91 @@
     return d;
   }
 
-  /* ---------- Soft Pencil Cross-Hatch Ground Shadow ---------- */
-  function buildGroundShadow(rnd) {
-    var strokes = "";
-    for (var i = 0; i < 48; i++) {
-      var x = 18 + rnd() * 504;
-      var y = 742 + rnd() * 68;
-      var len = 24 + rnd() * 58;
-      strokes +=
-        '<line x1="' + f(x) + '" y1="' + f(y) + '" x2="' + f(x + len) + '" y2="' + f(y + (rnd() - 0.5) * 6) +
-        '" stroke="#504A4C" stroke-width="' + f(1.2 + rnd() * 1.6) + '" stroke-linecap="round" opacity="' + f(0.14 + rnd() * 0.2) + '"/>';
-    }
-    return (
-      '<g>' +
-        '<ellipse cx="270" cy="774" rx="252" ry="38" fill="#5D5658" opacity="0.34"/>' +
-        strokes +
-      "</g>"
-    );
-  }
-
-  /* ---------- 1. BALLERINA WITH GLOWING STAR WAND (Far Left) ---------- */
-  function buildBallerina(id) {
-    return (
-      '<g class="et-char et-ballerina" transform="translate(86 672)">' +
-        // Back extended arabesque leg (gracefully raised!)
-        '<g class="et-bal-leg-back" transform="translate(-8 12)">' +
-          '<path d="M 0 0 L -46 18 L -54 22" fill="none" stroke="#FFF7F8" stroke-width="8" stroke-linecap="round"/>' +
-          '<path d="M 0 0 L -46 18 L -54 22" fill="none" stroke="' + P.ink + '" stroke-width="1.5" stroke-linecap="round"/>' +
-          '<ellipse cx="-55" cy="23" rx="8" ry="4" transform="rotate(-18 -55 23)" fill="#F29EB8" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-        "</g>" +
-        // Standing pointe leg
-        '<g class="et-bal-leg-front" transform="translate(2 14)">' +
-          '<path d="M 0 0 L 2 52 L 1 66" fill="none" stroke="#FFF7F8" stroke-width="8.5" stroke-linecap="round"/>' +
-          '<path d="M 0 0 L 2 52 L 1 66" fill="none" stroke="' + P.ink + '" stroke-width="1.5" stroke-linecap="round"/>' +
-          '<ellipse cx="1" cy="69" rx="4.5" ry="9" fill="#F29EB8" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-        "</g>" +
-        // Back arm reaching up with GLOWING STAR WAND!
-        '<g class="et-bal-wand" transform="translate(10 -24)">' +
-          '<path d="M 0 0 L 28 -16" stroke="' + P.skinWarm + '" stroke-width="6.5" stroke-linecap="round"/>' +
-          '<path d="M 0 0 L 28 -16" stroke="' + P.ink + '" stroke-width="1.4" stroke-linecap="round"/>' +
-          // Wand stick + glowing golden star!
-          '<line x1="28" y1="-16" x2="18" y2="-66" stroke="#F7EFE8" stroke-width="2.6" stroke-linecap="round"/>' +
-          '<circle class="et-wand-halo" filter="url(#etWandGlow-' + id + ')" cx="18" cy="-68" r="20" fill="#FFF49E" opacity="0.88"/>' +
-          '<path d="' + starPath(18, -68, 13, 5.8, -12, 5) + '" fill="#FFFBE2" stroke="#E8C252" stroke-width="1.3" stroke-linejoin="round"/>' +
-        "</g>" +
-        // Fluffy pink ballet tutu skirt
-        '<path d="M -26 4 C -36 16, -24 24, 0 24 C 24 24, 34 14, 24 2 Q 0 10 -26 4 Z" fill="' + P.tutuPink + '" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        '<path d="M -20 12 Q 0 22 20 12" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.72"/>' +
-        // Pink leotard bodice
-        '<path d="M -11 -28 Q 2 -32 14 -26 L 16 4 Q 2 8 -14 4 Z" fill="#F4A8C0" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        // Front graceful arm
-        '<path d="M 10 -18 Q 26 -14 38 -16" fill="none" stroke="' + P.skinWarm + '" stroke-width="6.5" stroke-linecap="round"/>' +
-        // Head, hair bun & pink ribbon bow
-        '<circle cx="-12" cy="-54" r="8" fill="#3B241C" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-        '<path d="M -5 -52 L 3 -58 L 5 -48 Z" fill="#F4A8C0" stroke="' + P.ink + '" stroke-width="1.2"/>' +
-        '<circle cx="3" cy="-46" r="14.5" fill="' + P.skinWarm + '" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        '<path d="M -11 -48 C -10 -64, 12 -64, 15 -50 C 6 -54, -4 -52, -11 -48 Z" fill="#3B241C"/>' +
-        '<circle cx="7" cy="-45" r="1.5" fill="' + P.ink + '"/>' +
-        '<circle cx="13" cy="-46" r="1.5" fill="' + P.ink + '"/>' +
-        '<ellipse cx="4" cy="-41" rx="3.2" ry="1.9" fill="#E37B78" opacity="0.55"/>' +
-        '<path d="M 7 -39 Q 10 -37 12 -39" fill="none" stroke="' + P.ink + '" stroke-width="1.3" stroke-linecap="round"/>' +
-      "</g>"
-    );
-  }
-
-  /* ---------- 2. PRINCESS WITH TALL PINK HAT & TRUMPET (Center-Left) ---------- */
-  function buildPrincess(id) {
-    return (
-      '<g class="et-char et-princess" transform="translate(212 650)">' +
-        // Flowing floral rose-burgundy medieval gown
-        '<path d="M -26 -30 C -44 14, -56 64, -52 104 Q -10 112 24 102 C 30 62, 20 8, 10 -30 Z" ' +
-          'fill="url(#etFloral-' + id + ')" stroke="' + P.ink + '" stroke-width="1.7"/>' +
-        // Raised arm holding silver herald trumpet!
-        '<g class="et-trumpet-arm" transform="translate(8 -28)">' +
-          '<path d="M 0 0 L 18 -14 L 24 -28" fill="none" stroke="' + P.princessRose + '" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>' +
-          '<path d="M 0 0 L 18 -14 L 24 -28" fill="none" stroke="' + P.ink + '" stroke-width="1.5" stroke-linecap="round"/>' +
-          '<circle cx="24" cy="-30" r="5" fill="' + P.skin + '" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-          // Herald trumpet pointing forward-right
-          '<path d="M 14 -34 L 54 -46 L 56 -28 L 14 -30 Z" fill="#E6DFDA" stroke="' + P.ink + '" stroke-width="1.5" stroke-linejoin="round"/>' +
-          '<ellipse cx="55" cy="-37" rx="3.5" ry="9.5" fill="#C4B9B2" stroke="' + P.ink + '" stroke-width="1.4"/>' +
-        "</g>" +
-        // Head in profile facing right
-        '<circle cx="2" cy="-58" r="15.5" fill="' + P.skin + '" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        '<path d="M -14 -60 C -14 -74, 4 -76, 10 -66 C 0 -64, -4 -52, -10 -46 Z" fill="#6B3D28"/>' +
-        '<circle cx="-13" cy="-52" r="5.5" fill="#6B3D28" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-        '<circle cx="10" cy="-60" r="1.6" fill="' + P.ink + '"/>' +
-        '<ellipse cx="7" cy="-54" rx="3.5" ry="2.2" fill="' + P.cheek + '" opacity="0.6"/>' +
-        // Iconic tall pointed pastel-pink princess cone hat (ribbons attach at tip (-58, -118)!)
-        '<path d="M -16 -64 L -56 -122 L 10 -78 Z" fill="' + P.princessPink + '" stroke="' + P.ink + '" stroke-width="1.6" stroke-linejoin="round"/>' +
-        '<path d="M -46 -112 L -14 -72" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.45"/>' +
-      "</g>"
-    );
-  }
-
-  /* ---------- 3. LITTLE AVIATOR BOY WITH RED AIRPLANE (Front-Left) ---------- */
-  function buildAviator() {
-    return (
-      '<g class="et-char et-aviator" transform="translate(174 694)">' +
-        // Running back leg + brown boot
-        '<g class="et-av-leg-back" transform="translate(-8 20)">' +
-          '<path d="M 0 0 L -22 14 L -34 6" fill="none" stroke="' + P.skin + '" stroke-width="8" stroke-linecap="round"/>' +
-          '<path d="M -28 2 L -44 -2 L -48 16 L -30 18 Z" fill="#7D5836" stroke="' + P.ink + '" stroke-width="1.5" stroke-linejoin="round"/>' +
-        "</g>" +
-        // Running front leg + brown boot
-        '<g class="et-av-leg-front" transform="translate(8 20)">' +
-          '<path d="M 0 0 L 12 24 L 8 42" fill="none" stroke="' + P.skin + '" stroke-width="8.5" stroke-linecap="round"/>' +
-          '<path d="M -2 34 L 18 32 L 26 50 L 2 52 Z" fill="#7D5836" stroke="' + P.ink + '" stroke-width="1.5" stroke-linejoin="round"/>' +
-        "</g>" +
-        // Flowing cream pilot scarf fluttering behind!
-        '<path class="et-av-scarf" d="M -8 -24 C -36 -26, -54 -14, -76 -20 C -58 -6, -34 -10, -8 -14 Z" fill="#FAF4E6" stroke="' + P.ink + '" stroke-width="1.4"/>' +
-        // Ochre shorts
-        '<path d="M -16 8 L 16 10 L 18 28 L -14 28 Z" fill="' + P.pilotGold + '" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        // Red sweater torso
-        '<path d="M -14 -24 Q 2 -28 16 -22 L 16 12 L -16 10 Z" fill="' + P.pilotRed + '" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        // Raised arm zooming RED TOY AIRPLANE!
-        '<g class="et-plane-arm" transform="translate(-10 -18)">' +
-          '<path d="M 0 0 L -14 -34" stroke="' + P.pilotRed + '" stroke-width="10" stroke-linecap="round"/>' +
-          '<path d="M 0 0 L -14 -34" stroke="' + P.ink + '" stroke-width="1.4" stroke-linecap="round"/>' +
-          '<circle cx="-15" cy="-36" r="5" fill="' + P.skin + '" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-          // Red vintage propeller airplane!
-          '<g transform="translate(-14 -48) rotate(12)">' +
-            '<path d="M -24 -2 L 20 -6 L 26 0 L 20 6 L -24 4 Z" fill="#B81D2B" stroke="' + P.ink + '" stroke-width="1.4"/>' +
-            '<path d="M -6 -16 L 10 -16 L 12 16 L -4 16 Z" fill="#D92B3A" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-            '<line x1="27" y1="-10" x2="27" y2="10" stroke="#F4D36A" stroke-width="2.5" stroke-linecap="round"/>' +
-          "</g>" +
-        "</g>" +
-        // Front swinging arm
-        '<path d="M 12 -14 L 28 -4" stroke="' + P.pilotRed + '" stroke-width="9" stroke-linecap="round"/>' +
-        '<circle cx="30" cy="-3" r="4.5" fill="' + P.skin + '" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-        // Head + Leather Aviator Helmet & Goggles!
-        '<circle cx="4" cy="-40" r="14.5" fill="' + P.skin + '" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        '<path d="M -12 -40 C -14 -60, 14 -64, 22 -48 C 12 -52, 0 -46, -6 -32 Z" fill="#9E8B6E" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        '<ellipse cx="7" cy="-52" rx="6.5" ry="4.8" fill="#E6E2D8" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        '<ellipse cx="17" cy="-50" rx="5.5" ry="4.5" fill="#E6E2D8" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        '<circle cx="8" cy="-39" r="1.5" fill="' + P.ink + '"/>' +
-        '<circle cx="14" cy="-40" r="1.5" fill="' + P.ink + '"/>' +
-        '<ellipse cx="6" cy="-35" rx="3" ry="1.8" fill="' + P.cheek + '" opacity="0.65"/>' +
-        '<path d="M 8 -33 Q 11 -31 14 -33" fill="none" stroke="' + P.ink + '" stroke-width="1.3" stroke-linecap="round"/>' +
-      "</g>"
-    );
-  }
-
-  /* ---------- 4. FRIENDLY BROWN BEAR + PIRATE GIRL + SAILOR BOY WITH SPYGLASS ---------- */
-  function buildBearAndRiders() {
-    return (
-      '<g class="et-char et-bear-group" transform="translate(324 654)">' +
-        // --- FRIENDLY BROWN BEAR ---
-        // Bear back legs
-        '<g class="et-bear-leg-a" transform="translate(-44 48)">' +
-          '<path d="M -10 -12 L -16 32 Q -6 38 6 32 L 10 -12 Z" fill="' + P.bearDark + '" stroke="' + P.ink + '" stroke-width="1.6"/>' +
-        "</g>" +
-        '<g class="et-bear-leg-b" transform="translate(32 48)">' +
-          '<path d="M -10 -12 L -8 32 Q 4 38 14 32 L 12 -12 Z" fill="' + P.bearDark + '" stroke="' + P.ink + '" stroke-width="1.6"/>' +
-        "</g>" +
-        // Plump furry brown bear body & sweet head
-        '<path d="M -64 26 C -68 -8, -32 -24, 18 -20 C 44 -20, 62 -36, 78 -36 C 98 -36, 108 -20, 114 -12 C 118 -4, 110 8, 96 14 C 84 26, 62 46, 36 52 L -46 52 C -62 48, -66 38, -64 26 Z" ' +
-          'fill="' + P.bear + '" stroke="' + P.ink + '" stroke-width="1.8"/>' +
-        // Bear ear, snout, button nose & sweet eye
-        '<circle cx="72" cy="-34" r="8" fill="' + P.bearDark + '" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        '<ellipse cx="105" cy="-12" rx="10" ry="7.5" fill="' + P.bearSnout + '"/>' +
-        '<circle cx="113" cy="-14" r="3.6" fill="#2A1A14"/>' +
-        '<circle cx="92" cy="-20" r="2.6" fill="#2A1A14"/>' +
-        '<circle cx="93" cy="-21" r="0.9" fill="#FFFFFF"/>' +
-        '<ellipse cx="89" cy="-13" rx="4.5" ry="2.8" fill="#D87D74" opacity="0.5"/>' +
-
-        // --- PIRATE GIRL (Sitting Back on Bear) ---
-        '<g class="et-pirate" transform="translate(-14 -36)">' +
-          // Riding leg & boot
-          '<path d="M -4 26 L 6 58" stroke="#5A3C2C" stroke-width="11" stroke-linecap="round"/>' +
-          '<path d="M 0 50 L 14 52 L 18 68 L 0 68 Z" fill="#9E7B4F" stroke="' + P.ink + '" stroke-width="1.4"/>' +
-          // Mint striped shirt
-          '<path d="M -12 -10 L 12 -10 L 10 24 L -10 24 Z" fill="#6AC4AC" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-          '<path d="M -11 -2 H11 M -11 6 H11 M -10 14 H10" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>' +
-          // Red polka-dot pirate bandana neckerchief
-          '<path d="M -10 -12 L 10 -12 L 2 2 Z" fill="#D92E32" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-          // Head with pirate eyepatch
-          '<circle cx="2" cy="-26" r="13.5" fill="' + P.skin + '" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-          '<path d="M -12 -24 L -16 -8 M -10 -24 L -10 -6" stroke="#7A492C" stroke-width="4" stroke-linecap="round"/>' +
-          '<line x1="-10" y1="-30" x2="14" y2="-24" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-          '<ellipse cx="5" cy="-27" rx="3.8" ry="3.2" fill="#231F20"/>' +
-          // Black Pirate Tricorne Hat with white skull dot
-          '<path d="M -22 -32 C -14 -52, 16 -54, 24 -34 Q 2 -28 -22 -32 Z" fill="#231F20" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-          '<circle cx="1" cy="-42" r="3.2" fill="#FFFFFF"/>' +
-          '<path d="M -4 -38 L 6 -36 M -4 -36 L 6 -38" stroke="#FFFFFF" stroke-width="1.2"/>' +
-        "</g>" +
-
-        // --- SAILOR BOY WITH GOLDEN SPYGLASS (Sitting Front on Bear) ---
-        '<g class="et-sailor" transform="translate(26 -42)">' +
-          // Blue & white striped sailor jersey
-          '<path d="M -14 -8 L 14 -8 L 12 24 L -12 24 Z" fill="#FFFFFF" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-          '<path d="M -13 -2 H13 M -13 6 H13 M -12 14 H12" stroke="#3674B5" stroke-width="3"/>' +
-          // Raised arm holding GOLDEN SPYGLASS / TELESCOPE!
-          '<g class="et-spyglass" transform="translate(10 -6)">' +
-            '<path d="M 0 0 L 22 -8 L 24 -22" fill="none" stroke="#3674B5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '<path d="M 0 0 L 22 -8 L 24 -22" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="3 4" stroke-linecap="round"/>' +
-            '<circle cx="24" cy="-23" r="4.5" fill="' + P.skin + '" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-            // Golden brass telescope scanning the sky ahead!
-            '<path d="M 4 -24 L 42 -28 L 43 -18 L 4 -20 Z" fill="#E6B83C" stroke="' + P.ink + '" stroke-width="1.5" stroke-linejoin="round"/>' +
-            '<line x1="20" y1="-26" x2="20" y2="-19" stroke="' + P.ink + '" stroke-width="1.4"/>' +
-          "</g>" +
-          // Head & white floppy hood hat
-          '<circle cx="4" cy="-26" r="13.5" fill="' + P.skin + '" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-          '<path d="M -18 -26 C -16 -46, 10 -48, 16 -36 C 6 -36, -6 -28, -14 -14 Z" fill="#FAF7F2" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-          '<circle cx="11" cy="-27" r="1.6" fill="' + P.ink + '"/>' +
-          '<ellipse cx="8" cy="-22" rx="3" ry="1.8" fill="' + P.cheek + '" opacity="0.6"/>' +
-        "</g>" +
-      "</g>"
-    );
-  }
-
-  /* ---------- 5. COWGIRL WITH WOODEN HOBBY HORSE (Front-Center) ---------- */
-  function buildCowgirl(id) {
-    return (
-      '<g class="et-char et-cowgirl" transform="translate(268 708)">' +
-        // Hobby horse stick & rolling turquoise wheel!
-        '<g class="et-hobby-horse">' +
-          '<line x1="-46" y1="62" x2="36" y2="-14" stroke="#B89B74" stroke-width="4.5" stroke-linecap="round"/>' +
-          '<circle cx="-48" cy="64" r="6" fill="#5CB8A8" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-          '<circle cx="-48" cy="64" r="2" fill="#FFFFFF"/>' +
-          // Cute dappled grey hobby horse head with bridle
-          '<g transform="translate(40 -18) rotate(12)">' +
-            '<path d="M -12 14 L -6 -14 C 2 -22, 16 -16, 22 -4 L 18 12 L 4 8 L -2 18 Z" fill="#E8E4DF" stroke="' + P.ink + '" stroke-width="1.5" stroke-linejoin="round"/>' +
-            '<path d="M -10 -10 L -16 6" stroke="#7A736E" stroke-width="5" stroke-linecap="round"/>' +
-            '<circle cx="8" cy="-6" r="2" fill="' + P.ink + '"/>' +
-            '<path d="M -4 -8 L 18 -2 M 6 -12 L 10 4" stroke="#5A4B42" stroke-width="1.4"/>' +
-          "</g>" +
-        "</g>" +
-        // Stepping bright pink pants legs & white shoes
-        '<g class="et-cg-leg-a" transform="translate(-4 18)">' +
-          '<path d="M 0 0 L -8 42" stroke="' + P.cowgirlPink + '" stroke-width="11" stroke-linecap="round"/>' +
-          '<ellipse cx="-4" cy="46" rx="9" ry="4.5" fill="#FFFDF8" stroke="' + P.ink + '" stroke-width="1.4"/>' +
-        "</g>" +
-        '<g class="et-cg-leg-b" transform="translate(8 18)">' +
-          '<path d="M 0 0 L 18 40" stroke="' + P.cowgirlPink + '" stroke-width="11" stroke-linecap="round"/>' +
-          '<ellipse cx="24" cy="44" rx="9.5" ry="4.5" fill="#FFFDF8" stroke="' + P.ink + '" stroke-width="1.4"/>' +
-        "</g>" +
-        // Pink plaid shirt
-        '<path d="M -12 -22 L 12 -20 L 14 20 L -14 20 Z" fill="url(#etPlaidPink-' + id + ')" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        // Arms gripping hobby horse reins
-        '<path d="M 6 -14 L 26 -6" stroke="url(#etPlaidPink-' + id + ')" stroke-width="8.5" stroke-linecap="round"/>' +
-        '<circle cx="28" cy="-6" r="4.2" fill="' + P.skin + '" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-        // Head, brown hair & woven Cowboy Hat!
-        '<path d="M -12 -38 L -20 -12 L -8 -14 Z" fill="#70462B"/>' +
-        '<circle cx="2" cy="-38" r="13.5" fill="' + P.skin + '" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        '<circle cx="9" cy="-39" r="1.5" fill="' + P.ink + '"/>' +
-        '<ellipse cx="6" cy="-34" rx="3" ry="1.8" fill="' + P.cheek + '" opacity="0.6"/>' +
-        // Iconic wide-brimmed cowboy hat
-        '<path d="M -28 -42 Q 0 -38 28 -48 Q 16 -52 12 -52 L 6 -66 Q -6 -68 -14 -54 Q -22 -48 -28 -42 Z" ' +
-          'fill="' + P.cowgirlHat + '" stroke="' + P.ink + '" stroke-width="1.5" stroke-linejoin="round"/>' +
-      "</g>"
-    );
-  }
-
-  /* ---------- 6. GREEN ELF CARRYING PRINCE'S CAPE (Center-Right) ---------- */
-  function buildGreenElf() {
-    return (
-      '<g class="et-char et-elf" transform="translate(362 700)">' +
-        // Marching green pants legs & brown shoes
-        '<g class="et-elf-leg-a" transform="translate(-6 18)">' +
-          '<path d="M 0 0 L -14 42" stroke="' + P.elfGreen + '" stroke-width="11" stroke-linecap="round"/>' +
-          '<ellipse cx="-14" cy="46" rx="9" ry="4.5" fill="#8C5428" stroke="' + P.ink + '" stroke-width="1.4"/>' +
-        "</g>" +
-        '<g class="et-elf-leg-b" transform="translate(8 18)">' +
-          '<path d="M 0 0 L 14 42" stroke="' + P.elfGreen + '" stroke-width="11" stroke-linecap="round"/>' +
-          '<ellipse cx="20" cy="46" rx="9.5" ry="4.5" fill="#8C5428" stroke="' + P.ink + '" stroke-width="1.4"/>' +
-        "</g>" +
-        // Green elf jacket + tiny yellow duck badge!
-        '<path d="M -14 -24 L 14 -22 L 16 20 L -16 20 Z" fill="' + P.elfGreen + '" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        '<circle cx="7" cy="2" r="4" fill="#F7DC6F"/>' +
-        // Extended hand holding Prince's crimson cape edge
-        '<path d="M 10 -12 L 26 -4" stroke="' + P.elfGreen + '" stroke-width="8.5" stroke-linecap="round"/>' +
-        '<circle cx="28" cy="-3" r="4.5" fill="' + P.skin + '" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-        // Head & pointed striped mint-green elf hat with pom-pom!
-        '<circle cx="4" cy="-40" r="13.5" fill="' + P.skin + '" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        '<path d="M -10 -44 C -4 -52, 8 -50, 14 -42 L -2 -34 Z" fill="#6E4427"/>' +
-        '<circle cx="11" cy="-40" r="1.5" fill="' + P.ink + '"/>' +
-        '<ellipse cx="8" cy="-35" rx="3" ry="1.8" fill="' + P.cheek + '" opacity="0.6"/>' +
-        // Pointy mint elf hat tilting back-left
-        '<path d="M -12 -44 L -26 -88 L 16 -52 Z" fill="' + P.elfLight + '" stroke="' + P.ink + '" stroke-width="1.5" stroke-linejoin="round"/>' +
-        '<path d="M -16 -58 L 8 -58 M -20 -70 L 0 -68" stroke="#4D9E64" stroke-width="2.4" opacity="0.7"/>' +
-        '<circle cx="-27" cy="-90" r="5" fill="#FFF7B8" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-      "</g>"
-    );
-  }
-
-  /* ---------- 7. LITTLE PRINCE LEADER WITH CROWN, RED CAPE & GLOWING LANTERN ---------- */
-  function buildPrinceLeader(id) {
-    return (
-      '<g class="et-char et-prince" transform="translate(462 676)">' +
-        // Flowing Crimson Royal Cape trailing back to the green elf's hand!
-        '<path class="et-royal-cape" d="M -6 -28 C -26 24, -46 72, -74 72 C -88 72, -92 52, -76 26 C -64 4, -30 -18, -6 -28 Z" ' +
-          'fill="' + P.capeRed + '" stroke="' + P.ink + '" stroke-width="1.7" stroke-linejoin="round"/>' +
-        '<path d="M -14 -14 C -32 24, -48 58, -72 62" fill="none" stroke="' + P.capeDark + '" stroke-width="3" opacity="0.45"/>' +
-
-        // Tall Rustic Wooden Lantern Pole & SWINGING GLOWING YELLOW PAPER LANTERN!
-        '<g class="et-lantern-staff" transform="translate(22 14)">' +
-          '<path d="M 14 58 C 8 -20, -4 -140, -18 -278" fill="none" stroke="#8C6849" stroke-width="4.5" stroke-linecap="round"/>' +
-          // Swinging Glowing Paper Lantern suspended near top of pole!
-          '<g class="et-lantern-swing" transform="translate(-34 -244)">' +
-            // Huge warm golden lantern aura illuminating the night/parchment sky!
-            '<circle class="et-lantern-aura" filter="url(#etGlow-' + id + ')" cx="0" cy="24" r="76" fill="url(#etLanternAura-' + id + ')"/>' +
-            // Hanging wire bail
-            '<path d="M -10 -14 Q 0 -30 14 -14" fill="none" stroke="' + P.ink + '" stroke-width="1.8"/>' +
-            // Plump ribbed yellow paper lantern body
-            '<ellipse cx="0" cy="24" rx="34" ry="38" fill="url(#etLanternFill-' + id + ')" stroke="' + P.lanternRim + '" stroke-width="2"/>' +
-            // Paper lantern horizontal bamboo ribs
-            '<path d="M -29 8 Q 0 15 29 8 M -33 22 Q 0 29 33 22 M -30 37 Q 0 43 30 37 M -20 50 Q 0 54 20 50" ' +
-              'fill="none" stroke="' + P.lanternRim + '" stroke-width="1.3" opacity="0.62"/>' +
-            // Top & bottom lantern caps + warm orange tassel!
-            '<rect x="-12" y="-14" width="24" height="5" rx="2" fill="#B87420" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-            '<rect x="-11" y="60" width="22" height="5" rx="2" fill="#B87420" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-            '<path d="M 0 65 L -5 82 L 0 78 L 5 82 Z" fill="#E85A2A" stroke="' + P.ink + '" stroke-width="1.2"/>' +
-          "</g>" +
-        "</g>" +
-
-        // Marching Prince Legs (white socks + buckled black shoes!)
-        '<g class="et-pr-leg-a" transform="translate(-6 32)">' +
-          '<path d="M 0 0 L -18 48" stroke="#FFFDF8" stroke-width="10" stroke-linecap="round"/>' +
-          '<path d="M 0 0 L -18 48" stroke="' + P.ink + '" stroke-width="1.4" stroke-linecap="round"/>' +
-          '<path d="M -26 48 L -8 48 L -4 58 L -28 58 Z" fill="#231F20" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-          '<rect x="-16" y="49" width="5" height="4" fill="#E6D2A2"/>' +
-        "</g>" +
-        '<g class="et-pr-leg-b" transform="translate(8 32)">' +
-          '<path d="M 0 0 L 20 48" stroke="#FFFDF8" stroke-width="10" stroke-linecap="round"/>' +
-          '<path d="M 0 0 L 20 48" stroke="' + P.ink + '" stroke-width="1.4" stroke-linecap="round"/>' +
-          '<path d="M 12 48 L 32 48 L 38 58 L 12 58 Z" fill="#231F20" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-          '<rect x="22" y="49" width="5" height="4" fill="#E6D2A2"/>' +
-        "</g>" +
-
-        // Blue-plaid bloomers
-        '<path d="M -14 10 L 18 10 C 24 22, 22 36, 10 38 L -12 36 C -20 32, -20 20, -14 10 Z" ' +
-          'fill="url(#etPlaidTeal-' + id + ')" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        // Sage-teal tunic
-        '<path d="M -14 -26 L 14 -26 L 16 14 L -14 14 Z" fill="#7FA69B" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        // Red neck bow of royal cape
-        '<path d="M -10 -28 L 14 -26 L 22 -18 L 10 -22 Z" fill="' + P.capeRed + '" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-        // Hand gripping the lantern staff!
-        '<path d="M 6 -16 L 20 4" stroke="#7FA69B" stroke-width="9" stroke-linecap="round"/>' +
-        '<circle cx="22" cy="6" r="5" fill="' + P.skin + '" stroke="' + P.ink + '" stroke-width="1.4"/>' +
-
-        // Prince Head (profile looking proudly ahead) + Blonde Curls + GOLDEN-ORANGE CROWN!
-        '<circle cx="2" cy="-46" r="15.5" fill="' + P.skin + '" stroke="' + P.ink + '" stroke-width="1.5"/>' +
-        '<path d="M -14 -46 C -16 -64, 6 -68, 16 -56 C 4 -56, -4 -48, -8 -36 Z" fill="#E6C270" stroke="' + P.ink + '" stroke-width="1.3"/>' +
-        '<circle cx="11" cy="-47" r="1.7" fill="' + P.ink + '"/>' +
-        '<ellipse cx="8" cy="-41" rx="3.4" ry="2.1" fill="' + P.cheek + '" opacity="0.6"/>' +
-        // Regal Orange-Gold Crown perched proudly on head!
-        '<path d="M -20 -56 L -28 -78 L -10 -70 L 0 -86 L 10 -70 L 24 -78 L 14 -56 Z" ' +
-          'fill="' + P.crown + '" stroke="' + P.ink + '" stroke-width="1.6" stroke-linejoin="round"/>' +
-        '<circle cx="-12" cy="-64" r="2.2" fill="' + P.crownGold + '"/>' +
-        '<circle cx="0" cy="-65" r="2.5" fill="#FFF3A8"/>' +
-        '<circle cx="11" cy="-64" r="2.2" fill="' + P.crownGold + '"/>' +
-      "</g>"
-    );
-  }
-
-  /* ---------- Build Full 9:16 Vertical Storybook Parade SVG ---------- */
-  function buildMarkup(id, rnd) {
+  /* ---------- Full 9:16 Risograph Parade SVG Assembly ---------- */
+  function buildSvg(id, rnd) {
     return (
       '<svg class="et-svg" viewBox="0 0 540 960" preserveAspectRatio="xMidYMid meet" role="img" ' +
-        'aria-label="Etkinlik: parlayan fenerli küçük kral, yeşil elf, ayı sırtında korsan ve denizci, tahta atlı kovboy, trompetli prenses, pilot çocuk ve balerin birlikte yürüyor">' +
+        'aria-label="Etkinlik: Dilek Kaşifi risograf tekniğiyle parlayan fenerli küçük kral, yeşil elf, ayı sırtında korsan ve denizci, tahta atlı kovboy, trompetli prenses, pilot çocuk ve balerin birlikte yürüyor">' +
         buildDefs(id) +
-
-        // Twinkling hand-drawn white star-snowflakes floating across the dreamy parchment sky!
-        '<g class="et-sky-stars"></g>' +
-
-        // Soft pencil cross-hatched ground shadow beneath the marching parade
-        buildGroundShadow(rnd) +
-
-        // Real-time waving silk ribbons streaming from Lantern Pole AND Princess Hat!
-        '<g filter="url(#etDraw-' + id + ')" fill="none" stroke-linecap="round">' +
-          // Lantern pole ribbons (teal & soft pink)
-          '<path class="et-rib-lan-teal" stroke="' + P.ribbonTeal + '" stroke-width="7.5" opacity="0.9"/>' +
-          '<path class="et-rib-lan-pink" stroke="' + P.ribbonPink + '" stroke-width="6" opacity="0.9"/>' +
-          // Princess hat ribbons (magenta-pink, coral-red & soft teal)
-          '<path class="et-rib-hat-pink" stroke="' + P.ribbonPink + '" stroke-width="5.2" opacity="0.9"/>' +
-          '<path class="et-rib-hat-coral" stroke="' + P.ribbonCoral + '" stroke-width="4.2" opacity="0.88"/>' +
-          '<path class="et-rib-hat-teal" stroke="' + P.ribbonTeal + '" stroke-width="4.5" opacity="0.82"/>' +
+        buildSkyAndBunting(id, rnd) +
+        buildGround() +
+        buildFestivalWake(id, rnd) +
+        // Real-time waving crayon-wobble silk ribbons from Lantern Pole & Princess Hat!
+        '<g filter="url(#etWobble-' + id + ')" fill="none" stroke-linecap="round">' +
+          '<path class="et-rib-lan-teal" stroke="' + C.ribbonTeal + '" stroke-width="8.5" opacity="0.92"/>' +
+          '<path class="et-rib-lan-pink" stroke="' + C.ribbonPink + '" stroke-width="7" opacity="0.92"/>' +
+          '<path class="et-rib-hat-pink" stroke="' + C.ribbonPink + '" stroke-width="6" opacity="0.92"/>' +
+          '<path class="et-rib-hat-coral" stroke="' + C.ribbonCoral + '" stroke-width="5" opacity="0.9"/>' +
+          '<path class="et-rib-hat-teal" stroke="' + C.ribbonTeal + '" stroke-width="5.2" opacity="0.86"/>' +
         "</g>" +
-
-        // Musical sparkles floating out of the Princess's trumpet & Ballerina's wand!
-        '<g class="et-sparkle-notes"></g>' +
-
-        // THE ENTIRE STORYBOOK PARADE (layered back-to-front for rich depth!)
-        '<g class="et-parade" filter="url(#etDraw-' + id + ')">' +
-          buildBearAndRiders() +
-          buildPrincess(id) +
-          buildBallerina(id) +
-          buildAviator() +
-          buildCowgirl(id) +
-          buildGreenElf() +
-          buildPrinceLeader(id) +
-        "</g>" +
+        buildParticles(rnd) +
+        // Back row (midground depth)
+        buildBearAndRiders(id) +
+        buildPrincess(id) +
+        // Front row (foreground festival heroes)
+        buildBallerina(id) +
+        buildAviator(id) +
+        buildCowgirl(id) +
+        buildGreenElf(id) +
+        buildPrinceLeader(id) +
       "</svg>"
     );
   }
 
-  /* ---------- Mount & Unified 60fps Parade Animation Engine ---------- */
+  /* ---------- Public API (preserves full compatibility with etkinlik-animasyon.html) ---------- */
   function mount(container, options) {
     if (!container) return null;
     var opts = options || {};
     var id = ++instanceCount;
-    var rnd = seeded(202644 + id * 29);
+    var rnd = seeded(202644 + id * 31);
     var reduced = Boolean(global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
     var stage = document.createElement("div");
     stage.className = "et-stage";
-    stage.innerHTML = buildMarkup(id, rnd) + '<div class="et-linen" aria-hidden="true"></div>';
+    stage.innerHTML =
+      buildSvg(id, rnd) +
+      '<div class="et-halftone" aria-hidden="true"></div>' +
+      '<div class="et-grain" aria-hidden="true"></div>';
     container.appendChild(stage);
 
-    // Grab character rigs for lively independent 60fps animation!
-    var elBal = stage.querySelector(".et-ballerina");
-    var elBalWand = stage.querySelector(".et-bal-wand");
-    var elBalLegB = stage.querySelector(".et-bal-leg-back");
-    var elPrincess = stage.querySelector(".et-princess");
-    var elTrumpet = stage.querySelector(".et-trumpet-arm");
-    var elAviator = stage.querySelector(".et-aviator");
-    var elPlane = stage.querySelector(".et-plane-arm");
-    var elAvLegA = stage.querySelector(".et-av-leg-back");
-    var elAvLegB = stage.querySelector(".et-av-leg-front");
-    var elBearGrp = stage.querySelector(".et-bear-group");
-    var elBearLegA = stage.querySelector(".et-bear-leg-a");
-    var elBearLegB = stage.querySelector(".et-bear-leg-b");
-    var elPirate = stage.querySelector(".et-pirate");
-    var elSailor = stage.querySelector(".et-sailor");
-    var elSpyglass = stage.querySelector(".et-spyglass");
-    var elCowgirl = stage.querySelector(".et-cowgirl");
-    var elCgLegA = stage.querySelector(".et-cg-leg-a");
-    var elCgLegB = stage.querySelector(".et-cg-leg-b");
-    var elHobby = stage.querySelector(".et-hobby-horse");
-    var elElf = stage.querySelector(".et-elf");
-    var elElfLegA = stage.querySelector(".et-elf-leg-a");
-    var elElfLegB = stage.querySelector(".et-elf-leg-b");
-    var elPrince = stage.querySelector(".et-prince");
-    var elPrLegA = stage.querySelector(".et-pr-leg-a");
-    var elPrLegB = stage.querySelector(".et-pr-leg-b");
-    var elLanternSwing = stage.querySelector(".et-lantern-swing");
-    var elLanternAura = stage.querySelector(".et-lantern-aura");
-
-    // Silk ribbons
+    var boilEls = Array.prototype.slice.call(stage.querySelectorAll(".et-boil"));
     var ribLanTeal = stage.querySelector(".et-rib-lan-teal");
     var ribLanPink = stage.querySelector(".et-rib-lan-pink");
     var ribHatPink = stage.querySelector(".et-rib-hat-pink");
     var ribHatCoral = stage.querySelector(".et-rib-hat-coral");
     var ribHatTeal = stage.querySelector(".et-rib-hat-teal");
 
-    var skyStarsGroup = stage.querySelector(".et-sky-stars");
-    var notesGroup = stage.querySelector(".et-sparkle-notes");
-    var boilEls = Array.prototype.slice.call(stage.querySelectorAll(".et-boil"));
-
-    // --- 46 Hand-Drawn Twinkling White Star-Snowflakes in the Sky ---
-    var skyStars = [];
-    for (var i = 0; i < 46; i++) {
-      var sx = 14 + rnd() * 512;
-      var sy = 40 + rnd() * 560;
-      var sr = 3.5 + rnd() * 8.5;
-      var isSnow = rnd() > 0.38;
-      var node = isSnow
-        ? el("path", {
-            d: snowflakeStar(0, 0, sr),
-            stroke: "#FFFDF7",
-            "stroke-width": f(1.1 + rnd() * 0.9),
-            "stroke-linecap": "round"
-          }, skyStarsGroup)
-        : el("circle", { r: f(1.2 + rnd() * 2.2), fill: "#FFFDF7" }, skyStarsGroup);
-
-      skyStars.push({
-        node: node,
-        bx: sx,
-        by: sy,
-        phase: rnd() * Math.PI * 2,
-        twSpeed: 1.4 + rnd() * 2.6,
-        driftSpeed: 4 + rnd() * 9
-      });
-    }
-
-    // --- 14 Delicate Sparkles Floating from Trumpet & Ballerina's Wand ---
-    var magicNotes = [];
-    for (var m = 0; m < 14; m++) {
-      var isWand = m < 7;
-      var nNode = el("path", {
-        d: starPath(0, 0, isWand ? 6 : 5, 1.8, 0, 4),
-        fill: isWand ? "#FFF7B2" : "#FFFDF4"
-      }, notesGroup);
-      magicNotes.push({
-        node: nNode,
-        isWand: isWand,
-        life: rnd(),
-        speed: 0.35 + rnd() * 0.35,
-        phase: rnd() * Math.PI * 2
-      });
-    }
-
-    var simTime = 1.3;
-    var speed = Math.max(0.35, Math.min(2.2, Number(opts.speed) || 1));
-    var paused = false;
-    var rafId = null;
-    var lastTs = performance.now();
+    var seeds = [2, 5, 9, 13];
+    var seedIdx = 0;
     var boilTimer = null;
-    var boilSeeds = [2, 6, 11, 15];
-    var boilIdx = 0;
+    var rafId = null;
+    var paused = false;
+    var speed = Math.max(0.4, Math.min(2.2, Number(opts.speed) || 1));
+    var simTime = 0.8;
+    var lastTs = performance.now();
+
+    function paintRibbons(t) {
+      var bob = Math.sin(t * Math.PI * 4) * -3.5;
+      var lanTipX = 452;
+      var lanTipY = 336 + bob;
+      if (ribLanTeal) ribLanTeal.setAttribute("d", waveRibbon(lanTipX, lanTipY, 275, -0.96, 0.22, t, 0.2, 17, 5.2));
+      if (ribLanPink) ribLanPink.setAttribute("d", waveRibbon(lanTipX - 3, lanTipY + 6, 232, -0.94, 0.34, t, 1.9, 20, 4.6));
+
+      var hatTipX = 104;
+      var hatTipY = 464 + Math.sin(t * Math.PI * 4 + 1.5) * -3.5;
+      if (ribHatPink) ribHatPink.setAttribute("d", waveRibbon(hatTipX, hatTipY, 130, -0.96, -0.22, t, 0.7, 13, 5.4));
+      if (ribHatCoral) ribHatCoral.setAttribute("d", waveRibbon(hatTipX, hatTipY + 4, 115, -0.98, 0.05, t, 2.2, 12, 6.0));
+      if (ribHatTeal) ribHatTeal.setAttribute("d", waveRibbon(hatTipX, hatTipY + 8, 104, -0.94, 0.22, t, 3.6, 11, 5.0));
+    }
 
     function startBoil() {
       if (boilTimer || reduced) return;
       boilTimer = setInterval(function () {
-        boilIdx = (boilIdx + 1) % boilSeeds.length;
-        for (var bi = 0; bi < boilEls.length; bi++) {
-          boilEls[bi].setAttribute("seed", String(boilSeeds[boilIdx]));
+        seedIdx = (seedIdx + 1) % seeds.length;
+        for (var i = 0; i < boilEls.length; i++) {
+          boilEls[i].setAttribute("seed", String(seeds[seedIdx]));
         }
-      }, 150);
+      }, 130);
     }
 
     function stopBoil() {
@@ -672,119 +885,13 @@
       }
     }
 
-    function renderFrame(t) {
-      var march = t * 5.2;
-
-      // 1. LITTLE PRINCE LEADER (marching proudly + swinging glowing yellow lantern!)
-      var prBob = Math.abs(Math.sin(march)) * -7;
-      var prTilt = Math.sin(march) * 2.2;
-      elPrince.setAttribute("transform", "translate(462 " + f(676 + prBob) + ") rotate(" + f(prTilt) + ")");
-      elPrLegA.setAttribute("transform", "translate(-6 32) rotate(" + f(Math.sin(march) * 19) + ")");
-      elPrLegB.setAttribute("transform", "translate(8 32) rotate(" + f(-Math.sin(march) * 19) + ")");
-      var lanSwing = Math.sin(march * 0.5 - 0.7) * 9.5;
-      elLanternSwing.setAttribute("transform", "translate(-34 -244) rotate(" + f(lanSwing) + ")");
-      elLanternAura.setAttribute("opacity", f(0.84 + 0.16 * Math.sin(t * 4.4)));
-
-      // 2. GREEN ELF (cheerful bouncy stride carrying the royal cape!)
-      var elfBob = Math.abs(Math.sin(march + 0.8)) * -6.5;
-      elElf.setAttribute("transform", "translate(362 " + f(700 + elfBob) + ") rotate(" + f(Math.sin(march + 0.8) * 2.8) + ")");
-      elElfLegA.setAttribute("transform", "translate(-6 18) rotate(" + f(Math.sin(march + 0.8) * 18) + ")");
-      elElfLegB.setAttribute("transform", "translate(8 18) rotate(" + f(-Math.sin(march + 0.8) * 18) + ")");
-
-      // 3. COWGIRL ON HOBBY HORSE (joyful galloping bounce!)
-      var cgGallop = Math.abs(Math.sin(march + 1.5)) * -9.5;
-      var cgPitch = Math.sin(march + 1.5) * 3.8;
-      elCowgirl.setAttribute("transform", "translate(268 " + f(708 + cgGallop) + ") rotate(" + f(cgPitch) + ")");
-      elCgLegA.setAttribute("transform", "translate(-4 18) rotate(" + f(Math.sin(march + 1.5) * 16) + ")");
-      elCgLegB.setAttribute("transform", "translate(8 18) rotate(" + f(-Math.sin(march + 1.5) * 16) + ")");
-      elHobby.setAttribute("transform", "rotate(" + f(Math.sin(march + 1.5) * 4.5) + ")");
-
-      // 4. FRIENDLY BROWN BEAR + PIRATE GIRL + SAILOR BOY WITH SPYGLASS!
-      var bearStep = t * 3.4;
-      var bearBob = Math.abs(Math.sin(bearStep)) * -5;
-      var bearRoll = Math.sin(bearStep) * 1.8;
-      elBearGrp.setAttribute("transform", "translate(324 " + f(654 + bearBob) + ") rotate(" + f(bearRoll) + ")");
-      elBearLegA.setAttribute("transform", "translate(-44 48) rotate(" + f(Math.sin(bearStep) * 14) + ")");
-      elBearLegB.setAttribute("transform", "translate(32 48) rotate(" + f(-Math.sin(bearStep) * 14) + ")");
-      elPirate.setAttribute("transform", "translate(-14 " + f(-36 + Math.sin(bearStep - 0.5) * 2.5) + ") rotate(" + f(Math.sin(bearStep - 0.4) * 3.5) + ")");
-      elSailor.setAttribute("transform", "translate(26 " + f(-42 + Math.sin(bearStep - 0.3) * 2.5) + ") rotate(" + f(Math.sin(bearStep - 0.2) * 3) + ")");
-      elSpyglass.setAttribute("transform", "translate(10 -6) rotate(" + f(Math.sin(t * 2.1) * 5.5) + ")");
-
-      // 5. PRINCESS WITH TRUMPET (gliding march + trumpet fanfare tilt!)
-      var pnBob = Math.abs(Math.sin(march + 2.3)) * -5.5;
-      elPrincess.setAttribute("transform", "translate(212 " + f(650 + pnBob) + ") rotate(" + f(Math.sin(march + 2.3) * 1.8) + ")");
-      elTrumpet.setAttribute("transform", "translate(8 -28) rotate(" + f(Math.sin(t * 3.6) * 4.2) + ")");
-
-      // 6. LITTLE AVIATOR BOY (energetic running stride + swooping red plane!)
-      var avBounce = Math.abs(Math.sin(march * 1.15)) * -10;
-      elAviator.setAttribute("transform", "translate(174 " + f(694 + avBounce) + ") rotate(" + f(3 + Math.sin(march * 1.15) * 3.6) + ")");
-      elAvLegA.setAttribute("transform", "translate(-8 20) rotate(" + f(Math.sin(march * 1.15) * 22) + ")");
-      elAvLegB.setAttribute("transform", "translate(8 20) rotate(" + f(-Math.sin(march * 1.15) * 22) + ")");
-      elPlane.setAttribute("transform", "translate(-10 -18) rotate(" + f(Math.sin(t * 4.2) * 9) + ")");
-
-      // 7. LITTLE BALLERINA (graceful pointe leap + waving glowing star wand!)
-      var balLeap = Math.sin(t * 3.2) * -8.5;
-      elBal.setAttribute("transform", "translate(86 " + f(672 + balLeap) + ") rotate(" + f(Math.sin(t * 3.2) * 3.2) + ")");
-      elBalLegB.setAttribute("transform", "translate(-8 12) rotate(" + f(Math.sin(t * 3.2) * 9) + ")");
-      elBalWand.setAttribute("transform", "translate(10 -24) rotate(" + f(Math.sin(t * 4.5) * 11) + ")");
-
-      // 8. REAL-TIME WAVING SILK RIBBONS (Locked cleanly to Lantern Pole tip & Princess Hat tip!)
-      var prRad = (prTilt * Math.PI) / 180;
-      var tipLocalX = 4;
-      var tipLocalY = -264;
-      var lanTipX = 462 + tipLocalX * Math.cos(prRad) - tipLocalY * Math.sin(prRad);
-      var lanTipY = 676 + prBob + tipLocalX * Math.sin(prRad) + tipLocalY * Math.cos(prRad);
-      ribLanTeal.setAttribute("d", waveRibbon(lanTipX, lanTipY, 275, -0.96, 0.24, t, 0.2, 16, 5.2));
-      ribLanPink.setAttribute("d", waveRibbon(lanTipX - 3, lanTipY + 5, 235, -0.94, 0.34, t, 1.8, 19, 4.6));
-
-      var hatTipX = 212 - 56;
-      var hatTipY = 650 + pnBob - 122;
-      ribHatPink.setAttribute("d", waveRibbon(hatTipX, hatTipY, 185, -0.97, -0.22, t, 0.7, 15, 5.6));
-      ribHatCoral.setAttribute("d", waveRibbon(hatTipX, hatTipY + 3, 155, -0.98, 0.04, t, 2.3, 13, 6.2));
-      ribHatTeal.setAttribute("d", waveRibbon(hatTipX, hatTipY + 6, 140, -0.95, 0.22, t, 3.6, 12, 5.0));
-
-      // 9. TWINKLING STAR-SNOWFLAKES DRIFTING GENTLY IN THE SKY
-      for (var si = 0; si < skyStars.length; si++) {
-        var st = skyStars[si];
-        var sx = ((st.bx - t * st.driftSpeed) % 560 + 560) % 560 - 10;
-        var sy = st.by + Math.sin(t * 1.1 + st.phase) * 5;
-        var sa = 0.28 + 0.72 * (0.5 + 0.5 * Math.sin(t * st.twSpeed + st.phase));
-        st.node.setAttribute("transform", "translate(" + f(sx) + " " + f(sy) + ")");
-        st.node.setAttribute("opacity", f(sa));
-      }
-
-      // 10. SPARKLES FLOATING FROM BALLERINA'S WAND & PRINCESS'S TRUMPET
-      for (var mi = 0; mi < magicNotes.length; mi++) {
-        var mn = magicNotes[mi];
-        var u = mn.life;
-        var mx, my;
-        if (mn.isWand) {
-          mx = 114 - u * 52 + Math.sin(u * 5 + mn.phase) * 10;
-          my = 582 + balLeap - u * 64;
-        } else {
-          mx = 276 + u * 64;
-          my = 586 + pnBob - u * 48 + Math.sin(u * 6 + mn.phase) * 8;
-        }
-        var ma = Math.sin(u * Math.PI);
-        mn.node.setAttribute("transform", "translate(" + f(mx) + " " + f(my) + ") scale(" + f(0.5 + ma * 0.7) + ")");
-        mn.node.setAttribute("opacity", f(ma * 0.92));
-      }
-    }
-
     function tick(now) {
       var dt = Math.min(0.05, (now - lastTs) / 1000);
       lastTs = now;
-
       if (!paused) {
-        var step = dt * speed;
-        simTime += step;
-        for (var i = 0; i < magicNotes.length; i++) {
-          magicNotes[i].life += step * magicNotes[i].speed;
-          if (magicNotes[i].life >= 1) magicNotes[i].life -= 1;
-        }
-        renderFrame(simTime);
+        simTime += dt * speed;
+        paintRibbons(simTime);
       }
-
       rafId = requestAnimationFrame(tick);
     }
 
@@ -810,7 +917,8 @@
         return !paused;
       },
       setSpeed: function (mult) {
-        speed = Math.max(0.35, Math.min(2.2, Number(mult) || 1));
+        speed = Math.max(0.4, Math.min(2.2, Number(mult) || 1));
+        stage.style.setProperty("--et-cycle", (1 / speed).toFixed(3) + "s");
       },
       destroy: function () {
         stopBoil();
@@ -822,12 +930,12 @@
       }
     };
 
-    renderFrame(simTime);
+    api.setSpeed(speed);
+    paintRibbons(simTime);
     if (reduced || opts.autoplay === false) api.pause();
     else api.play();
-
     return api;
   }
 
-  global.EtkinlikAnimasyon = { mount: mount, palette: P };
+  global.EtkinlikAnimasyon = { mount: mount, palette: C };
 })(window);

@@ -1,26 +1,29 @@
 /* ==========================================================================
    @module 16-etkinlik.css
    @owns   "Etkinlik" — 9:16 dikey mobil Story formatı.
-           Referans masal geçidi illüstrasyonunun canlı animasyonu:
-           tüm çocuk karakterler & ayı birlikte yürüyüp hareket ederken,
-           parlayan sarı fener sallanıyor ve ipek kurdeleler rüzgarda dalgalanıyor.
+           "Dilek Kaşifi" ile birebir aynı risograf + kuru boya el çizimi
+           tekniği: yarım ton beyaz noktalar, kağıt greni, birleşik renkli
+           mürekkep konturu (line-boil), CSS yürüyüş döngüsü ve kayan çayır.
+   @tune   --et-cycle : bir tam adım döngüsü (varsayılan 1s)
    ========================================================================== */
 
 .et-stage {
+  --et-cycle: 1s;
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(ellipse 84% 48% at 74% 38%, rgba(255, 240, 168, 0.34) 0%, transparent 56%),
+    radial-gradient(ellipse 72% 42% at 76% 36%, rgba(255, 246, 178, 0.72) 0%, rgba(255, 240, 150, 0) 68%),
+    radial-gradient(ellipse 68% 36% at 22% 58%, rgba(255, 238, 170, 0.42) 0%, rgba(255, 238, 170, 0) 70%),
     linear-gradient(
       180deg,
-      #ece2d4 0%,
-      #d7cabd 28%,
-      #aba19c 62%,
-      #867f7e 84%,
-      #6f6a6c 100%
+      #5ec2ff 0%,
+      #8cd8ff 34%,
+      #c6efff 62%,
+      #ffe9a8 79%,
+      #ffd54f 100%
     );
 }
 
@@ -33,18 +36,320 @@
   overflow: visible;
 }
 
-/* Soft storybook canvas/linen paper texture matching the reference painting */
-.et-linen {
+/* Risograph halftone dots (white dot grid matching Dilek Kaşifi print style) */
+.et-halftone {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  opacity: 0.28;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.54) 1.15px, transparent 1.75px);
+  background-size: 9px 9px;
+  opacity: 0.48;
+}
+
+/* Paper / crayon grain */
+.et-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.30;
   mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.55'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 220px 220px;
 }
 
-.et-stage.is-paused * {
+/* ---------- Parade walk cycle (Dilek Kaşifi CSS choreography) ---------- */
+.et-bob {
+  animation: etBob calc(var(--et-cycle) / 2) ease-in-out infinite;
+}
+
+.et-bob--gallop {
+  animation: etGallop calc(var(--et-cycle) / 2) ease-in-out infinite;
+}
+
+.et-bob--leap {
+  animation: etLeap calc(var(--et-cycle) * 0.92) ease-in-out infinite;
+}
+
+.et-bob--bear {
+  animation: etBearBob calc(var(--et-cycle) * 0.72) ease-in-out infinite;
+}
+
+.et-sway {
+  transform-origin: 0 0;
+  animation: etSway var(--et-cycle) ease-in-out infinite;
+}
+
+.et-leg {
+  transform-origin: 0 0;
+  animation: etLeg var(--et-cycle) infinite;
+}
+
+.et-leg--b {
+  animation-delay: calc(var(--et-cycle) * -0.5);
+}
+
+.et-leg--bear {
+  transform-origin: 0 0;
+  animation: etBearLeg calc(var(--et-cycle) * 1.44) infinite;
+}
+
+.et-leg--bear-b {
+  animation-delay: calc(var(--et-cycle) * -0.72);
+}
+
+.et-arm-swing {
+  transform-origin: 0 0;
+  animation: etArmSwing var(--et-cycle) ease-in-out infinite;
+}
+
+.et-wand-wave {
+  transform-origin: 0 0;
+  animation: etWandWave calc(var(--et-cycle) * 1.1) ease-in-out infinite;
+}
+
+.et-plane-zoom {
+  transform-origin: 0 0;
+  animation: etPlaneZoom calc(var(--et-cycle) * 0.85) ease-in-out infinite;
+}
+
+.et-trumpet-bob {
+  transform-origin: 0 0;
+  animation: etTrumpet calc(var(--et-cycle) * 1.2) ease-in-out infinite;
+}
+
+.et-spyglass-scan {
+  transform-origin: 0 0;
+  animation: etSpyglass calc(var(--et-cycle) * 1.9) ease-in-out infinite;
+}
+
+.et-rider-bob {
+  transform-origin: 0 0;
+  animation: etRiderBob calc(var(--et-cycle) * 0.72) ease-in-out infinite;
+}
+
+.et-hobby-rock {
+  transform-origin: 0 0;
+  animation: etHobbyRock calc(var(--et-cycle) / 2) ease-in-out infinite;
+}
+
+.et-lantern-swing {
+  transform-origin: 0 0;
+  animation: etLanternSwing calc(var(--et-cycle) * 1.15) ease-in-out infinite;
+}
+
+.et-lantern-glow {
+  animation: etGlowPulse 1.8s ease-in-out infinite;
+}
+
+.et-cape-flutter {
+  transform-origin: 0 0;
+  animation: etCapeFlutter calc(var(--et-cycle) * 0.65) ease-in-out infinite;
+}
+
+.et-scarf-flutter {
+  transform-origin: 0 0;
+  animation: etScarfFlutter calc(var(--et-cycle) * 0.55) ease-in-out infinite;
+}
+
+.et-bunting-sway {
+  transform-origin: 270px 0px;
+  animation: etBuntingSway 3.4s ease-in-out infinite;
+}
+
+.et-shadow {
+  transform-origin: 0 0;
+  animation: etShadow calc(var(--et-cycle) / 2) ease-in-out infinite;
+}
+
+.et-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: etBlink 4.1s infinite;
+}
+
+/* ---------- Scene motion ---------- */
+.et-ground-scroll {
+  animation: etGround calc(var(--et-cycle) * 2) linear infinite;
+}
+
+.et-drift {
+  animation: etDrift var(--dur, 32s) linear infinite;
+}
+
+.et-spin {
+  transform-origin: 0 0;
+  animation: etSpin var(--spin, 18s) linear infinite;
+}
+
+.et-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: etTwinkle 2.4s ease-in-out infinite;
+}
+
+.et-p {
+  opacity: 0;
+  animation: etParticle var(--dur, 2.8s) cubic-bezier(0.25, 0.6, 0.45, 1) infinite;
+}
+
+.et-tail {
+  animation: etTailBreath 2.6s ease-in-out infinite;
+}
+
+/* Pause everything */
+.et-stage.is-paused *,
+.et-stage.is-paused *::before,
+.et-stage.is-paused *::after {
   animation-play-state: paused !important;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes etBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes etGallop {
+  0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+@keyframes etLeap {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-11px) rotate(2.5deg); }
+}
+
+@keyframes etBearBob {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50% { transform: translateY(-5px) rotate(1.4deg); }
+}
+
+@keyframes etSway {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.2deg); }
+}
+
+/* True planted-stance -> lifted-swing walk cycle matching Dilek Kaşifi */
+@keyframes etLeg {
+  0% { transform: translateY(0) rotate(-24deg); animation-timing-function: linear; }
+  50% { transform: translateY(0) rotate(24deg); animation-timing-function: ease-in-out; }
+  75% { transform: translateY(-7px) rotate(0deg); animation-timing-function: ease-in-out; }
+  100% { transform: translateY(0) rotate(-24deg); }
+}
+
+@keyframes etBearLeg {
+  0% { transform: translateY(0) rotate(-15deg); animation-timing-function: linear; }
+  50% { transform: translateY(0) rotate(15deg); animation-timing-function: ease-in-out; }
+  75% { transform: translateY(-5px) rotate(0deg); animation-timing-function: ease-in-out; }
+  100% { transform: translateY(0) rotate(-15deg); }
+}
+
+@keyframes etArmSwing {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(16deg); }
+}
+
+@keyframes etWandWave {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes etPlaneZoom {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(10deg) translateY(-4px); }
+}
+
+@keyframes etTrumpet {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes etSpyglass {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@keyframes etRiderBob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-3.5px) rotate(2.5deg); }
+}
+
+@keyframes etHobbyRock {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes etLanternSwing {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@keyframes etGlowPulse {
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 1; }
+}
+
+@keyframes etCapeFlutter {
+  0%, 100% { transform: skewX(0deg) scaleX(1); }
+  50% { transform: skewX(-4deg) scaleX(1.04); }
+}
+
+@keyframes etScarfFlutter {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes etBuntingSway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+
+@keyframes etShadow {
+  0%, 100% { transform: scale(1); opacity: 0.24; }
+  50% { transform: scale(0.92, 0.86); opacity: 0.17; }
+}
+
+@keyframes etBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes etGround {
+  from { transform: translateX(0); }
+  to { transform: translateX(-300px); }
+}
+
+@keyframes etDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-900px); }
+}
+
+@keyframes etSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes etTwinkle {
+  0%, 100% { transform: scale(0.45); opacity: 0.35; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+@keyframes etParticle {
+  0% { opacity: 0; transform: translate(0px, 0px) scale(0.35); }
+  12% { opacity: 1; }
+  72% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.95); }
+}
+
+@keyframes etTailBreath {
+  0%, 100% { opacity: 0.88; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .et-stage * {
+    animation-play-state: paused !important;
+  }
 }

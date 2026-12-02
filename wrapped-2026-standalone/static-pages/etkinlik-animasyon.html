@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../css/wrapped-2026/16-etkinlik.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/16-etkinlik.css?v=2" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -18,9 +18,9 @@
       width: 100%;
       height: 100%;
       background:
-        radial-gradient(circle at 65% 28%, rgba(255, 230, 112, 0.16), transparent 46%),
-        radial-gradient(circle at 28% 76%, rgba(181, 93, 118, 0.16), transparent 46%),
-        #1c181a;
+        radial-gradient(circle at 65% 24%, rgba(94, 194, 255, 0.24), transparent 48%),
+        radial-gradient(circle at 28% 78%, rgba(255, 207, 63, 0.22), transparent 48%),
+        #181532;
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -37,11 +37,11 @@
       max-width: min(94vw, 466px);
       border-radius: 30px;
       overflow: hidden;
-      background: #d7cabd;
-      border: 1px solid rgba(255, 240, 198, 0.32);
+      background: #8cd8ff;
+      border: 1px solid rgba(255, 240, 178, 0.42);
       box-shadow:
-        0 34px 92px rgba(10, 8, 10, 0.72),
-        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+        0 34px 92px rgba(10, 8, 28, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.14) inset;
     }
 
     .et-mount {
@@ -49,12 +49,12 @@
       inset: 0;
     }
 
-    /* Minimalist Spotify Wrapped 2025 title docked cleanly in lower safe zone */
+    /* Risograph high-contrast title docked cleanly in lower sunny meadow */
     .et-title-wrap {
       position: absolute;
       left: 24px;
       right: 24px;
-      bottom: clamp(32px, 5.5%, 52px);
+      bottom: clamp(28px, 5%, 48px);
       z-index: 10;
       text-align: center;
       pointer-events: none;
@@ -62,24 +62,27 @@
 
     .et-eyebrow {
       display: inline-block;
-      margin-bottom: 6px;
-      font-size: 10.5px;
+      margin-bottom: 8px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #2a1f5c;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #fff3b8;
-      text-shadow: 0 2px 10px rgba(34, 24, 22, 0.55);
+      color: #ffe31a;
+      box-shadow: 0 6px 16px rgba(42, 31, 92, 0.24);
     }
 
     .et-title {
       margin: 0;
       font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
       font-weight: 800;
-      font-size: clamp(32px, 8.2vw, 42px);
-      line-height: 1.04;
+      font-size: clamp(32px, 8.2vw, 44px);
+      line-height: 1.02;
       letter-spacing: -0.035em;
-      color: #fffcf2;
-      text-shadow: 0 4px 20px rgba(34, 24, 22, 0.62);
+      color: #2a1f5c;
+      text-shadow: 0 2px 0 rgba(255, 246, 196, 0.65);
     }
 
     /* Full-bleed native mobile experience (<= 520px) */
@@ -105,7 +108,7 @@
     </div>
   </section>
 
-  <script src="../js/wrapped-2026/20-etkinlik.js?v=2"></script>
+  <script src="../js/wrapped-2026/20-etkinlik.js?v=3"></script>
   <script>
     (function () {
       var et = EtkinlikAnimasyon.mount(document.getElementById("etMount"), { speed: 1 });
