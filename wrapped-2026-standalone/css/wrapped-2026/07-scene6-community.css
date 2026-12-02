@@ -92,12 +92,12 @@
 }
 
 .wr-s6-big-num {
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
-  font-weight: 800;
-  font-size: clamp(74px, 20vw, 96px);
-  line-height: 0.92;
-  letter-spacing: -0.04em;
+  font-family: var(--wr-font-condensed);
+  font-style: normal;
+  font-weight: 900;
+  font-size: clamp(88px, 23vw, 112px);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
   padding: 0 12px;
   font-variant-numeric: tabular-nums;
   background: linear-gradient(180deg, #ffffff 0%, #fff6d2 48%, #f8cb50 100%);
@@ -143,11 +143,12 @@
 }
 
 .wr-s6-stat-val {
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
+  font-family: var(--wr-font-condensed);
+  font-style: normal;
   font-weight: 800;
-  font-size: 24px;
-  line-height: 1.05;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.01em;
   color: #fff9e4;
   font-variant-numeric: tabular-nums;
 }
@@ -163,17 +164,18 @@
 .wr-s6-headline {
   margin: 6px 0 0;
   max-width: 332px;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(23px, 5.9vw, 27px);
-  font-weight: 700;
-  line-height: 1.24;
+  font-family: var(--wr-font-display);
+  font-size: clamp(22px, 5.7vw, 26px);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.028em;
   color: #ffffff;
   text-shadow: 0 4px 20px rgba(0, 18, 52, 0.58);
   animation: wrS6FadeUp 0.74s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
 }
 
 .wr-s6-headline em {
-  font-style: italic;
+  font-style: normal;
   background: linear-gradient(120deg, #fff9dd 0%, #fbd66c 58%, #ffeaa6 100%);
   -webkit-background-clip: text;
   background-clip: text;

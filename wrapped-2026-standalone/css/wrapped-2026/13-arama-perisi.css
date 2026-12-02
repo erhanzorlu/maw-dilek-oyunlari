@@ -1,0 +1,109 @@
+/* ==========================================================================
+   @module 13-arama-perisi.css
+   @owns   "Arama Perisi" (Aile Araması) — 9:16 dikey mobil Story formatı.
+           Yukarıdan inen kıvrımlı kablo, ritmik titreşen retro ahize ve
+           ahizeden aşağı doğru dökülen altın peri tozu şelalesi.
+   @themes .ap-stage--night (varsayılan) | .ap-stage--paper | .ap-stage--solo
+   ========================================================================== */
+
+.ap-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 92% 52% at 50% 34%, #113988 0%, #061b4a 52%, #020a22 100%);
+  transition: background 0.45s ease;
+}
+
+.ap-stage--paper {
+  background:
+    radial-gradient(ellipse 84% 58% at 50% 36%, #ffffff 0%, #fffaf0 58%, #ffefd4 100%);
+}
+
+.ap-stage--solo {
+  background: transparent;
+}
+
+.ap-svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Fine storybook paper / print grain matching all animations */
+.ap-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.48'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+.ap-stage--paper .ap-grain {
+  opacity: 0.24;
+  mix-blend-mode: multiply;
+}
+
+.ap-stage--solo .ap-grain,
+.ap-stage--solo .ap-halftone,
+.ap-stage--solo .ap-bg-layer {
+  display: none;
+}
+
+.ap-halftone {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 224, 130, 0.12) 1px, transparent 1.6px);
+  background-size: 11px 11px;
+  opacity: 0.45;
+}
+
+.ap-stage--paper .ap-halftone {
+  background-image: radial-gradient(circle, rgba(240, 146, 70, 0.12) 1px, transparent 1.6px);
+  opacity: 0.55;
+}
+
+/* Night vs Paper subtle background visibility */
+.ap-bg-night {
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+.ap-bg-paper {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.ap-stage--paper .ap-bg-night {
+  opacity: 0;
+}
+
+.ap-stage--paper .ap-bg-paper {
+  opacity: 1;
+}
+
+.ap-ring-wave {
+  stroke: #ffe285;
+}
+
+.ap-stage--paper .ap-ring-wave {
+  stroke: #ef6a2e;
+}
+
+.ap-stage--paper .ap-dust-veil {
+  opacity: 0.52;
+}
+
+.ap-stage--night .ap-dust-veil {
+  opacity: 0.88;
+}

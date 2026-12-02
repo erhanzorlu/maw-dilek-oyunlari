@@ -76,17 +76,18 @@
 .wr-s3-headline {
   margin: 0;
   max-width: 334px;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(27px, 6.8vw, 33px);
-  font-weight: 700;
-  line-height: 1.22;
+  font-family: var(--wr-font-display);
+  font-size: clamp(26px, 6.6vw, 32px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
   color: #fffaf0;
   text-shadow: 0 4px 24px rgba(12, 8, 22, 0.72);
   animation: wrS3FadeUp 0.76s cubic-bezier(0.22, 1, 0.36, 1) 0.82s both;
 }
 
 .wr-s3-headline em {
-  font-style: italic;
+  font-style: normal;
   background: linear-gradient(120deg, #fff5cf 0%, #ffc857 52%, #ffe399 100%);
   -webkit-background-clip: text;
   background-clip: text;

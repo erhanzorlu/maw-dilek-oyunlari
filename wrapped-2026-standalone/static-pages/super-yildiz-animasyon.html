@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Make-A-Wish · Dilek Perisi Animasyonu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/wrapped-2026/11-super-yildiz.css?v=1" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #fffdf5;
+      font-family: "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif;
+      color: #2f1e14;
+      overflow: hidden;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+    body[data-theme="night"] {
+      background: #041438;
+      color: #fff8de;
+    }
+    body[data-theme="night"] .sy-head h1 {
+      color: #fff9e2;
+      text-shadow: 0 4px 20px rgba(0, 8, 28, 0.65);
+    }
+    body[data-theme="night"] .sy-head p {
+      color: rgba(226, 240, 255, 0.9);
+      opacity: 1;
+    }
+    .sy-demo { position: fixed; inset: 0; }
+    .sy-head {
+      position: fixed;
+      top: 22px;
+      left: 26px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .sy-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #ee551c;
+      color: #fffdf5;
+      box-shadow: 0 6px 18px rgba(238, 85, 28, 0.25);
+    }
+    .sy-head h1 {
+      margin: 10px 0 4px;
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(34px, 6vw, 62px);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+    .sy-head p {
+      margin: 0;
+      max-width: 360px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      opacity: 0.8;
+    }
+    .sy-nav-link {
+      position: fixed;
+      top: 22px;
+      right: 24px;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(47, 30, 20, 0.9);
+      color: #ffe885;
+      box-shadow: 0 10px 24px rgba(47, 30, 20, 0.18);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .sy-nav-link:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+    body[data-theme="night"] .sy-nav-link {
+      background: rgba(255, 232, 148, 0.16);
+      border: 1px solid rgba(255, 232, 148, 0.36);
+      color: #fff6d0;
+    }
+    .sy-controls {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(47, 30, 20, 0.92);
+      box-shadow: 0 14px 34px rgba(47, 30, 20, 0.24);
+      backdrop-filter: blur(10px);
+    }
+    body[data-theme="night"] .sy-controls {
+      background: rgba(5, 20, 56, 0.88);
+      border: 1px solid rgba(255, 224, 128, 0.28);
+      box-shadow: 0 14px 36px rgba(0, 6, 22, 0.55);
+    }
+    .sy-btn {
+      border: none;
+      background: transparent;
+      color: #fff6d2;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .sy-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .sy-btn.is-active { background: #ffc62b; color: #2f1e14; }
+    .sy-sep { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.2); }
+    @media (max-width: 600px) {
+      .sy-head { top: 16px; left: 16px; }
+      .sy-head p { display: none; }
+      .sy-nav-link { top: 16px; right: 14px; font-size: 11px; padding: 6px 11px; }
+      .sy-controls { bottom: 14px; width: calc(100% - 24px); border-radius: 22px; }
+    }
+  </style>
+</head>
+<body data-theme="paper">
+  <header class="sy-head">
+    <span class="sy-chip">✦ Animasyon 02</span>
+    <h1>Dilek Perisi</h1>
+    <p>Bir kolu önde, turuncu pelerini rüzgarda dalgalanarak ve arkasından yıldız tozları akarak uçuyor.</p>
+  </header>
+
+  <a class="sy-nav-link" href="./dilek-kasifi-animasyon.html">← Animasyon 01: Dilek Kaşifi</a>
+
+  <main class="sy-demo" id="syMount"></main>
+
+  <nav class="sy-controls" aria-label="Animasyon Kontrolleri">
+    <button type="button" class="sy-btn" id="syPlay">❚❚ Duraklat</button>
+    <span class="sy-sep"></span>
+    <button type="button" class="sy-btn" data-speed="0.6">Yavaş</button>
+    <button type="button" class="sy-btn is-active" data-speed="1">Normal</button>
+    <button type="button" class="sy-btn" data-speed="1.55">Süper Hız</button>
+    <span class="sy-sep"></span>
+    <button type="button" class="sy-btn is-active" data-theme="paper">Defter</button>
+    <button type="button" class="sy-btn" data-theme="night">Gece Gökyüzü</button>
+    <button type="button" class="sy-btn" data-theme="solo">Solo</button>
+  </nav>
+
+  <script src="../js/wrapped-2026/15-super-yildiz.js?v=2"></script>
+  <script>
+    (function () {
+      var qs = new URLSearchParams(window.location.search || "");
+      var initTheme = qs.get("theme") || "paper";
+      document.body.style.transition = "none";
+      document.body.setAttribute("data-theme", initTheme);
+      var sy = SuperYildiz.mount(document.getElementById("syMount"), { theme: initTheme, speed: 1 });
+      var playBtn = document.getElementById("syPlay");
+
+      function applyThemeUi(theme) {
+        document.body.setAttribute("data-theme", theme);
+        Array.prototype.forEach.call(document.querySelectorAll("[data-theme]"), function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-theme") === theme);
+        });
+      }
+      applyThemeUi(initTheme);
+      requestAnimationFrame(function () { document.body.style.transition = ""; });
+
+      playBtn.addEventListener("click", function () {
+        var playing = sy.toggle();
+        playBtn.textContent = playing ? "❚❚ Duraklat" : "▶ Oynat";
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-speed]"), function (btn) {
+        btn.addEventListener("click", function () {
+          sy.setSpeed(Number(btn.getAttribute("data-speed")));
+          Array.prototype.forEach.call(document.querySelectorAll("[data-speed]"), function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+        });
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-theme]"), function (btn) {
+        btn.addEventListener("click", function () {
+          var th = btn.getAttribute("data-theme");
+          sy.setTheme(th);
+          applyThemeUi(th);
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.code === "Space") { e.preventDefault(); playBtn.click(); }
+      });
+    })();
+  </script>
+</body>
+</html>

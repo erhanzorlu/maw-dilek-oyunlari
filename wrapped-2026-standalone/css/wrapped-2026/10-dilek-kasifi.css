@@ -1,0 +1,250 @@
+/* ==========================================================================
+   @module 10-dilek-kasifi.css
+   @owns   "Dilek Kaşifi" yürüyüş animasyonu — sahne, risograf dokusu,
+           yürüme döngüsü (bacak / kol / sepet / fular) ve sihirli iz.
+   @tune   --dk-cycle : bir tam adım döngüsü (varsayılan 1s)
+   ========================================================================== */
+
+.dk-stage {
+  --dk-cycle: 1s;
+  --dk-bg: #ffe31a;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, #fff06a 0%, rgba(255, 240, 106, 0) 70%),
+    var(--dk-bg);
+  isolation: isolate;
+}
+
+.dk-svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Risograph halftone dots (white dot grid like the reference print) */
+.dk-halftone {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.55) 1.15px, transparent 1.75px);
+  background-size: 9px 9px;
+  opacity: 0.55;
+}
+
+/* Paper / crayon grain */
+.dk-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.55'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Solo mode: character + magic only (for composing on other pages) */
+.dk-stage--solo .dk-scene {
+  display: none;
+}
+
+/* ---------- Walk cycle ---------- */
+.dk-bob {
+  animation: dkBob calc(var(--dk-cycle) / 2) ease-in-out infinite;
+}
+
+.dk-sway {
+  transform-origin: 0 0;
+  animation: dkSway var(--dk-cycle) ease-in-out infinite;
+}
+
+.dk-leg {
+  transform-origin: 0 0;
+  animation: dkLeg var(--dk-cycle) infinite;
+}
+
+.dk-leg--b {
+  animation-delay: calc(var(--dk-cycle) * -0.5);
+}
+
+.dk-arm-free {
+  transform-origin: 0 0;
+  animation: dkArmFree var(--dk-cycle) ease-in-out infinite;
+}
+
+.dk-arm-basket {
+  transform-origin: 0 0;
+  animation: dkArmBasket calc(var(--dk-cycle) / 2) ease-in-out infinite;
+}
+
+.dk-basket-swing {
+  transform-origin: 0 0;
+  animation: dkBasketSwing var(--dk-cycle) ease-in-out infinite;
+  animation-delay: calc(var(--dk-cycle) * -0.12);
+}
+
+.dk-tails {
+  transform-origin: 0 0;
+  animation: dkTails calc(var(--dk-cycle) / 2) ease-in-out infinite;
+}
+
+.dk-shadow {
+  transform-origin: 0 0;
+  animation: dkShadow calc(var(--dk-cycle) / 2) ease-in-out infinite;
+}
+
+.dk-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dkBlink 3.8s infinite;
+}
+
+.dk-bstar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dkTwinkleScale 1.6s ease-in-out infinite;
+}
+
+.dk-basket-glow {
+  animation: dkGlowPulse 1.8s ease-in-out infinite;
+}
+
+/* ---------- Scene motion ---------- */
+.dk-ground-scroll {
+  animation: dkGround calc(var(--dk-cycle) * 2) linear infinite;
+}
+
+.dk-drift {
+  animation: dkDrift var(--dur, 36s) linear infinite;
+}
+
+.dk-spin {
+  transform-origin: 0 0;
+  animation: dkSpin var(--spin, 20s) linear infinite;
+}
+
+.dk-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dkTwinkle 2.4s ease-in-out infinite;
+}
+
+.dk-p {
+  opacity: 0;
+  animation: dkParticle var(--dur, 3s) cubic-bezier(0.25, 0.6, 0.45, 1) infinite;
+}
+
+.dk-tail {
+  animation: dkTailBreath 2.6s ease-in-out infinite;
+}
+
+/* Pause everything (button / reduced motion) */
+.dk-stage.is-paused *,
+.dk-stage.is-paused *::before,
+.dk-stage.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes dkBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes dkSway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+/* 0–50%: stance (foot planted, ground scrolls under it) · 50–100%: swing with lift */
+@keyframes dkLeg {
+  0% { transform: translateY(0) rotate(-26deg); animation-timing-function: linear; }
+  50% { transform: translateY(0) rotate(26deg); animation-timing-function: ease-in-out; }
+  75% { transform: translateY(-9px) rotate(0deg); animation-timing-function: ease-in-out; }
+  100% { transform: translateY(0) rotate(-26deg); }
+}
+
+@keyframes dkArmFree {
+  0%, 100% { transform: rotate(112deg); }
+  50% { transform: rotate(76deg); }
+}
+
+@keyframes dkArmBasket {
+  0%, 100% { transform: rotate(-62deg); }
+  50% { transform: rotate(-56deg); }
+}
+
+@keyframes dkBasketSwing {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes dkTails {
+  0%, 100% { transform: rotate(5deg); }
+  50% { transform: rotate(13deg); }
+}
+
+@keyframes dkShadow {
+  0%, 100% { transform: scale(1); opacity: 0.22; }
+  50% { transform: scale(0.9, 0.85); opacity: 0.16; }
+}
+
+@keyframes dkBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes dkTwinkleScale {
+  0%, 100% { transform: scale(0.88) rotate(-4deg); }
+  50% { transform: scale(1.12) rotate(4deg); }
+}
+
+@keyframes dkGlowPulse {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+@keyframes dkGround {
+  from { transform: translateX(0); }
+  to { transform: translateX(-332px); }
+}
+
+@keyframes dkDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-1800px); }
+}
+
+@keyframes dkSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dkTwinkle {
+  0%, 100% { transform: scale(0.4); opacity: 0.35; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes dkParticle {
+  0% { opacity: 0; transform: translate(0px, 0px) scale(0.35); }
+  10% { opacity: 1; }
+  70% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.9); }
+}
+
+@keyframes dkTailBreath {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-stage * {
+    animation-play-state: paused !important;
+  }
+}

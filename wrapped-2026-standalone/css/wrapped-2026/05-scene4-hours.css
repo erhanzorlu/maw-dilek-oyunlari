@@ -119,13 +119,13 @@
 .wr-s4-number {
   position: relative;
   z-index: 2;
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
-  font-weight: 800;
-  font-size: clamp(78px, 21vw, 102px);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  padding-right: 6px;
+  font-family: var(--wr-font-condensed);
+  font-style: normal;
+  font-weight: 900;
+  font-size: clamp(92px, 24vw, 120px);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  padding-right: 4px;
   font-variant-numeric: tabular-nums;
   background: linear-gradient(180deg, #fffdf5 0%, #ffe8a8 48%, #f0ad38 100%);
   -webkit-background-clip: text;
@@ -142,10 +142,11 @@
 .wr-s4-unit {
   position: relative;
   z-index: 2;
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
-  font-weight: 700;
-  font-size: clamp(26px, 6.4vw, 32px);
+  font-family: var(--wr-font-display);
+  font-style: normal;
+  font-weight: 800;
+  font-size: clamp(25px, 6.2vw, 31px);
+  letter-spacing: -0.025em;
   color: #ffe3a0;
   text-shadow: 0 4px 16px rgba(24, 10, 26, 0.55);
 }
@@ -195,17 +196,18 @@
 .wr-s4-headline {
   margin: 6px 0 0;
   max-width: 334px;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(23px, 5.8vw, 27px);
-  font-weight: 700;
-  line-height: 1.26;
+  font-family: var(--wr-font-display);
+  font-size: clamp(22px, 5.6vw, 26px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.028em;
   color: #fffaf2;
   text-shadow: 0 4px 22px rgba(18, 8, 24, 0.72);
   animation: wrS4FadeUp 0.76s cubic-bezier(0.22, 1, 0.36, 1) 0.84s both;
 }
 
 .wr-s4-headline em {
-  font-style: italic;
+  font-style: normal;
   background: linear-gradient(120deg, #fff5d4 0%, #ffc75f 56%, #ffe59e 100%);
   -webkit-background-clip: text;
   background-clip: text;

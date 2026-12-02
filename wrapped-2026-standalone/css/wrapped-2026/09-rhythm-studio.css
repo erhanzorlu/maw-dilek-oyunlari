@@ -58,9 +58,10 @@ body {
 
 .rs-brand h1 {
   margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   color: #ffffff;
 }
 
@@ -536,9 +537,10 @@ body {
 }
 
 .rs-result-name {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.025em;
   color: #ffffff;
 }
 

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Make-A-Wish · Dilek Kaşifi Animasyonu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/wrapped-2026/10-dilek-kasifi.css?v=1" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #ffe31a;
+      font-family: "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif;
+      color: #2a1f5c;
+      overflow: hidden;
+    }
+    .dk-demo { position: fixed; inset: 0; }
+    .dk-head {
+      position: fixed;
+      top: 22px;
+      left: 26px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .dk-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #2a1f5c;
+      color: #ffe31a;
+    }
+    .dk-head h1 {
+      margin: 10px 0 4px;
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(34px, 6vw, 64px);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+    .dk-head p {
+      margin: 0;
+      max-width: 340px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      opacity: 0.8;
+    }
+    .dk-controls {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(42, 31, 92, 0.92);
+      box-shadow: 0 14px 34px rgba(80, 50, 0, 0.28);
+    }
+    .dk-btn {
+      border: none;
+      background: transparent;
+      color: #fff6c2;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .dk-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .dk-btn.is-active { background: #ffe31a; color: #2a1f5c; }
+    .dk-sep { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.2); }
+    @media (max-width: 560px) {
+      .dk-head { top: 16px; left: 16px; }
+      .dk-head p { display: none; }
+      .dk-controls { bottom: 14px; width: calc(100% - 24px); border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="dk-head">
+    <span class="dk-chip">✦ Animasyon 01</span>
+    <h1>Dilek Kaşifi</h1>
+    <p>Yıldız; izci gömleği, kırmızı fuları ve dilek sepetiyle yeni hayaller keşfetmeye çıktı.</p>
+  </header>
+
+  <main class="dk-demo" id="dkMount"></main>
+
+  <nav class="dk-controls" aria-label="Animasyon Kontrolleri">
+    <button type="button" class="dk-btn" id="dkPlay">❚❚ Duraklat</button>
+    <span class="dk-sep"></span>
+    <button type="button" class="dk-btn" data-speed="1.4">Yavaş</button>
+    <button type="button" class="dk-btn is-active" data-speed="1">Normal</button>
+    <button type="button" class="dk-btn" data-speed="0.7">Hızlı</button>
+    <span class="dk-sep"></span>
+    <button type="button" class="dk-btn is-active" id="dkScene">Sahne: Açık</button>
+  </nav>
+
+  <script src="../js/wrapped-2026/14-dilek-kasifi.js?v=1"></script>
+  <script>
+    (function () {
+      var kasif = DilekKasifi.mount(document.getElementById("dkMount"), { scene: true, cycle: 1 });
+      var playBtn = document.getElementById("dkPlay");
+      var sceneBtn = document.getElementById("dkScene");
+      var sceneOn = true;
+
+      playBtn.addEventListener("click", function () {
+        var playing = kasif.toggle();
+        playBtn.textContent = playing ? "❚❚ Duraklat" : "▶ Oynat";
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-speed]"), function (btn) {
+        btn.addEventListener("click", function () {
+          kasif.setCycle(Number(btn.getAttribute("data-speed")));
+          Array.prototype.forEach.call(document.querySelectorAll("[data-speed]"), function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+        });
+      });
+
+      sceneBtn.addEventListener("click", function () {
+        sceneOn = !sceneOn;
+        kasif.setScene(sceneOn);
+        sceneBtn.textContent = "Sahne: " + (sceneOn ? "Açık" : "Kapalı");
+        sceneBtn.classList.toggle("is-active", sceneOn);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.code === "Space") { e.preventDefault(); playBtn.click(); }
+      });
+    })();
+  </script>
+</body>
+</html>

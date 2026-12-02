@@ -14,6 +14,9 @@
   --wr-gold: #f0c34b;
   --wr-gold-deep: #c78b12;
   --wr-ivory: #fdfaf2;
+  --wr-font-display: "Bricolage Grotesque", "Plus Jakarta Sans", -apple-system, sans-serif;
+  --wr-font-condensed: "Barlow Condensed", "Bricolage Grotesque", -apple-system, sans-serif;
+  --wr-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 *,
@@ -30,7 +33,7 @@ body {
   height: 100%;
   background: #020817;
   color: #ffffff;
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--wr-font-sans);
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
 }

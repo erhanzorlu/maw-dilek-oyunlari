@@ -323,11 +323,11 @@
     var year = (data && data.year) || 2026;
     var isCommunityOnly = Boolean(data && data.viewerMode === "community");
     var headlineHtml = isCommunityOnly
-      ? esc(year) + "'da ailemizin bir parçasıydın, <em>" + esc(vol.firstName) + "</em>..."
-      : esc(year) + "'da gökyüzünde iz bıraktın, <em>" + esc(vol.firstName) + "</em>...";
+      ? "<em>" + esc(vol.firstName) + "</em>, " + esc(year) + "'da ailemizin bir parçasıydın"
+      : "<em>" + esc(vol.firstName) + "</em>, " + esc(year) + " gökyüzünde bazı izler bıraktın";
     var subText = isCommunityOnly
-      ? "Gelin, hep birlikte çocukların hayallerine kattığımız 2026 ışığına bakalım."
-      : "Hazırsan, bir yıl boyunca çocukların hayallerine kattığın ışığa en baştan bakalım.";
+      ? "Gelin, hep birlikte çocukların hayallerine kattığımız " + year + " ışığına bakalım."
+      : "Hazırsan, bir yıl boyunca çocukların hayallerine kattığın ışığa birlikte bakalım.";
     var hintText = isCommunityOnly
       ? "Make-A-Wish Türkiye 2026 topluluk özeti"
       : "7 sahnelik kişisel 2026 hikayen";

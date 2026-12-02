@@ -1,0 +1,76 @@
+/* ==========================================================================
+   @module 18-hastane.css
+   @owns   "Hastane" — 9:16 dikey mobil Story formatı.
+           Dilek Kaşifi el çizimi / risograf tasarım dilinde sıcacık hastane
+           odası: hasta yatağında mutlu çocuk ve yanındaki sandalyede oturan
+           Yıldız yatak üzerinde birlikte resim çiziyor.
+   ========================================================================== */
+
+.hs-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, #effbf7 0%, #ddf4ee 66%, #f0cf96 100%);
+}
+
+.hs-svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Signature Dilek Kaşifi risograph white halftone dot screen */
+.hs-halftone {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.5) 1.1px, transparent 1.75px);
+  background-size: 9px 9px;
+  opacity: 0.52;
+}
+
+/* Warm crayon/paper grain */
+.hs-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.52'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Joyful blinking eyes for both child & Star */
+.hs-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hsBlink 4.1s infinite;
+}
+
+.hs-blink--star {
+  animation-delay: -1.7s;
+}
+
+.hs-stage.is-paused *,
+.hs-stage.is-paused *::before,
+.hs-stage.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes hsBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95.5% { transform: scaleY(0.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-blink {
+    animation: none !important;
+  }
+}

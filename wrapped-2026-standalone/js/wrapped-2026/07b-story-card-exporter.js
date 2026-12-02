@@ -767,7 +767,7 @@
     ctx.fillStyle = titleGrad;
     ctx.shadowColor = t.isLight ? "rgba(0, 40, 120, 0.14)" : "rgba(0, 6, 24, 0.55)";
     ctx.shadowBlur = 18;
-    ctx.font = 'italic 800 96px "Playfair Display", Georgia, serif';
+    ctx.font = '800 92px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif';
     ctx.fillText(isCommunity ? "2026 Aile Özeti" : arch.title, W * 0.5, 982);
     ctx.restore();
 
@@ -836,8 +836,8 @@
       drawStatMiniIcon(ctx, colCx, ribY + 52, st.icon, iconAccent);
 
       ctx.fillStyle = t.statVal;
-      ctx.font = 'italic 800 66px "Playfair Display", Georgia, serif';
-      ctx.fillText(st.v, colCx, ribY + 144);
+      ctx.font = '900 78px "Barlow Condensed", "Bricolage Grotesque", sans-serif';
+      ctx.fillText(st.v, colCx, ribY + 148);
 
       ctx.fillStyle = t.statLbl;
       ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
@@ -858,7 +858,7 @@
       ? "“2026'da Make-A-Wish Türkiye ailesinin bir parçası oldum.”"
       : "“2026'da çocukların hayallerine ışık oldum.”";
     ctx.fillStyle = t.quoteText;
-    ctx.font = 'italic 600 45px "Playfair Display", Georgia, serif';
+    ctx.font = '700 42px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif';
     var qLines = wrapLines(ctx, quote, 760);
     qLines.forEach(function (ln, li) {
       ctx.fillText(ln, W * 0.5, 1464 + li * 58);

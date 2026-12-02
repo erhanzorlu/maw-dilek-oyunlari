@@ -343,7 +343,7 @@
         "</div>" +
 
         '<div class="wr-s2-copy">' +
-          '<h2 class="wr-s2-headline">' + esc(count) + " çocuğun hayaline <em>ilk kez kulak verdin.</em></h2>" +
+          '<h2 class="wr-s2-headline">' + esc(count) + " çocuğun hayallerini <em>keşfetmesine destek oldun.</em></h2>" +
           '<p class="wr-s2-sub">Her biri bir gülümsemenin başlangıç cümlesiydi.</p>' +
           '<div class="wr-s2-tap-hint">Durdurmak için basılı tut · İleri / geri için dokun</div>' +
         "</div>" +

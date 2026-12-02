@@ -1,0 +1,184 @@
+/* ==========================================================================
+   @module 14-ofis-destek.css
+   @owns   "Ofis Destek" — 9:16 dikey mobil Story formatı.
+           Oyuncak odası arka planında, Dilek Kaşifi yıldızının kucağında
+           koli taşıyarak yürüdüğü el çizimi animasyon.
+   @tune   --od-cycle : bir tam adım döngüsü (varsayılan 1.05s)
+   ========================================================================== */
+
+.od-stage {
+  --od-cycle: 1.05s;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, #fff5d9 0%, #ffebc2 68%, #f4c986 100%);
+}
+
+.od-stage--solo {
+  background: transparent;
+}
+
+.od-svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Risograph halftone dots matching Dilek Kaşifi */
+.od-halftone {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.42) 1.05px, transparent 1.7px);
+  background-size: 9px 9px;
+  opacity: 0.5;
+}
+
+/* Warm storybook paper / crayon grain */
+.od-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.52'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+.od-stage--solo .od-scene,
+.od-stage--solo .od-halftone,
+.od-stage--solo .od-grain {
+  display: none;
+}
+
+/* ---------- Walk Cycle (Carrying Heavy-Cute Wish Parcel) ---------- */
+.od-bob {
+  animation: odBob calc(var(--od-cycle) / 2) ease-in-out infinite;
+}
+
+.od-waddle {
+  transform-origin: 0 0;
+  animation: odWaddle var(--od-cycle) ease-in-out infinite;
+}
+
+.od-leg {
+  transform-origin: 0 0;
+  animation: odLeg var(--od-cycle) infinite;
+}
+
+.od-leg--b {
+  animation-delay: calc(var(--od-cycle) * -0.5);
+}
+
+.od-box-rig {
+  transform-origin: 0 0;
+  animation: odBoxBounce calc(var(--od-cycle) / 2) ease-in-out infinite;
+  animation-delay: calc(var(--od-cycle) * -0.09);
+}
+
+.od-shadow {
+  transform-origin: 0 0;
+  animation: odShadow calc(var(--od-cycle) / 2) ease-in-out infinite;
+}
+
+.od-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: odBlink 3.9s infinite;
+}
+
+/* Floating wish sparkles rising out of the slightly open parcel box */
+.od-spark {
+  opacity: 0;
+  animation: odSparkRise var(--dur, 2.8s) ease-out infinite;
+}
+
+/* Fairy-light bulbs twinkling along toy room bunting */
+.od-bulb {
+  animation: odBulbTwinkle var(--bdur, 2.4s) ease-in-out infinite;
+}
+
+/* Gentle bunting sway & cloud drift outside toy room window */
+.od-bunting {
+  transform-origin: 270px 0px;
+  animation: odBuntingSway 4.8s ease-in-out infinite;
+}
+
+.od-win-cloud {
+  animation: odWinCloud 22s linear infinite;
+}
+
+/* Pause everything cleanly */
+.od-stage.is-paused *,
+.od-stage.is-paused *::before,
+.od-stage.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes odBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes odWaddle {
+  0%, 100% { transform: rotate(-2.6deg); }
+  50% { transform: rotate(2.6deg); }
+}
+
+@keyframes odLeg {
+  0% { transform: translateY(0) rotate(-22deg); animation-timing-function: linear; }
+  50% { transform: translateY(0) rotate(22deg); animation-timing-function: ease-in-out; }
+  75% { transform: translateY(-9px) rotate(0deg); animation-timing-function: ease-in-out; }
+  100% { transform: translateY(0) rotate(-22deg); }
+}
+
+@keyframes odBoxBounce {
+  0%, 100% { transform: translateY(0) rotate(-1.6deg); }
+  50% { transform: translateY(-4.5px) rotate(1.6deg); }
+}
+
+@keyframes odShadow {
+  0%, 100% { transform: scale(1); opacity: 0.24; }
+  50% { transform: scale(0.9, 0.86); opacity: 0.17; }
+}
+
+@keyframes odBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes odSparkRise {
+  0% { opacity: 0; transform: translate(0px, 0px) scale(0.35) rotate(0deg); }
+  18% { opacity: 1; }
+  75% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -95px)) scale(0.95) rotate(32deg); }
+}
+
+@keyframes odBulbTwinkle {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes odBuntingSway {
+  0%, 100% { transform: rotate(-0.7deg); }
+  50% { transform: rotate(0.7deg); }
+}
+
+@keyframes odWinCloud {
+  from { transform: translateX(-40px); }
+  to { transform: translateX(175px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .od-stage * {
+    animation-play-state: paused !important;
+  }
+}

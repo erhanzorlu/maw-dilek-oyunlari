@@ -1,0 +1,52 @@
+/* ==========================================================================
+   @module 17-oyuncak-mucitleri.css
+   @owns   "Oyuncak Mucitleri" — 9:16 dikey mobil Story formatı.
+           Elinde iğneyle kendi dikişini diken el yapımı peluş oyuncak yıldız,
+           açık dikiş yerinden yere dökülen pamuklar ve sıcak atölye arka planı.
+   ========================================================================== */
+
+.om-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 84% 52% at 50% 38%, #fffdf5 0%, #f7eed9 60%, #ead8b8 100%);
+}
+
+.om-svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Soft storybook risograph halftone dots */
+.om-halftone {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.42) 1.05px, transparent 1.7px);
+  background-size: 9px 9px;
+  opacity: 0.48;
+}
+
+/* Warm felt & craft paper grain */
+.om-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+.om-stage.is-paused * {
+  animation-play-state: paused !important;
+}

@@ -1,0 +1,141 @@
+/* ==========================================================================
+   @module 12-aracli-gonullu.css
+   @owns   "Araçlı Gönüllü" — Havada süzülen mavi uçan Vosvos, "MAW" plakası,
+           emniyet kemerli direksiyondaki Yıldız ve egzozdan akan yıldız tozu.
+   @themes .ag-stage--paper (varsayılan) | .ag-stage--night | .ag-stage--solo
+   ========================================================================== */
+
+.ag-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 76% 62% at 54% 46%, #ffffff 0%, #f6fbff 56%, #e4f3ff 100%);
+  transition: background 0.45s ease;
+}
+
+.ag-stage--night {
+  background:
+    radial-gradient(ellipse 84% 66% at 58% 46%, #0d357e 0%, #051842 54%, #020a20 100%);
+}
+
+.ag-stage--solo {
+  background: transparent;
+}
+
+.ag-svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Sketchbook paper grain texture matching Animasyon 01 & 02 */
+.ag-paper-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.25;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.48'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+.ag-stage--night .ag-paper-grain {
+  opacity: 0.14;
+  mix-blend-mode: soft-light;
+}
+
+.ag-stage--solo .ag-paper-grain,
+.ag-stage--solo .ag-halftone,
+.ag-stage--solo .ag-bg-layer {
+  display: none;
+}
+
+.ag-halftone {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(42, 163, 232, 0.12) 1px, transparent 1.6px);
+  background-size: 11px 11px;
+  opacity: 0.6;
+}
+
+.ag-stage--night .ag-halftone {
+  background-image: radial-gradient(circle, rgba(168, 224, 255, 0.14) 1px, transparent 1.6px);
+  opacity: 0.4;
+}
+
+/* Theme background layer swaps */
+.ag-bg-paper {
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+.ag-bg-night {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.ag-stage--night .ag-bg-paper {
+  opacity: 0;
+}
+
+.ag-stage--night .ag-bg-night {
+  opacity: 1;
+}
+
+/* Headlight beam glows subtly on paper, dramatically at night */
+.ag-headlight-beam {
+  opacity: 0.22;
+  transition: opacity 0.45s ease;
+}
+
+.ag-stage--night .ag-headlight-beam {
+  opacity: 0.85;
+}
+
+.ag-stage--solo .ag-headlight-beam {
+  opacity: 0.4;
+}
+
+.ag-exhaust-glow {
+  opacity: 0.72;
+  transition: opacity 0.45s ease;
+}
+
+.ag-stage--night .ag-exhaust-glow {
+  opacity: 0.96;
+}
+
+.ag-stage--night .ag-wind-line {
+  stroke: rgba(186, 232, 255, 0.42);
+}
+
+/* Cute star blink */
+.ag-star-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: agBlink 4.1s ease-in-out infinite;
+}
+
+.ag-stage.is-paused .ag-star-eyes {
+  animation-play-state: paused !important;
+}
+
+@keyframes agBlink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ag-star-eyes {
+    animation: none !important;
+  }
+}
