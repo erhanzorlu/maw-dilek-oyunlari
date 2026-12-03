@@ -10,17 +10,45 @@
 (function (global) {
   "use strict";
 
-  var STORAGE_KEY = "maw_rhythm_studio_roster_v2";
+  var STORAGE_KEY = "maw_rhythm_studio_roster_v3";
 
   var DEFAULT_ROSTER = [
-    { id: 1042, fullName: "Erhan Zorlu", taken: 31, fulfilled: 4, events: 3, hospitalVisits: 2, officeSupport: 4, customUrl: "" },
-    { id: 2084, fullName: "Ayşe Demir", taken: 42, fulfilled: 5, events: 2, hospitalVisits: 1, officeSupport: 0, customUrl: "" },
-    { id: 3195, fullName: "Mert Yılmaz", taken: 50, fulfilled: 15, events: 4, hospitalVisits: 3, officeSupport: 2, customUrl: "" },
-    { id: 4210, fullName: "Deniz Arslan", taken: 0, fulfilled: 0, events: 5, hospitalVisits: 3, officeSupport: 6, customUrl: "" }
+    {
+      id: 1042,
+      fullName: "Erhan Zorlu",
+      taken: 31,
+      fulfilled: 4,
+      familyCalls: 0,
+      events: 3,
+      hospitalVisits: 2,
+      officeSupport: 4,
+      hasCar: false,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: true,
+      awardTitle: "",
+      customUrl: ""
+    },
+    {
+      id: 2001,
+      fullName: "Gurbet Atış",
+      taken: 22,
+      fulfilled: 4,
+      familyCalls: 23,
+      events: 0,
+      hospitalVisits: 0,
+      officeSupport: 0,
+      hasCar: true,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Yıldızı Parlayanlar",
+      customUrl: ""
+    }
   ];
 
   var roster = [];
-  var selectedId = 1042;
+  var selectedId = 2001;
   var formMode = "edit"; // "edit" | "create"
   var cameraCtrl = null;
   var autoRedirectTimer = null;
@@ -31,9 +59,15 @@
       fullName: String(p.fullName || "").trim() || "Gönüllü",
       taken: Math.max(0, parseInt(p.taken, 10) || 0),
       fulfilled: Math.max(0, parseInt(p.fulfilled, 10) || 0),
-      events: Math.max(0, parseInt(p.events, 10) || 0),
-      hospitalVisits: Math.max(0, parseInt(p.hospitalVisits, 10) || 0),
-      officeSupport: Math.max(0, parseInt(p.officeSupport, 10) || 0),
+      familyCalls: Math.max(0, parseInt(p.familyCalls, 10) || 0),
+      events: Math.max(0, parseInt(p.events, 10) || (p.hasEvent ? 1 : 0)),
+      hospitalVisits: Math.max(0, parseInt(p.hospitalVisits, 10) || (p.hasHospital ? 1 : 0)),
+      officeSupport: Math.max(0, parseInt(p.officeSupport, 10) || (p.hasOffice ? 1 : 0)),
+      hasCar: Boolean(p.hasCar),
+      hasEducation: Boolean(p.hasEducation),
+      hasToys: Boolean(p.hasToys),
+      hasSiteGame: Boolean(p.hasSiteGame),
+      awardTitle: String(p.awardTitle || "").trim(),
       customUrl: String(p.customUrl || "").trim()
     };
   }
@@ -47,19 +81,33 @@
   }
 
   function loadRoster() {
+    var baseList = [];
+    if (global.WRAPPED_VOLUNTEERS_2026) {
+      Object.keys(global.WRAPPED_VOLUNTEERS_2026).forEach(function (k) {
+        baseList.push(normalizePerson(global.WRAPPED_VOLUNTEERS_2026[k]));
+      });
+    } else {
+      baseList = DEFAULT_ROSTER.map(normalizePerson);
+    }
+
     try {
-      var raw = global.localStorage && (global.localStorage.getItem(STORAGE_KEY) || global.localStorage.getItem("maw_rhythm_studio_roster_v1"));
+      var raw = global.localStorage && global.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         var parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length > 0) {
           roster = parsed.map(normalizePerson);
-          selectedId = roster[0].id;
+          // Automatically merge any newly added volunteers from volunteers-2026.js!
+          baseList.forEach(function (bp) {
+            if (!findById(bp.id)) roster.push(bp);
+          });
+          selectedId = roster[roster.length - 1].id;
           return;
         }
       }
     } catch (_) {}
-    roster = DEFAULT_ROSTER.map(normalizePerson);
-    selectedId = roster[0].id;
+
+    roster = baseList;
+    selectedId = roster.length ? roster[0].id : 1042;
   }
 
   function saveRoster() {
@@ -82,14 +130,7 @@
     if (person.customUrl && person.customUrl.trim()) {
       return person.customUrl.trim();
     }
-    var params = new URLSearchParams();
-    params.set("n", person.fullName);
-    params.set("t", String(person.taken));
-    params.set("f", String(person.fulfilled));
-    if (person.events > 0) params.set("ev", String(person.events));
-    if (person.hospitalVisits > 0) params.set("hv", String(person.hospitalVisits));
-    if (person.officeSupport > 0) params.set("of", String(person.officeSupport));
-    return "./wrapped-2026-demo.html?" + params.toString();
+    return "./wrapped-2026.html?id=" + encodeURIComponent(String(person.id));
   }
 
   function formatPersonMeta(p) {
@@ -97,9 +138,15 @@
     var parts = [];
     if (p.taken > 0) parts.push(p.taken + " alım");
     if (p.fulfilled > 0) parts.push(p.fulfilled + " gerç.");
-    if (p.events > 0) parts.push(p.events + " etk.");
-    if (p.hospitalVisits > 0) parts.push(p.hospitalVisits + " hast.");
-    if (p.officeSupport > 0) parts.push(p.officeSupport + " ofis");
+    if (p.familyCalls > 0) parts.push(p.familyCalls + " arama");
+    if (p.hasCar) parts.push("araç");
+    if (p.events > 0) parts.push("etkinlik");
+    if (p.hospitalVisits > 0) parts.push("hastane");
+    if (p.officeSupport > 0) parts.push("ofis");
+    if (p.hasEducation) parts.push("eğitim");
+    if (p.hasToys) parts.push("oyuncak");
+    if (p.hasSiteGame) parts.push("oyun");
+    if (p.awardTitle) parts.push(p.awardTitle);
     if (parts.length === 0) return "Henüz katkı girilmedi";
     return parts.join(" · ");
   }
@@ -112,9 +159,15 @@
         fullName: p.fullName,
         wishTakenCount: p.taken,
         wishFulfilledCount: p.fulfilled,
-        eventCount: p.events,
-        hospitalVisitCount: p.hospitalVisits,
-        officeSupportCount: p.officeSupport,
+        familyCallsCount: p.familyCalls,
+        hasEvent: p.events > 0,
+        hasHospital: p.hospitalVisits > 0,
+        hasOffice: p.officeSupport > 0,
+        hasCar: p.hasCar,
+        hasEducation: p.hasEducation,
+        hasToys: p.hasToys,
+        hasSiteGame: p.hasSiteGame,
+        awardTitle: p.awardTitle || "",
         customUrl: p.customUrl || ""
       };
     }
@@ -447,8 +500,7 @@
         setReticleUi("seeing", "Kod #" + decoded.id + " okundu (bu cihazda kayıtlı değil)");
         scanStatus.className = "rs-status-box is-err";
         scanStatus.innerHTML =
-          "Kod okundu (<strong>#" + decoded.id + "</strong>) ancak bu cihazdaki listede kayıtlı kişi bulunamadı. " +
-          "(Demo için <strong>#1042</strong>, <strong>#2084</strong>, <strong>#3195</strong> veya <strong>#4210</strong> kullanabilirsin.)";
+          "Kod okundu (<strong>#" + decoded.id + "</strong>) ancak bu cihazdaki listede kayıtlı kişi bulunamadı.";
         if (resultCard) resultCard.classList.remove("is-show");
         return;
       }

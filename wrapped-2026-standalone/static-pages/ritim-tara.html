@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Make-A-Wish · Dernek Ritmi Okut</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -460,15 +461,16 @@
     </div>
   </main>
 
-  <!-- Proven optical codec & computer-vision scanner (untouched) -->
+  <!-- Volunteer dictionary + proven optical codec & computer-vision scanner (untouched) -->
+  <script src="../js/wrapped-2026/volunteers-2026.js?v=3"></script>
   <script src="../js/wrapped-2026/10-rhythm-codec.js?v=1"></script>
   <script src="../js/wrapped-2026/12-rhythm-scanner.js?v=1"></script>
   <script>
     (function (global) {
       "use strict";
 
-      // Default personal Wrapped destination page (updated cleanly once final wrapped page is ready)
-      var DEFAULT_WRAPPED_PAGE = "./wrapped-2026-demo.html";
+      // Personal Wrapped destination page
+      var DEFAULT_WRAPPED_PAGE = "./wrapped-2026.html";
 
       var shellEl      = document.getElementById("scanShell");
       var videoEl      = document.getElementById("scanVideo");
@@ -494,10 +496,10 @@
         reticleEl.classList.toggle("is-locked", state === "locked");
       }
 
-      // Resolve volunteer record from static VOLUNTEERS_2026 dictionary (or local studio roster for testing)
+      // Resolve volunteer record from static WRAPPED_VOLUNTEERS_2026 / VOLUNTEERS_2026 (or local studio roster for testing)
       function lookupVolunteer(id) {
         var num = Number(id);
-        var dict = global.VOLUNTEERS_2026;
+        var dict = global.WRAPPED_VOLUNTEERS_2026 || global.VOLUNTEERS_2026;
         if (dict) {
           if (dict[String(num)]) return dict[String(num)];
           if (Array.isArray(dict)) {
@@ -507,7 +509,7 @@
           }
         }
         try {
-          var raw = global.localStorage && global.localStorage.getItem("maw_rhythm_studio_roster_v2");
+          var raw = global.localStorage && global.localStorage.getItem("maw_rhythm_studio_roster_v3");
           if (raw) {
             var arr = JSON.parse(raw);
             if (Array.isArray(arr)) {

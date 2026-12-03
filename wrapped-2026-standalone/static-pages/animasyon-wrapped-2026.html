@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Make-A-Wish Türkiye · 2026 Gönüllü Animasyonları</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1343,6 +1344,7 @@
       var userPaused = false;
       var drawerOpen = false;
       var holdPaused = false;
+      var isTransitioning = false;
       var lastTick = performance.now();
       var switchToken = 0;
 
@@ -1384,6 +1386,7 @@
       function goTo(index) {
         var target = Math.max(0, Math.min(SLIDES.length - 1, index));
         var token = ++switchToken;
+        isTransitioning = true;
 
         hostEl.classList.add("is-fading");
 
@@ -1398,6 +1401,7 @@
 
           currentIdx = target;
           elapsedMs = 0;
+          isTransitioning = false;
           var slide = SLIDES[currentIdx];
 
           phoneEl.setAttribute("data-tone", slide.tone || "dark");
@@ -1464,7 +1468,7 @@
         var dt = Math.min(100, Math.max(0, now - lastTick));
         lastTick = now;
 
-        if (currentIdx >= 0 && !isEffectivelyPaused()) {
+        if (currentIdx >= 0 && !isEffectivelyPaused() && !isTransitioning) {
           var slide = SLIDES[currentIdx];
           if (slide.duration > 0) {
             elapsedMs += dt;

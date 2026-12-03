@@ -1,0 +1,77 @@
+/* ==========================================================================
+   @module volunteers-2026.js
+   @owns   Make-A-Wish Türkiye — Wrapped 2026 Statik Gönüllü Sözlüğü (%100 statik / 0 DB)
+           Her gönüllünün benzersiz 4 haneli Dernek Ritmi ID'si buradaki kaydı açar.
+           Sayı kuralı: Sadece taken (dilek alımı), fulfilled (dilek gerçekleştirme)
+           ve familyCalls (aile araması: Gurbet 23, Güneş Sima 74) sayısal gösterilir.
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  global.WRAPPED_VOLUNTEERS_2026 = {
+    "2001": {
+      id: 2001,
+      fullName: "Gurbet Atış",
+      taken: 22,
+      fulfilled: 4,
+      familyCalls: 23,
+      hasCar: true,
+      hasEvent: false,
+      hasHospital: false,
+      hasOffice: false,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Yıldızı Parlayanlar"
+    },
+    "2002": {
+      id: 2002,
+      fullName: "İsra Zengin",
+      taken: 18,
+      fulfilled: 8,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: true,
+      hasHospital: true,
+      hospitalLabel: "Hastane & Konuk Evi",
+      hasOffice: true,
+      officeLabel: "Ofis Destek",
+      hasEducation: true,
+      educationLabel: "Eğitim Koordinasyon",
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Yıldızı Parlayanlar"
+    },
+    "2003": {
+      id: 2003,
+      fullName: "Ahmet Tokyüz",
+      taken: 0,
+      fulfilled: 5,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: false,
+      hasHospital: false,
+      hasOffice: false,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Dilek Perisi"
+    },
+    "1042": {
+      id: 1042,
+      fullName: "Erhan Zorlu",
+      taken: 31,
+      fulfilled: 4,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: true,
+      hasHospital: true,
+      hasOffice: true,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: true,
+      awardTitle: "",
+      specialScene: "erhan-satranc"
+    }
+  };
+})(window);

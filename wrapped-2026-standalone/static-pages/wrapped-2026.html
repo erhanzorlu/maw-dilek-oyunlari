@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Make-A-Wish Türkiye · 2026 Dernek Serüvenin</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- All 10 animation stylesheets + 2027 Surprise Door -->
+  <link rel="stylesheet" href="../css/wrapped-2026/10-dilek-kasifi.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/11-super-yildiz.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/12-aracli-gonullu.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/13-arama-perisi.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/14-ofis-destek.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/15-egitim-koordinasyon.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/16-etkinlik.css?v=2" />
+  <link rel="stylesheet" href="../css/wrapped-2026/17-oyuncak-mucitleri.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/18-hastane.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/19-site-oyun-ekibi.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/21-kapi-2027.css?v=3" />
+  <link rel="stylesheet" href="../css/wrapped-2026/22-erhan-satranc.css?v=1" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(45, 118, 224, 0.28), transparent 46%),
+        radial-gradient(circle at 78% 82%, rgba(255, 207, 63, 0.2), transparent 46%),
+        #071026;
+      display: grid;
+      place-items: center;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    /* ---------- 9:16 Mobile Story Viewport Shell ---------- */
+    .wp-phone {
+      position: relative;
+      height: min(94vh, 860px);
+      aspect-ratio: 9 / 16;
+      max-width: min(94vw, 484px);
+      border-radius: 32px;
+      overflow: hidden;
+      background: #061436;
+      border: 1px solid rgba(255, 236, 174, 0.3);
+      box-shadow:
+        0 38px 100px rgba(2, 6, 20, 0.78),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+      isolation: isolate;
+    }
+
+    @media (max-width: 540px) {
+      .wp-phone {
+        width: 100vw;
+        height: 100dvh;
+        max-width: 100vw;
+        aspect-ratio: auto;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    /* ---------- Active Slide Stage ---------- */
+    .wp-stage-host {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 1;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wp-stage-host.is-fading { opacity: 0; }
+
+    /* Clean vertical framing for landscape-viewBox animations */
+    .wp-stage-host[data-frame="wide-dk"] .dk-svg {
+      transform: scale(1.25) translateY(-2%);
+      transform-origin: center center;
+    }
+    .wp-stage-host[data-frame="wide-sy"] .sy-svg {
+      transform: scale(1.22) translate(-3%, -2%);
+      transform-origin: center center;
+    }
+    .wp-stage-host[data-frame="wide-ag"] .ag-svg {
+      transform: scale(1.20) translate(-2%, -2%);
+      transform-origin: center center;
+    }
+
+    /* ---------- Top Story Progress Bars & Minimal Pause Button ---------- */
+    .wp-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 16;
+      padding: calc(env(safe-area-inset-top, 0px) + 12px) 14px 12px;
+      pointer-events: none;
+    }
+
+    .wp-bars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .wp-bar {
+      flex: 1;
+      height: 3.2px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .wp-phone[data-tone="light"] .wp-bar {
+      background: rgba(42, 31, 92, 0.22);
+    }
+
+    .wp-bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: #ffe055;
+      will-change: width;
+    }
+
+    .wp-phone[data-tone="light"] .wp-bar-fill {
+      background: #2a1f5c;
+    }
+
+    .wp-top-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .wp-icon-btn {
+      pointer-events: auto;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      backdrop-filter: blur(10px);
+      transition: transform 0.14s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .wp-icon-btn:active { transform: scale(0.92); }
+
+    .wp-phone[data-tone="dark"] .wp-icon-btn {
+      background: rgba(8, 22, 56, 0.56);
+      color: #fff8e2;
+      border: 1px solid rgba(255, 226, 138, 0.24);
+    }
+
+    .wp-phone[data-tone="light"] .wp-icon-btn {
+      background: rgba(255, 250, 232, 0.8);
+      color: #2a1f5c;
+      border: 1px solid rgba(42, 31, 92, 0.14);
+    }
+
+    /* ---------- Minimalist Bottom Title Overlay (Animation Slides) ---------- */
+    .wp-overlay {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 26px);
+      z-index: 14;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wp-overlay.is-hidden {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .wp-stat-label {
+      margin: 0;
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(28px, 7.6vw, 40px);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+    }
+
+    .wp-phone[data-tone="dark"] .wp-stat-label {
+      color: #fff9e6;
+      text-shadow: 0 4px 22px rgba(2, 8, 28, 0.82);
+    }
+
+    .wp-phone[data-tone="light"] .wp-stat-label {
+      color: #2a1f5c;
+      text-shadow:
+        0 2px 0 rgba(255, 248, 212, 0.86),
+        0 6px 18px rgba(255, 248, 212, 0.55);
+    }
+
+    /* ---------- Dedicated Spotify-Wrapped Number Slides (Lava Lamp Editions!) ---------- */
+    .wp-num-slide {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 28px;
+      text-align: center;
+      overflow: hidden;
+      background: #07163c;
+    }
+
+    /* Variant 1: Dilek Alımı — Real Liquid Metaball / Gooey Lava Lamp (Sunny Risograph Palette) */
+    .wp-num-slide--goo {
+      background:
+        radial-gradient(ellipse 84% 52% at 50% 42%, #fff8d6 0%, #ffe885 58%, #ffd84a 100%);
+    }
+
+    .wp-goo-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .wp-num-slide--goo .wp-halftone {
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.56) 1.15px, transparent 1.75px);
+      background-size: 9px 9px;
+      opacity: 0.45;
+    }
+
+    .wp-num-slide--goo .wp-num-big {
+      color: #2a1f5c;
+      text-shadow:
+        0 4px 0 rgba(255, 249, 214, 0.88),
+        0 14px 36px rgba(255, 232, 130, 0.72);
+    }
+
+    .wp-num-slide--goo .wp-num-caption {
+      color: #2a1f5c;
+      text-shadow:
+        0 2px 0 rgba(255, 249, 214, 0.9),
+        0 8px 20px rgba(255, 232, 130, 0.65);
+    }
+
+    /* Variant 2: Dilek Gerçekleştirme — Soft Fluid Mesh Melting-Light Lava Lamp (Sapphire & Gold) */
+    .wp-num-slide--mesh {
+      background: linear-gradient(180deg, #051133 0%, #0a1f56 54%, #050f2c 100%);
+    }
+
+    /* Variant 3: Aile Araması — Warm Twilight Rose-Gold Soft Fluid Mesh */
+    .wp-num-slide--mesh-rose {
+      background: linear-gradient(180deg, #110d36 0%, #201654 54%, #0d0b2c 100%);
+    }
+
+    .wp-mesh-layer {
+      position: absolute;
+      inset: -12%;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .wp-mesh-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(48px);
+      mix-blend-mode: screen;
+      will-change: transform;
+      opacity: 0.72;
+    }
+
+    .wp-mesh-orb--1 {
+      width: 68%; height: 42%;
+      left: -8%; top: 8%;
+      background: radial-gradient(circle, #ffd54f 0%, rgba(255, 190, 60, 0) 72%);
+      animation: wpOrbA 9.5s ease-in-out infinite;
+    }
+
+    .wp-mesh-orb--2 {
+      width: 74%; height: 46%;
+      right: -14%; top: 34%;
+      background: radial-gradient(circle, #3be0c4 0%, rgba(59, 224, 196, 0) 72%);
+      animation: wpOrbB 11.5s ease-in-out infinite;
+    }
+
+    .wp-mesh-orb--3 {
+      width: 78%; height: 44%;
+      left: 8%; bottom: 4%;
+      background: radial-gradient(circle, #ff9638 0%, rgba(255, 150, 56, 0) 72%);
+      animation: wpOrbC 10.5s ease-in-out infinite;
+    }
+
+    .wp-mesh-orb--4 {
+      width: 62%; height: 38%;
+      left: 24%; top: 24%;
+      background: radial-gradient(circle, #3a82ff 0%, rgba(58, 130, 255, 0) 72%);
+      animation: wpOrbD 8.8s ease-in-out infinite;
+    }
+
+    .wp-mesh-orb--5 {
+      width: 56%; height: 34%;
+      right: 10%; bottom: 16%;
+      background: radial-gradient(circle, #ffe885 0%, rgba(255, 232, 133, 0) 72%);
+      animation: wpOrbA 12.2s ease-in-out infinite reverse;
+    }
+
+    /* Rose-gold palette overrides for Aile Araması */
+    .wp-num-slide--mesh-rose .wp-mesh-orb--2 {
+      background: radial-gradient(circle, #ff6e9c 0%, rgba(255, 110, 156, 0) 72%);
+    }
+    .wp-num-slide--mesh-rose .wp-mesh-orb--4 {
+      background: radial-gradient(circle, #9a86ff 0%, rgba(154, 134, 255, 0) 72%);
+    }
+
+    .wp-phone.is-user-paused .wp-mesh-orb {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes wpOrbA {
+      0%, 100% { transform: translate3d(0%, 0%, 0) scale(1); }
+      50%      { transform: translate3d(24%, 18%, 0) scale(1.18); }
+    }
+
+    @keyframes wpOrbB {
+      0%, 100% { transform: translate3d(0%, 0%, 0) scale(1.06); }
+      50%      { transform: translate3d(-26%, -16%, 0) scale(0.92); }
+    }
+
+    @keyframes wpOrbC {
+      0%, 100% { transform: translate3d(0%, 0%, 0) scale(1); }
+      50%      { transform: translate3d(18%, -22%, 0) scale(1.15); }
+    }
+
+    @keyframes wpOrbD {
+      0%, 100% { transform: translate3d(0%, 0%, 0) scale(0.96); }
+      50%      { transform: translate3d(-18%, 20%, 0) scale(1.14); }
+    }
+
+    .wp-num-content {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wp-num-big {
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(98px, 27vw, 136px);
+      line-height: 0.88;
+      letter-spacing: -0.055em;
+      font-variant-numeric: tabular-nums;
+      color: #ffe055;
+      text-shadow:
+        0 12px 38px rgba(255, 212, 64, 0.36),
+        0 4px 16px rgba(4, 10, 32, 0.58);
+      animation: wpPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .wp-num-big.is-landed {
+      animation: wpNumLand 0.38s cubic-bezier(0.22, 1.4, 0.45, 1);
+    }
+
+    .wp-num-caption {
+      margin: 0;
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(23px, 6.2vw, 31px);
+      line-height: 1.12;
+      letter-spacing: -0.028em;
+      color: #fffbf0;
+      text-shadow: 0 6px 22px rgba(4, 10, 32, 0.5);
+      animation: wpSlideUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+    }
+
+    @keyframes wpNumLand {
+      0%   { transform: scale(1); }
+      45%  { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    /* ---------- Opening Slide (Pouch Star + Clean Personal Greeting) ---------- */
+    .wp-intro-slide {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 84px 28px clamp(52px, 12%, 96px);
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 84% 58% at 50% 34%, rgba(34, 98, 212, 0.52) 0%, transparent 64%),
+        radial-gradient(ellipse 72% 48% at 50% 78%, rgba(255, 207, 63, 0.16) 0%, transparent 62%),
+        linear-gradient(180deg, #061538 0%, #0a2052 52%, #05112c 100%);
+    }
+
+    .wp-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .wp-halftone {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background-image: radial-gradient(circle, rgba(255, 245, 200, 0.22) 1px, transparent 1.6px);
+      background-size: 11px 11px;
+      opacity: 0.42;
+    }
+
+    .wp-intro-star {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 144px;
+      height: 132px;
+      z-index: 3;
+      pointer-events: none;
+      will-change: transform;
+      filter: drop-shadow(0 12px 26px rgba(255, 208, 30, 0.34));
+    }
+
+    .wp-intro-star-eyes {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wpBlink 4.1s infinite;
+    }
+
+    .wp-intro-text {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: wpSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .wp-intro-name {
+      margin: 0;
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(26px, 6.8vw, 34px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #ffe055;
+      text-shadow: 0 6px 24px rgba(0, 8, 28, 0.6);
+    }
+
+    .wp-intro-sub {
+      margin: 0;
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: clamp(18px, 4.6vw, 22px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #fff9e8;
+      opacity: 0.92;
+    }
+
+    /* ---------- 2027 Door Next Button (Docked cleanly inside footer flow, zero overlap!) ---------- */
+    .wp-door-next {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      background: #2a1f5c;
+      color: #ffe31a;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(24, 16, 62, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .wp-door-next:active { transform: scale(0.96); }
+
+    /* ---------- Final Slide: Minimalist Award + Shareable 1080x1920 Summary Card ---------- */
+    .wp-final-slide {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 68px 22px calc(env(safe-area-inset-bottom, 0px) + 28px);
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 88% 54% at 50% 24%, rgba(44, 114, 232, 0.44) 0%, transparent 66%),
+        radial-gradient(ellipse 80% 48% at 50% 82%, rgba(255, 207, 63, 0.18) 0%, transparent 66%),
+        linear-gradient(180deg, #061436 0%, #0b2054 54%, #050f2b 100%);
+    }
+
+    .wp-summary-card {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 356px;
+      padding: 28px 22px 26px;
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% 0%, rgba(255, 224, 85, 0.18) 0%, transparent 68%),
+        rgba(9, 24, 64, 0.78);
+      border: 1.5px solid rgba(255, 224, 118, 0.38);
+      box-shadow:
+        0 24px 60px rgba(2, 6, 22, 0.56),
+        0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+      backdrop-filter: blur(12px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      animation: wpSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .wp-sum-year {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 238, 178, 0.82);
+    }
+
+    .wp-sum-name {
+      margin: 0;
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(28px, 7.2vw, 36px);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: #fffaf0;
+    }
+
+    .wp-sum-award {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe56b 0%, #f5bc24 100%);
+      color: #181436;
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 0 8px 22px rgba(245, 188, 36, 0.32);
+    }
+
+    .wp-sum-stats {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 232, 160, 0.18);
+    }
+
+    .wp-sum-stat {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .wp-sum-stat strong {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: clamp(32px, 8.6vw, 40px);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: #ffe055;
+    }
+
+    .wp-sum-stat span {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: rgba(235, 243, 255, 0.82);
+      line-height: 1.2;
+    }
+
+    .wp-sum-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .wp-sum-tag {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 232, 160, 0.22);
+      color: #fff7df;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .wp-final-actions {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 310px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wp-cta {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .wp-cta:active { transform: scale(0.97); }
+
+    .wp-cta--gold {
+      background: linear-gradient(135deg, #ffe56b 0%, #f5bc24 100%);
+      color: #181436;
+      box-shadow: 0 12px 30px rgba(245, 188, 36, 0.34);
+    }
+
+    .wp-cta--ghost {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 232, 160, 0.3);
+      color: #fff8e2;
+      backdrop-filter: blur(8px);
+    }
+
+    /* ---------- Story Tap Navigation Zones ---------- */
+    .wp-tap-zones {
+      position: absolute;
+      inset: 58px 0 0 0;
+      z-index: 12;
+      display: grid;
+      grid-template-columns: 34% 66%;
+    }
+
+    .wp-tap-zones.is-disabled { pointer-events: none; }
+
+    .wp-zone {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .wp-paused-pill {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      z-index: 18;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(10, 18, 44, 0.84);
+      border: 1px solid rgba(255, 224, 130, 0.34);
+      color: #fff8e2;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .wp-phone.is-user-paused .wp-paused-pill {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Desktop side arrows */
+    .wp-desk-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 226, 138, 0.28);
+      background: rgba(10, 24, 58, 0.72);
+      color: #fff8e2;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(10px);
+      z-index: 30;
+    }
+
+    .wp-desk-nav--prev { left: max(16px, calc(50% - 310px)); }
+    .wp-desk-nav--next { right: max(16px, calc(50% - 310px)); }
+    @media (max-width: 680px) { .wp-desk-nav { display: none; } }
+
+    @keyframes wpSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes wpPop {
+      from { opacity: 0; transform: scale(0.84) translateY(10px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes wpBlink {
+      0%, 91%, 100% { transform: scaleY(1); }
+      94.5% { transform: scaleY(0.12); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wp-stage-host { transition: none; }
+      .wp-intro-text, .wp-summary-card, .wp-stat-num { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <button type="button" class="wp-desk-nav wp-desk-nav--prev" id="wpDeskPrev" aria-label="Önceki sahne">‹</button>
+  <button type="button" class="wp-desk-nav wp-desk-nav--next" id="wpDeskNext" aria-label="Sonraki sahne">›</button>
+
+  <section class="wp-phone" id="wpPhone" data-tone="dark" aria-label="Make-A-Wish Türkiye 2026 Kişisel Serüvenin">
+    <main class="wp-stage-host" id="wpStageHost"></main>
+
+    <div class="wp-tap-zones" id="wpTapZones">
+      <button type="button" class="wp-zone" id="wpPrevZone" aria-label="Önceki sahne"></button>
+      <button type="button" class="wp-zone" id="wpNextZone" aria-label="Sonraki sahne"></button>
+    </div>
+
+    <header class="wp-top">
+      <div class="wp-bars" id="wpBars" aria-hidden="true"></div>
+      <div class="wp-top-row">
+        <button type="button" class="wp-icon-btn" id="wpPauseBtn" aria-label="Duraklat / Oynat" title="Duraklat / Oynat">❚❚</button>
+      </div>
+    </header>
+
+    <div class="wp-overlay is-hidden" id="wpOverlay">
+      <h1 class="wp-stat-label" id="wpStatLabel"></h1>
+    </div>
+
+    <div class="wp-paused-pill" aria-live="polite">❚❚ Duraklatıldı</div>
+  </section>
+
+  <!-- Volunteer dictionary + all 10 animation modules + 2027 Surprise Door -->
+  <script src="../js/wrapped-2026/volunteers-2026.js?v=4"></script>
+  <script src="../js/wrapped-2026/14-dilek-kasifi.js?v=1"></script>
+  <script src="../js/wrapped-2026/15-super-yildiz.js?v=1"></script>
+  <script src="../js/wrapped-2026/16-aracli-gonullu.js?v=1"></script>
+  <script src="../js/wrapped-2026/17-arama-perisi.js?v=1"></script>
+  <script src="../js/wrapped-2026/18-ofis-destek.js?v=1"></script>
+  <script src="../js/wrapped-2026/19-egitim-koordinasyon.js?v=1"></script>
+  <script src="../js/wrapped-2026/20-etkinlik.js?v=3"></script>
+  <script src="../js/wrapped-2026/21-oyuncak-mucitleri.js?v=1"></script>
+  <script src="../js/wrapped-2026/22-hastane.js?v=2"></script>
+  <script src="../js/wrapped-2026/23-site-oyun-ekibi.js?v=1"></script>
+  <script src="../js/wrapped-2026/25-kapi-2027.js?v=5"></script>
+  <script src="../js/wrapped-2026/26-erhan-satranc.js?v=1"></script>
+
+  <script>
+    (function (global) {
+      "use strict";
+
+      /* ---------- 1. Resolve Volunteer by ?id=<ID> (default: Gurbet Atış #2001) ---------- */
+      function normalizeVolunteer(raw) {
+        if (!raw) return null;
+        return {
+          id: Number(raw.id) || 2001,
+          fullName: String(raw.fullName || raw.name || "Gönüllümüz").trim(),
+          taken: Math.max(0, parseInt(raw.taken != null ? raw.taken : raw.wishTakenCount, 10) || 0),
+          fulfilled: Math.max(0, parseInt(raw.fulfilled != null ? raw.fulfilled : raw.wishFulfilledCount, 10) || 0),
+          familyCalls: Math.max(0, parseInt(raw.familyCalls != null ? raw.familyCalls : raw.familyCallsCount, 10) || 0),
+          hasCar: Boolean(raw.hasCar),
+          hasEvent: Boolean(raw.hasEvent || (parseInt(raw.events || raw.eventCount, 10) || 0) > 0),
+          hasHospital: Boolean(raw.hasHospital || (parseInt(raw.hospitalVisits || raw.hospitalVisitCount, 10) || 0) > 0),
+          hospitalLabel: raw.hospitalLabel || "Hastane",
+          hasOffice: Boolean(raw.hasOffice || (parseInt(raw.officeSupport || raw.officeSupportCount, 10) || 0) > 0),
+          officeLabel: raw.officeLabel || "Ofis Destek",
+          hasEducation: Boolean(raw.hasEducation),
+          educationLabel: raw.educationLabel || "Eğitim Koordinasyon",
+          hasToys: Boolean(raw.hasToys),
+          hasSiteGame: Boolean(raw.hasSiteGame),
+          awardTitle: String(raw.awardTitle || "").trim(),
+          specialScene: String(raw.specialScene || "").trim()
+        };
+      }
+
+      function resolveVolunteer() {
+        var qs = new URLSearchParams(global.location.search || "");
+        var reqId = qs.get("id");
+        var dict = global.WRAPPED_VOLUNTEERS_2026 || {};
+
+        if (reqId) {
+          if (dict[reqId]) return normalizeVolunteer(dict[reqId]);
+          // Fallback: check local Rhythm Studio v3 roster for newly added test volunteers
+          try {
+            var raw = global.localStorage && global.localStorage.getItem("maw_rhythm_studio_roster_v3");
+            if (raw) {
+              var arr = JSON.parse(raw);
+              if (Array.isArray(arr)) {
+                for (var i = 0; i < arr.length; i++) {
+                  if (String(arr[i].id) === String(reqId)) return normalizeVolunteer(arr[i]);
+                }
+              }
+            }
+          } catch (_) {}
+        }
+
+        // Default preview: Gurbet Atış (#2001)
+        return normalizeVolunteer(dict["2001"] || {
+          id: 2001,
+          fullName: "Gurbet Atış",
+          taken: 22,
+          fulfilled: 4,
+          familyCalls: 23,
+          hasCar: true,
+          awardTitle: "Yıldızı Parlayanlar"
+        });
+      }
+
+      var volunteer = resolveVolunteer();
+      document.title = volunteer.fullName + " · Make-A-Wish 2026";
+
+      /* ---------- 2. Intro Pouch Star + Colorful Crayon Stardust Trail ---------- */
+      function buildPouchStarSVG() {
+        return (
+          '<svg width="144" height="132" viewBox="0 0 180 165" aria-hidden="true">' +
+            "<defs>" +
+              '<filter id="wpCrayonStar" x="-12%" y="-12%" width="124%" height="124%">' +
+                '<feTurbulence class="wp-star-boil" type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="2" result="n"/>' +
+                '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>' +
+              "</filter>" +
+              '<radialGradient id="wpStarFill" cx="44%" cy="38%" r="62%">' +
+                '<stop offset="0%" stop-color="#FFE42E"/>' +
+                '<stop offset="68%" stop-color="#FFD00B"/>' +
+                '<stop offset="100%" stop-color="#F5B800"/>' +
+              "</radialGradient>" +
+            "</defs>" +
+            '<g filter="url(#wpCrayonStar)">' +
+              '<path d="M84 14 C89 14 97 44 106 54 C118 60 156 54 162 60 C166 66 138 89 135 103 C135 117 159 136 156 142 C151 149 112 142 94 134 C76 136 37 154 30 148 C25 142 46 113 44 98 C39 84 12 62 15 53 C19 45 55 58 67 52 C74 44 79 14 84 14 Z" fill="url(#wpStarFill)"/>' +
+              '<path d="M82 28 C78 44 72 56 60 62" fill="none" stroke="#FFF494" stroke-width="5" stroke-linecap="round" opacity="0.65"/>' +
+              '<path d="M46 53 C57 78 81 98 112 106 L139 109 L137 116 L108 114 C74 105 49 84 39 56 Z" fill="#D94912"/>' +
+              '<path d="M98 99 C104 94 126 95 133 102 C137 116 131 134 116 136 C101 137 93 118 98 99 Z" fill="#C93D0D"/>' +
+              '<path d="M97 99 C106 94 126 96 133 103 C128 114 106 115 97 104 Z" fill="#E6571C"/>' +
+              '<circle cx="115" cy="111" r="2.2" fill="#9E2706"/>' +
+              '<path d="M122 117 L124 121 L128 123 L124 125 L122 129 L120 125 L116 123 L120 121 Z" fill="#FFE03A"/>' +
+              '<circle cx="113" cy="121" r="2" fill="#5BC8FF"/>' +
+              '<g class="wp-intro-star-eyes">' +
+                '<circle cx="67" cy="74" r="5.6" fill="#17120E"/>' +
+                '<circle cx="105" cy="80" r="5.6" fill="#17120E"/>' +
+                '<circle cx="65.4" cy="72" r="1.4" fill="#FFFFFF" opacity="0.82"/>' +
+                '<circle cx="103.4" cy="78" r="1.4" fill="#FFFFFF" opacity="0.82"/>' +
+              "</g>" +
+              '<circle cx="86" cy="76" r="5.2" fill="none" stroke="#E56312" stroke-width="2.5"/>' +
+              '<path d="M75 84 Q84 93 94 86" fill="none" stroke="#E05710" stroke-width="2.6" stroke-linecap="round"/>' +
+            "</g>" +
+          "</svg>"
+        );
+      }
+
+      function mountIntroScene(slideEl) {
+        var canvas = slideEl.querySelector("canvas");
+        var starEl = slideEl.querySelector(".wp-intro-star");
+        var boilEl = slideEl.querySelector(".wp-star-boil");
+        var ctx = canvas.getContext("2d");
+        var dpr = Math.min(global.devicePixelRatio || 1, 2);
+        var w = 420, h = 746;
+        var reduced = !!(global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+        function resize() {
+          var rect = slideEl.getBoundingClientRect();
+          w = Math.max(240, rect.width || 420);
+          h = Math.max(400, rect.height || 746);
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+
+        var bgStars = [];
+        for (var i = 0; i < 64; i++) {
+          bgStars.push({
+            x: Math.random(), y: Math.random(),
+            r: 0.8 + Math.random() * 2.0,
+            gold: Math.random() > 0.38,
+            phase: Math.random() * Math.PI * 2,
+            spd: 1.0 + Math.random() * 2.2
+          });
+        }
+
+        var TRAIL_PALETTE = [
+          { kind: "diamond", col: "#FF681A" }, { kind: "diamond", col: "#2EA4F2" },
+          { kind: "star5",   col: "#FFE224" }, { kind: "star5",   col: "#B2EA32" },
+          { kind: "asterisk",col: "#AEE62E" }, { kind: "asterisk",col: "#F7A6CB" },
+          { kind: "ring",    col: "#FFE224" }, { kind: "ring",    col: "#48C6F0" },
+          { kind: "plus",    col: "#F7A6CB" }, { kind: "dot",     col: "#FF7824" }
+        ];
+        var trail = [];
+        var emitAcc = 0;
+
+        function spawnDust(px, py, vx, vy) {
+          if (trail.length >= 60) trail.shift();
+          var spec = TRAIL_PALETTE[Math.floor(Math.random() * TRAIL_PALETTE.length)];
+          trail.push({
+            kind: spec.kind, col: spec.col,
+            x: px + (Math.random() - 0.5) * 18,
+            y: py + (Math.random() - 0.5) * 18,
+            vx: -vx * 0.24 + (Math.random() - 0.5) * 34,
+            vy: -vy * 0.22 + (Math.random() - 0.5) * 28 - 10,
+            size: spec.kind === "dot" ? (2.4 + Math.random() * 2.4) : (5.5 + Math.random() * 5.6),
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 2.8,
+            age: 0, life: 1.05 + Math.random() * 0.72
+          });
+        }
+
+        function drawDust(p, alpha, sc) {
+          var s = p.size * sc;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.col;
+          ctx.strokeStyle = p.col;
+          ctx.lineCap = "round";
+          if (p.kind === "diamond") {
+            ctx.beginPath();
+            ctx.moveTo(0, -s * 1.25);
+            ctx.quadraticCurveTo(s * 0.22, -s * 0.22, s * 1.05, 0);
+            ctx.quadraticCurveTo(s * 0.22, s * 0.22, 0, s * 1.25);
+            ctx.quadraticCurveTo(-s * 0.22, s * 0.22, -s * 1.05, 0);
+            ctx.quadraticCurveTo(-s * 0.22, -s * 0.22, 0, -s * 1.25);
+            ctx.fill();
+          } else if (p.kind === "star5") {
+            ctx.beginPath();
+            for (var k = 0; k < 10; k++) {
+              var a = -Math.PI / 2 + (k * Math.PI) / 5;
+              var rad = k % 2 === 0 ? s : s * 0.48;
+              if (k === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+              else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+            }
+            ctx.closePath();
+            ctx.fill();
+          } else if (p.kind === "asterisk") {
+            ctx.lineWidth = Math.max(1.5, s * 0.22);
+            for (var r = 0; r < 4; r++) {
+              var ang = (r * Math.PI) / 4;
+              ctx.beginPath();
+              ctx.moveTo(Math.cos(ang) * -s, Math.sin(ang) * -s);
+              ctx.lineTo(Math.cos(ang) * s, Math.sin(ang) * s);
+              ctx.stroke();
+            }
+          } else if (p.kind === "ring") {
+            ctx.lineWidth = Math.max(1.6, s * 0.24);
+            ctx.beginPath();
+            ctx.arc(0, 0, s * 0.56, 0, Math.PI * 2);
+            ctx.stroke();
+          } else if (p.kind === "plus") {
+            ctx.lineWidth = Math.max(1.5, s * 0.24);
+            ctx.beginPath();
+            ctx.moveTo(-s * 0.72, 0); ctx.lineTo(s * 0.72, 0);
+            ctx.moveTo(0, -s * 0.72); ctx.lineTo(0, s * 0.72);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, s, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        function posAt(time) {
+          return {
+            x: w * (0.50 + 0.26 * Math.sin(time * 0.92)),
+            y: h * (0.34 + 0.115 * Math.sin(time * 1.84 + 0.35))
+          };
+        }
+
+        var raf = null, paused = false, t = 0.6, last = performance.now();
+        var prev = posAt(t);
+        for (var pre = 0; pre < 16; pre++) {
+          var back = posAt(t - pre * 0.045);
+          spawnDust(back.x + 28, back.y + 18, -50, -10);
+          trail[trail.length - 1].age = pre * 0.065;
+        }
+
+        var boilSeed = 2;
+        var boilTimer = global.setInterval(function () {
+          if (paused || reduced || !boilEl) return;
+          boilSeed = (boilSeed % 7) + 1;
+          boilEl.setAttribute("seed", String(boilSeed));
+        }, 140);
+
+        function draw(now) {
+          var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+          last = now;
+          if (!paused && !reduced) t += dt;
+
+          var pos = posAt(t);
+          var vx = dt > 0.001 ? (pos.x - prev.x) / dt : 0;
+          var vy = dt > 0.001 ? (pos.y - prev.y) / dt : 0;
+          prev = pos;
+
+          var tilt = Math.max(-14, Math.min(14, vx * 0.065)) + Math.sin(t * 3.1) * 3.5;
+          var sc = 1 + Math.sin(t * 2.8) * 0.035;
+          starEl.style.transform =
+            "translate3d(" + (pos.x - 72).toFixed(1) + "px, " + (pos.y - 66).toFixed(1) + "px, 0) " +
+            "rotate(" + tilt.toFixed(1) + "deg) scale(" + sc.toFixed(3) + ")";
+
+          if (!paused && !reduced) {
+            emitAcc += dt;
+            while (emitAcc >= 0.052) {
+              emitAcc -= 0.052;
+              var rad = (tilt * Math.PI) / 180;
+              spawnDust(
+                pos.x + Math.cos(rad) * 34 - Math.sin(rad) * 24,
+                pos.y + Math.sin(rad) * 34 + Math.cos(rad) * 24,
+                vx, vy
+              );
+            }
+          }
+
+          ctx.clearRect(0, 0, w, h);
+          for (var i = 0; i < bgStars.length; i++) {
+            var s = bgStars[i];
+            ctx.globalAlpha = 0.22 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.spd + s.phase));
+            ctx.fillStyle = s.gold ? "#ffe074" : "#d8ecff";
+            ctx.beginPath();
+            ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+
+          for (var j = trail.length - 1; j >= 0; j--) {
+            var p = trail[j];
+            if (!paused && !reduced) {
+              p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vrot * dt;
+            }
+            if (p.age >= p.life) { trail.splice(j, 1); continue; }
+            var prog = p.age / p.life;
+            var alpha = prog < 0.14 ? prog / 0.14 : Math.max(0, 1 - Math.pow((prog - 0.14) / 0.86, 1.5));
+            drawDust(p, alpha, 0.65 + Math.sin(prog * Math.PI) * 0.45);
+          }
+          raf = global.requestAnimationFrame(draw);
+        }
+
+        global.addEventListener("resize", resize);
+        raf = global.requestAnimationFrame(draw);
+
+        return {
+          pause: function () { paused = true; },
+          play: function () { paused = false; },
+          destroy: function () {
+            if (raf !== null) global.cancelAnimationFrame(raf);
+            global.clearInterval(boilTimer);
+            global.removeEventListener("resize", resize);
+          }
+        };
+      }
+
+      /* ---------- 3. Background Starfield for Final Summary Card ---------- */
+      function mountQuietStars(canvas) {
+        var ctx = canvas.getContext("2d");
+        var dpr = Math.min(global.devicePixelRatio || 1, 2);
+        var w = 420, h = 746;
+        function resize() {
+          var r = canvas.getBoundingClientRect();
+          w = Math.max(240, r.width || 420);
+          h = Math.max(400, r.height || 746);
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        var stars = [];
+        for (var i = 0; i < 64; i++) {
+          stars.push({ x: Math.random(), y: Math.random(), r: 0.9 + Math.random() * 2.0, gold: Math.random() > 0.35, ph: Math.random() * 6.28, sp: 1.1 + Math.random() * 2.0 });
+        }
+        var raf = null, paused = false, t = 0, last = performance.now();
+        function draw(now) {
+          var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+          last = now;
+          if (!paused) t += dt;
+          ctx.clearRect(0, 0, w, h);
+          for (var i = 0; i < stars.length; i++) {
+            var s = stars[i];
+            ctx.globalAlpha = 0.24 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph));
+            ctx.fillStyle = s.gold ? "#ffe066" : "#d6ecff";
+            ctx.beginPath();
+            ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          raf = global.requestAnimationFrame(draw);
+        }
+        global.addEventListener("resize", resize);
+        raf = global.requestAnimationFrame(draw);
+        return {
+          pause: function () { paused = true; },
+          play: function () { paused = false; },
+          destroy: function () {
+            if (raf !== null) global.cancelAnimationFrame(raf);
+            global.removeEventListener("resize", resize);
+          }
+        };
+      }
+
+      /* ---------- 3b. Dedicated Spotify-Wrapped Number Slides (Metaball Goo + Soft Fluid Mesh) ---------- */
+      var gooInstanceCount = 0;
+
+      function buildGooLavaSVG(uid) {
+        return (
+          '<svg class="wp-goo-svg" viewBox="0 0 540 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+            "<defs>" +
+              '<filter id="wpGoo-' + uid + '" x="-20%" y="-20%" width="140%" height="140%">' +
+                '<feGaussianBlur in="SourceGraphic" stdDeviation="20" result="blur"/>' +
+                '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="goo"/>' +
+                '<feComposite in="SourceGraphic" in2="goo" operator="atop"/>' +
+              "</filter>" +
+              '<linearGradient id="wpLavaWarm-' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop offset="0%" stop-color="#FF9C38"/>' +
+                '<stop offset="52%" stop-color="#FF6F7D"/>' +
+                '<stop offset="100%" stop-color="#FFBA26"/>' +
+              "</linearGradient>" +
+              '<linearGradient id="wpLavaMint-' + uid + '" x1="0" y1="1" x2="1" y2="0">' +
+                '<stop offset="0%" stop-color="#2FC6AF"/>' +
+                '<stop offset="100%" stop-color="#69E6C8"/>' +
+              "</linearGradient>" +
+            "</defs>" +
+            // Group 1: Warm tangerine-coral merging lava wax drops + top/bottom wax pools!
+            '<g filter="url(#wpGoo-' + uid + ')" fill="url(#wpLavaWarm-' + uid + ')" opacity="0.88">' +
+              '<ellipse cx="270" cy="952" rx="310" ry="76"/>' +
+              '<ellipse cx="270" cy="8" rx="250" ry="52"/>' +
+              '<circle class="wp-blob" data-idx="0" cx="150" cy="780" r="82"/>' +
+              '<circle class="wp-blob" data-idx="1" cx="380" cy="640" r="96"/>' +
+              '<circle class="wp-blob" data-idx="2" cx="250" cy="460" r="72"/>' +
+              '<circle class="wp-blob" data-idx="3" cx="140" cy="240" r="88"/>' +
+              '<circle class="wp-blob" data-idx="4" cx="395" cy="180" r="66"/>' +
+              '<circle class="wp-blob" data-idx="5" cx="290" cy="830" r="64"/>' +
+            "</g>" +
+            // Group 2: Playful mint-teal secondary liquid droplets (Dilek Kaşifi shirt accent!)
+            '<g filter="url(#wpGoo-' + uid + ')" fill="url(#wpLavaMint-' + uid + ')" opacity="0.56">' +
+              '<circle class="wp-blob" data-idx="6" cx="420" cy="760" r="68"/>' +
+              '<circle class="wp-blob" data-idx="7" cx="120" cy="510" r="62"/>' +
+              '<circle class="wp-blob" data-idx="8" cx="330" cy="260" r="54"/>' +
+            "</g>" +
+          "</svg>"
+        );
+      }
+
+      function mountNumberSlide(slideEl, targetNum, styleKind, opts) {
+        var cfg = opts || {};
+        var canvas = slideEl.querySelector("canvas");
+        var numEl = slideEl.querySelector(".wp-num-big");
+        var blobs = slideEl.querySelectorAll(".wp-blob");
+        var ctx = canvas.getContext("2d");
+        var dpr = Math.min(global.devicePixelRatio || 1, 2);
+        var w = 420, h = 746;
+        var isGoo = styleKind === "goo";
+        var withBalloons = Boolean(cfg.balloons);
+        var reduced = !!(global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+        function resize() {
+          var r = slideEl.getBoundingClientRect();
+          w = Math.max(240, r.width || 420);
+          h = Math.max(400, r.height || 746);
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+
+        // Exact-count colorful storybook balloons rising in sync with Dilek Gerçekleştirme count!
+        var BALLOON_PALETTE = [
+          { main: "#FFE055", hi: "#FFF9C4", shade: "#E5A31A" }, // sunshine gold
+          { main: "#FF7597", hi: "#FFC7D8", shade: "#D13D68" }, // coral rose
+          { main: "#44DEC4", hi: "#C2FFF2", shade: "#1A9E8A" }, // fairy mint
+          { main: "#FF9A44", hi: "#FFD8B2", shade: "#CF5E18" }, // warm tangerine
+          { main: "#A492FF", hi: "#DDD6FF", shade: "#6450C8" }, // pastel lavender
+          { main: "#68C8FF", hi: "#D1F0FF", shade: "#2B82C9" }, // sky blue
+          { main: "#FF6B6B", hi: "#FFC2C2", shade: "#C43232" }, // festive red
+          { main: "#9CE66E", hi: "#DFFAC8", shade: "#53A82F" }, // meadow lime
+          { main: "#FFD06B", hi: "#FFF2C8", shade: "#D48B1E" }  // honey gold
+        ];
+
+        var balloons = [];
+        if (withBalloons && targetNum > 0) {
+          var bCount = Math.min(15, targetNum);
+          // Evenly spread horizontal lanes alternating sides so balloons frame the center number cleanly
+          var lanes = [];
+          for (var li = 0; li < bCount; li++) {
+            lanes.push(bCount === 1 ? 0.5 : (0.16 + (li / (bCount - 1)) * 0.68));
+          }
+          // Interleave outer-to-inner for balanced visual rhythm (e.g. left, right, inner-left, inner-right)
+          var orderedLanes = [];
+          var lo = 0, hi = lanes.length - 1;
+          while (lo <= hi) {
+            orderedLanes.push(lanes[lo++]);
+            if (lo <= hi) orderedLanes.push(lanes[hi--]);
+          }
+
+          for (var bi = 0; bi < bCount; bi++) {
+            var pal = BALLOON_PALETTE[bi % BALLOON_PALETTE.length];
+            var sizeR = bCount <= 5 ? (31 + (bi % 3) * 4) : (25 + (bi % 3) * 3.5);
+            balloons.push({
+              pal: pal,
+              baseXRatio: orderedLanes[bi],
+              delay: 0.06 + bi * (1.15 / Math.max(1, bCount)),
+              y: h + sizeR * 1.9,
+              vy: (h * 0.30) + (bi % 3) * 24, // smooth, graceful upward float across the full screen
+              rx: sizeR,
+              ry: sizeR * 1.22,
+              swayAmp: 12 + (bi % 3) * 5,
+              swayFreq: 1.6 + (bi % 4) * 0.25,
+              phase: bi * 1.35 + 0.4,
+              tiltAmp: 0.08 + (bi % 3) * 0.025
+            });
+          }
+        }
+
+        function drawBalloon(b, time) {
+          var age = time - b.delay;
+          if (age < 0) return;
+          var by = (h + b.ry * 1.8) - age * b.vy;
+          if (by < -b.ry * 3.5) return;
+          var bx = b.baseXRatio * w + Math.sin(age * b.swayFreq + b.phase) * b.swayAmp;
+          var tilt = Math.cos(age * b.swayFreq + b.phase) * b.tiltAmp;
+
+          ctx.save();
+          ctx.translate(bx, by);
+          ctx.rotate(tilt);
+
+          // Wavy hand-drawn silk string trailing below the knot
+          var strLen = b.ry * 1.85;
+          var sway1 = Math.sin(time * 3.4 + b.phase) * 9;
+          var sway2 = Math.cos(time * 2.8 + b.phase) * 11;
+          ctx.strokeStyle = "rgba(255, 246, 214, 0.72)";
+          ctx.lineWidth = 1.9;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(0, b.ry + 4);
+          ctx.quadraticCurveTo(sway1, b.ry + strLen * 0.48, sway2 * 0.65, b.ry + strLen);
+          ctx.stroke();
+
+          // Tiny tied balloon knot
+          ctx.fillStyle = b.pal.shade;
+          ctx.beginPath();
+          ctx.moveTo(-4.5, b.ry + 4);
+          ctx.lineTo(4.5, b.ry + 4);
+          ctx.lineTo(0, b.ry - 2);
+          ctx.closePath();
+          ctx.fill();
+
+          // Plump teardrop balloon body with soft radial shading
+          var grad = ctx.createRadialGradient(-b.rx * 0.34, -b.ry * 0.34, b.rx * 0.12, 0, 0, b.ry * 1.15);
+          grad.addColorStop(0, b.pal.hi);
+          grad.addColorStop(0.32, b.pal.main);
+          grad.addColorStop(1, b.pal.shade);
+
+          ctx.fillStyle = grad;
+          ctx.strokeStyle = "rgba(255, 252, 232, 0.38)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(0, b.ry);
+          ctx.bezierCurveTo(-b.rx * 1.12, b.ry * 0.55, -b.rx * 1.12, -b.ry * 0.96, 0, -b.ry);
+          ctx.bezierCurveTo(b.rx * 1.12, -b.ry * 0.96, b.rx * 1.12, b.ry * 0.55, 0, b.ry);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Glossy storybook cheek shine
+          ctx.fillStyle = "rgba(255, 255, 255, 0.52)";
+          ctx.beginPath();
+          ctx.ellipse(-b.rx * 0.36, -b.ry * 0.34, b.rx * 0.16, b.ry * 0.28, -0.38, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        // Smooth lava lamp blob trajectories (slow rise, merge & detach like real wax!)
+        var blobParams = [
+          { bx: 148, ax: 62, fx: 0.55, px: 0.2, by: 720, ay: 220, fy: 0.42, py: 0.0, br: 84, ar: 10 },
+          { bx: 382, ax: 68, fx: 0.48, px: 1.5, by: 540, ay: 260, fy: 0.36, py: 1.2, br: 94, ar: 12 },
+          { bx: 268, ax: 86, fx: 0.62, px: 2.8, by: 420, ay: 250, fy: 0.46, py: 2.3, br: 70, ar: 9 },
+          { bx: 152, ax: 64, fx: 0.52, px: 4.1, by: 250, ay: 210, fy: 0.38, py: 3.6, br: 86, ar: 10 },
+          { bx: 386, ax: 58, fx: 0.60, px: 0.9, by: 210, ay: 185, fy: 0.44, py: 4.9, br: 66, ar: 8 },
+          { bx: 274, ax: 76, fx: 0.50, px: 2.1, by: 810, ay: 155, fy: 0.40, py: 1.8, br: 66, ar: 9 },
+          { bx: 410, ax: 62, fx: 0.44, px: 3.1, by: 710, ay: 210, fy: 0.34, py: 0.7, br: 68, ar: 8 },
+          { bx: 126, ax: 56, fx: 0.54, px: 5.0, by: 480, ay: 230, fy: 0.40, py: 2.9, br: 60, ar: 8 },
+          { bx: 332, ax: 66, fx: 0.48, px: 1.4, by: 250, ay: 190, fy: 0.38, py: 4.2, br: 54, ar: 7 }
+        ];
+
+        var motes = [];
+        var moteCount = isGoo ? 18 : 38;
+        for (var i = 0; i < moteCount; i++) {
+          motes.push({
+            x: Math.random(), y: Math.random(),
+            vy: 0.032 + Math.random() * 0.05,
+            r: 1.4 + Math.random() * 2.6,
+            ph: Math.random() * 6.28,
+            gold: Math.random() > 0.28
+          });
+        }
+
+        var burst = [];
+        function spawnBurst() {
+          for (var b = 0; b < 24; b++) {
+            var ang = (Math.PI * 2 * b) / 24 + (Math.random() - 0.5) * 0.22;
+            var spd = 70 + Math.random() * 140;
+            var cols = isGoo ? ["#2A1F5C", "#FF6F7D", "#2FC6AF", "#FFFFFF"] : ["#FFE055", "#FFF7CC", "#68E8D8", "#FF9BC6"];
+            burst.push({
+              x: w * 0.5, y: h * 0.47,
+              vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+              r: 2.5 + Math.random() * 3.4,
+              col: cols[b % cols.length],
+              age: 0, life: 0.72 + Math.random() * 0.4
+            });
+          }
+        }
+
+        var raf = null, paused = false, elapsed = reduced ? 2 : 0;
+        var dur = targetNum <= 10 ? 0.85 : 1.15;
+        var landed = reduced;
+        if (reduced) numEl.textContent = String(targetNum);
+        var last = performance.now();
+
+        function draw(now) {
+          var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+          last = now;
+          if (!paused && !reduced) {
+            elapsed += dt;
+            if (!landed) {
+              var p = Math.min(1, elapsed / dur);
+              var eased = 1 - Math.pow(1 - p, 3);
+              numEl.textContent = String(Math.round(eased * targetNum));
+              if (p >= 1) {
+                landed = true;
+                numEl.textContent = String(targetNum);
+                numEl.classList.add("is-landed");
+                spawnBurst();
+              }
+            }
+          }
+
+          // Animate metaball lava drops smoothly
+          if (isGoo && blobs.length) {
+            var lt = elapsed + 2.4;
+            for (var k = 0; k < blobs.length && k < blobParams.length; k++) {
+              var bp0 = blobParams[k];
+              var cx = bp0.bx + Math.sin(lt * bp0.fx + bp0.px) * bp0.ax;
+              var cy = bp0.by + Math.cos(lt * bp0.fy + bp0.py) * bp0.ay;
+              var cr = bp0.br + Math.sin(lt * 0.9 + bp0.px) * bp0.ar;
+              blobs[k].setAttribute("cx", cx.toFixed(1));
+              blobs[k].setAttribute("cy", cy.toFixed(1));
+              blobs[k].setAttribute("r", cr.toFixed(1));
+            }
+          }
+
+          ctx.clearRect(0, 0, w, h);
+          for (var i = 0; i < motes.length; i++) {
+            var m = motes[i];
+            if (!paused && !reduced) {
+              m.y -= m.vy * dt;
+              if (m.y < -0.04) { m.y = 1.04; m.x = Math.random(); }
+            }
+            var mx = m.x * w + Math.sin(elapsed * 1.4 + m.ph) * 11;
+            var my = m.y * h;
+            ctx.globalAlpha = (isGoo ? 0.42 : 0.24) + 0.45 * (0.5 + 0.5 * Math.sin(elapsed * 2.2 + m.ph));
+            ctx.fillStyle = isGoo ? (m.gold ? "#FFFFFF" : "#FFF6B8") : (m.gold ? "#FFE066" : "#CFE8FF");
+            ctx.beginPath();
+            ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          for (var j = burst.length - 1; j >= 0; j--) {
+            var bp = burst[j];
+            if (!paused && !reduced) {
+              bp.age += dt; bp.vx *= 0.96; bp.vy *= 0.96;
+              bp.x += bp.vx * dt; bp.y += bp.vy * dt;
+            }
+            if (bp.age >= bp.life) { burst.splice(j, 1); continue; }
+            var prog = bp.age / bp.life;
+            ctx.globalAlpha = Math.max(0, 1 - prog);
+            ctx.fillStyle = bp.col;
+            ctx.beginPath();
+            ctx.arc(bp.x, bp.y, bp.r * (1 - prog * 0.45), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+
+          // Draw rising storybook balloons (exact count = targetNum!)
+          if (balloons.length) {
+            var bTime = reduced ? 1.8 : elapsed;
+            for (var bi = 0; bi < balloons.length; bi++) {
+              drawBalloon(balloons[bi], bTime);
+            }
+          }
+
+          raf = global.requestAnimationFrame(draw);
+        }
+
+        global.addEventListener("resize", resize);
+        raf = global.requestAnimationFrame(draw);
+        return {
+          pause: function () { paused = true; },
+          play: function () { paused = false; },
+          destroy: function () {
+            if (raf !== null) global.cancelAnimationFrame(raf);
+            global.removeEventListener("resize", resize);
+          }
+        };
+      }
+
+      function makeNumberSlide(slug, value, caption, styleKind, opts) {
+        var cfg = opts || {};
+        var kind = styleKind || "mesh";
+        var tone = kind === "goo" ? "light" : "dark";
+        var slideCls = kind === "goo"
+          ? "wp-num-slide wp-num-slide--goo"
+          : (kind === "mesh-rose" ? "wp-num-slide wp-num-slide--mesh wp-num-slide--mesh-rose" : "wp-num-slide wp-num-slide--mesh");
+
+        return {
+          slug: slug,
+          tone: tone,
+          duration: cfg.duration || 3600,
+          mount: function (el) {
+            var bgHtml = kind === "goo"
+              ? buildGooLavaSVG(++gooInstanceCount)
+              : (
+                '<div class="wp-mesh-layer" aria-hidden="true">' +
+                  '<div class="wp-mesh-orb wp-mesh-orb--1"></div>' +
+                  '<div class="wp-mesh-orb wp-mesh-orb--2"></div>' +
+                  '<div class="wp-mesh-orb wp-mesh-orb--3"></div>' +
+                  '<div class="wp-mesh-orb wp-mesh-orb--4"></div>' +
+                  '<div class="wp-mesh-orb wp-mesh-orb--5"></div>' +
+                "</div>"
+              );
+
+            el.innerHTML =
+              '<div class="' + slideCls + '">' +
+                bgHtml +
+                '<canvas class="wp-canvas" aria-hidden="true"></canvas>' +
+                '<div class="wp-halftone" aria-hidden="true"></div>' +
+                '<div class="wp-num-content">' +
+                  '<div class="wp-num-big">0</div>' +
+                  '<h1 class="wp-num-caption">' + caption + "</h1>" +
+                "</div>" +
+              "</div>";
+            return mountNumberSlide(el.querySelector(".wp-num-slide"), value, kind, cfg);
+          }
+        };
+      }
+
+      /* ---------- 4. 1080x1920 HD Instagram Story PNG Exporter ---------- */
+      function downloadSummaryPng(v, stats, tags) {
+        var c = document.createElement("canvas");
+        c.width = 1080;
+        c.height = 1920;
+        var ctx = c.getContext("2d");
+
+        // Sapphire Make-A-Wish night gradient
+        var bg = ctx.createLinearGradient(0, 0, 0, 1920);
+        bg.addColorStop(0, "#061436");
+        bg.addColorStop(0.52, "#0c235c");
+        bg.addColorStop(1, "#050f2b");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        // Warm golden top bloom
+        var bloom = ctx.createRadialGradient(540, 560, 20, 540, 560, 620);
+        bloom.addColorStop(0, "rgba(255, 224, 85, 0.24)");
+        bloom.addColorStop(0.55, "rgba(44, 118, 240, 0.14)");
+        bloom.addColorStop(1, "rgba(6, 20, 54, 0)");
+        ctx.fillStyle = bloom;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        // Subtle seeded twinkling stars
+        var seed = v.id || 2026;
+        function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+        for (var s = 0; s < 110; s++) {
+          ctx.fillStyle = s % 3 === 0 ? "#FFE066" : "#DCEEFF";
+          ctx.globalAlpha = 0.25 + rnd() * 0.65;
+          ctx.beginPath();
+          ctx.arc(rnd() * 1080, rnd() * 1920, 1.8 + rnd() * 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Center collectible card
+        var cx = 96, cy = 430, cw = 888, ch = 1040, rad = 64;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx + rad, cy);
+        ctx.arcTo(cx + cw, cy, cx + cw, cy + ch, rad);
+        ctx.arcTo(cx + cw, cy + ch, cx, cy + ch, rad);
+        ctx.arcTo(cx, cy + ch, cx, cy, rad);
+        ctx.arcTo(cx, cy, cx + cw, cy, rad);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(9, 24, 64, 0.86)";
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "rgba(255, 224, 118, 0.48)";
+        ctx.stroke();
+        ctx.restore();
+
+        // Top star mark & year
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#FFE055";
+        ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("★  MAKE-A-WISH TÜRKİYE · 2026  ★", 540, 548);
+
+        // Volunteer name
+        ctx.fillStyle = "#FFFAF0";
+        ctx.font = '800 84px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(v.fullName, 540, 690);
+
+        var curY = 760;
+
+        // Award badge if present
+        if (v.awardTitle) {
+          ctx.font = '800 36px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif';
+          var label = "★  " + v.awardTitle;
+          var tw = ctx.measureText(label).width + 96;
+          var px = 540 - tw / 2, py = curY - 36, ph = 82;
+          var gPill = ctx.createLinearGradient(px, py, px + tw, py + ph);
+          gPill.addColorStop(0, "#FFE56B");
+          gPill.addColorStop(1, "#F5BC24");
+          ctx.fillStyle = gPill;
+          ctx.beginPath();
+          ctx.roundRect(px, py, tw, ph, 41);
+          ctx.fill();
+          ctx.fillStyle = "#181436";
+          ctx.fillText(label, 540, curY + 18);
+          curY += 120;
+        }
+
+        // Divider
+        ctx.strokeStyle = "rgba(255, 232, 160, 0.24)";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(190, curY);
+        ctx.lineTo(890, curY);
+        ctx.stroke();
+        curY += 118;
+
+        // Stats row
+        if (stats.length > 0) {
+          var colW = 740 / stats.length;
+          var startX = 540 - (colW * (stats.length - 1)) / 2;
+          stats.forEach(function (st, idx) {
+            var sx = startX + idx * colW;
+            ctx.fillStyle = "#FFE055";
+            ctx.font = '800 108px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(String(st.value), sx, curY);
+            ctx.fillStyle = "rgba(235, 243, 255, 0.88)";
+            ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(st.label, sx, curY + 48);
+          });
+          curY += 150;
+        }
+
+        // Numberless tags
+        if (tags.length > 0) {
+          ctx.fillStyle = "rgba(255, 245, 214, 0.88)";
+          ctx.font = '700 32px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(tags.join("  ·  "), 540, curY + 18);
+        }
+
+        // Clean bottom brand signature
+        ctx.fillStyle = "rgba(255, 232, 168, 0.56)";
+        ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("2026 Yılı Dernek Serüvenin", 540, 1660);
+
+        var slug = v.fullName.toLowerCase()
+          .replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
+          .replace(/ı/g, "i").replace(/ö/g, "o").replace(/ç/g, "c")
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        var a = document.createElement("a");
+        a.download = "make-a-wish-2026-" + (slug || "ozet") + ".png";
+        a.href = c.toDataURL("image/png");
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      /* ---------- 5. Build Dynamic Personalized Slide Sequence ---------- */
+      function buildSlidesForVolunteer(v) {
+        var slides = [];
+        var doneCats = [];
+        var summaryStats = [];
+        var summaryTags = [];
+
+        // Slide 1: Personal Opening with animated pouch star
+        slides.push({
+          slug: "acilis",
+          tone: "dark",
+          duration: 4600,
+          mount: function (el) {
+            el.innerHTML =
+              '<div class="wp-intro-slide">' +
+                '<canvas class="wp-canvas" aria-hidden="true"></canvas>' +
+                '<div class="wp-halftone" aria-hidden="true"></div>' +
+                '<div class="wp-intro-star">' + buildPouchStarSVG() + "</div>" +
+                '<div class="wp-intro-text">' +
+                  '<h1 class="wp-intro-name">' + v.fullName + "</h1>" +
+                  '<p class="wp-intro-sub">2026 Yılı Dernek Serüvenin</p>' +
+                "</div>" +
+              "</div>";
+            return mountIntroScene(el.querySelector(".wp-intro-slide"));
+          }
+        });
+
+        // 1) Dilek Alımı -> Real Metaball/Gooey Lava Lamp Number Slide, then Dilek Kaşifi!
+        if (v.taken > 0) {
+          doneCats.push("dilek_alimi");
+          summaryStats.push({ value: v.taken, label: "Dilek Alımı" });
+          slides.push(makeNumberSlide("dilek-alimi-sayi", v.taken, "dilek alımı", "goo"));
+          slides.push({
+            slug: "dilek-kasifi",
+            tone: "light",
+            frame: "wide-dk",
+            duration: 5000,
+            titleOnly: "Dilek Kaşifi",
+            mount: function (el) { return DilekKasifi.mount(el, { scene: true, cycle: 1 }); }
+          });
+        }
+
+        // 2) Dilek Gerçekleştirme -> Soft Fluid Mesh Lava Lamp + Exact-Count Rising Balloons, then Süper Yıldız!
+        if (v.fulfilled > 0) {
+          doneCats.push("dilek_gerceklestirme");
+          summaryStats.push({ value: v.fulfilled, label: "Gerçekleştirme" });
+          slides.push(makeNumberSlide("dilek-gerceklestirme-sayi", v.fulfilled, "dilek gerçekleştirme", "mesh", {
+            balloons: true,
+            duration: 4400
+          }));
+          slides.push({
+            slug: "super-yildiz",
+            tone: "dark",
+            frame: "wide-sy",
+            duration: 5000,
+            titleOnly: "Dilek Perisi",
+            mount: function (el) { return SuperYildiz.mount(el, { theme: "night", speed: 1 }); }
+          });
+        }
+
+        // 3) Aile Araması -> Warm Rose-Gold Soft Fluid Mesh Number Slide, then Arama Perisi!
+        if (v.familyCalls > 0) {
+          doneCats.push("aile_aramasi");
+          summaryStats.push({ value: v.familyCalls, label: "Aile Araması" });
+          slides.push(makeNumberSlide("aile-aramasi-sayi", v.familyCalls, "aile araması", "mesh-rose"));
+          slides.push({
+            slug: "arama-perisi",
+            tone: "dark",
+            duration: 5000,
+            titleOnly: "Arama Perisi",
+            mount: function (el) { return AramaPerisi.mount(el, { theme: "night", speed: 1 }); }
+          });
+        }
+
+        // 4) Other categories — ALL NUMBERLESS (pure title only!)
+        if (v.hasEvent) {
+          doneCats.push("etkinlik");
+          summaryTags.push("Etkinlik");
+          slides.push({
+            slug: "etkinlik",
+            tone: "light",
+            duration: 5800,
+            titleOnly: "Etkinlik",
+            mount: function (el) { return EtkinlikAnimasyon.mount(el, { speed: 1 }); }
+          });
+        }
+
+        if (v.hasHospital) {
+          doneCats.push("hastane");
+          summaryTags.push(v.hospitalLabel);
+          slides.push({
+            slug: "hastane",
+            tone: "light",
+            duration: 5800,
+            titleOnly: v.hospitalLabel,
+            mount: function (el) { return HastaneAnimasyon.mount(el, { speed: 1 }); }
+          });
+        }
+
+        if (v.hasEducation) {
+          doneCats.push("egitim_koordinasyon");
+          summaryTags.push(v.educationLabel);
+          slides.push({
+            slug: "egitim-koordinasyon",
+            tone: "light",
+            duration: 5800,
+            titleOnly: v.educationLabel,
+            mount: function (el) { return EgitimKoordinasyon.mount(el, { speed: 1 }); }
+          });
+        }
+
+        if (v.hasCar) {
+          doneCats.push("arac_destegi");
+          summaryTags.push("Araçlı Gönüllü");
+          slides.push({
+            slug: "aracli-gonullu",
+            tone: "dark",
+            frame: "wide-ag",
+            duration: 5800,
+            titleOnly: "Araçlı Gönüllü",
+            mount: function (el) { return AracliGonullu.mount(el, { theme: "night", speed: 1, autoplay: true }); }
+          });
+        }
+
+        if (v.hasOffice) {
+          doneCats.push("ofis_destek");
+          summaryTags.push(v.officeLabel);
+          slides.push({
+            slug: "ofis-destek",
+            tone: "light",
+            duration: 5800,
+            titleOnly: v.officeLabel,
+            mount: function (el) { return OfisDestek.mount(el, { scene: true, cycle: 1.05 }); }
+          });
+        }
+
+        if (v.hasToys) {
+          doneCats.push("oyuncak_mucitleri");
+          summaryTags.push("Oyuncak Mucitleri");
+          slides.push({
+            slug: "oyuncak-mucitleri",
+            tone: "light",
+            duration: 5800,
+            titleOnly: "Oyuncak Mucitleri",
+            mount: function (el) { return OyuncakMucitleri.mount(el, { speed: 1 }); }
+          });
+        }
+
+        if (v.hasSiteGame) {
+          doneCats.push("site_oyun_ekibi");
+          summaryTags.push("Site Oyun Ekibi");
+          slides.push({
+            slug: "site-oyun-ekibi",
+            tone: "light",
+            duration: 6400,
+            titleOnly: "Site Oyun Ekibi",
+            mount: function (el) { return SiteOyunEkibiAnimasyon.mount(el, { speed: 1 }); }
+          });
+        }
+
+        // 5) Automatic 2027 Surprise Door ONLY for <= 2 category volunteers (Nilsu, Cansu, Ela, etc.)
+        if (doneCats.length <= 2) {
+          slides.push({
+            slug: "kapi-2027",
+            tone: "dark",
+            duration: 0, // interactive scratch-off waits for volunteer
+            interactive: true,
+            mount: function (el, helpers) {
+              var box = document.createElement("div");
+              box.style.cssText = "position:absolute;inset:0;";
+              el.appendChild(box);
+              var api = Kapi2027Animasyon.mount(box, {
+                doneCategories: doneCats,
+                showReplay: false
+              });
+              var nextBtn = document.createElement("button");
+              nextBtn.type = "button";
+              nextBtn.className = "wp-door-next";
+              nextBtn.textContent = "Özete Geç →";
+              nextBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                helpers.next();
+              });
+              var insideFoot = box.querySelector(".k27-inside-foot");
+              if (insideFoot) insideFoot.appendChild(nextBtn);
+              else el.appendChild(nextBtn);
+              return api;
+            }
+          });
+        }
+
+        // 5b) Personal Easter-Egg Scene (ONLY for Erhan Zorlu #1042!)
+        if (v.specialScene === "erhan-satranc" && global.ErhanSatrancAnimasyon) {
+          slides.push({
+            slug: "erhan-satranc",
+            tone: "dark",
+            duration: 6200,
+            titleOnly: "İlk oyundan bugüne.",
+            mount: function (el) { return ErhanSatrancAnimasyon.mount(el, { speed: 1 }); }
+          });
+        }
+
+        // 6) Final Slide: Minimalist Award + Shareable 1080x1920 Summary Card (NO Nurcan/Erhan/Fatma Nur!)
+        slides.push({
+          slug: "ozet",
+          tone: "dark",
+          duration: 0,
+          interactive: true,
+          mount: function (el, helpers) {
+            var statsHtml = summaryStats.map(function (st) {
+              return '<div class="wp-sum-stat"><strong>' + st.value + "</strong><span>" + st.label + "</span></div>";
+            }).join("");
+
+            var tagsHtml = summaryTags.map(function (t) {
+              return '<span class="wp-sum-tag">' + t + "</span>";
+            }).join("");
+
+            el.innerHTML =
+              '<div class="wp-final-slide">' +
+                '<canvas class="wp-canvas" aria-hidden="true"></canvas>' +
+                '<div class="wp-halftone" aria-hidden="true"></div>' +
+                '<article class="wp-summary-card">' +
+                  '<div class="wp-sum-year">★ MAKE-A-WISH · 2026 ★</div>' +
+                  '<h1 class="wp-sum-name">' + v.fullName + "</h1>" +
+                  (v.awardTitle ? '<div class="wp-sum-award">★ ' + v.awardTitle + "</div>" : "") +
+                  (statsHtml ? '<div class="wp-sum-stats">' + statsHtml + "</div>" : "") +
+                  (tagsHtml ? '<div class="wp-sum-tags">' + tagsHtml + "</div>" : "") +
+                "</article>" +
+                '<div class="wp-final-actions">' +
+                  '<button type="button" class="wp-cta wp-cta--gold" id="wpDownloadBtn">↓ Story Kartını İndir</button>' +
+                  '<button type="button" class="wp-cta wp-cta--ghost" id="wpReplayBtn">↻ Baştan İzle</button>' +
+                "</div>" +
+              "</div>";
+
+            el.querySelector("#wpDownloadBtn").addEventListener("click", function (e) {
+              e.stopPropagation();
+              downloadSummaryPng(v, summaryStats, summaryTags);
+            });
+            el.querySelector("#wpReplayBtn").addEventListener("click", function (e) {
+              e.stopPropagation();
+              helpers.goTo(0);
+            });
+
+            return mountQuietStars(el.querySelector("canvas"));
+          }
+        });
+
+        return slides;
+      }
+
+      var SLIDES = buildSlidesForVolunteer(volunteer);
+
+      /* ---------- 6. Story Player Engine ---------- */
+      var phoneEl    = document.getElementById("wpPhone");
+      var hostEl     = document.getElementById("wpStageHost");
+      var barsEl     = document.getElementById("wpBars");
+      var tapZonesEl = document.getElementById("wpTapZones");
+      var prevZone   = document.getElementById("wpPrevZone");
+      var nextZone   = document.getElementById("wpNextZone");
+      var deskPrev   = document.getElementById("wpDeskPrev");
+      var deskNext   = document.getElementById("wpDeskNext");
+      var pauseBtn   = document.getElementById("wpPauseBtn");
+      var overlayEl  = document.getElementById("wpOverlay");
+      var statLblEl  = document.getElementById("wpStatLabel");
+
+      var barFills = [];
+      SLIDES.forEach(function () {
+        var bar = document.createElement("div");
+        bar.className = "wp-bar";
+        var fill = document.createElement("div");
+        fill.className = "wp-bar-fill";
+        bar.appendChild(fill);
+        barsEl.appendChild(bar);
+        barFills.push(fill);
+      });
+
+      var currentIdx = -1;
+      var activeApi = null;
+      var elapsedMs = 0;
+      var userPaused = false;
+      var holdPaused = false;
+      var isTransitioning = false;
+      var switchToken = 0;
+      var lastTick = performance.now();
+
+      function isPaused() { return userPaused || holdPaused; }
+
+      function syncPause() {
+        var p = isPaused();
+        if (activeApi) {
+          if (p && typeof activeApi.pause === "function") activeApi.pause();
+          else if (!p && typeof activeApi.play === "function") activeApi.play();
+        }
+        pauseBtn.textContent = userPaused ? "▶" : "❚❚";
+        phoneEl.classList.toggle("is-user-paused", userPaused);
+      }
+
+      function updateBars() {
+        var s = SLIDES[currentIdx];
+        for (var i = 0; i < barFills.length; i++) {
+          if (i < currentIdx) barFills[i].style.width = "100%";
+          else if (i > currentIdx) barFills[i].style.width = "0%";
+          else {
+            var pct = s && s.duration > 0 ? Math.min(100, (elapsedMs / s.duration) * 100) : 100;
+            barFills[i].style.width = pct.toFixed(2) + "%";
+          }
+        }
+      }
+
+      function goTo(index) {
+        var target = Math.max(0, Math.min(SLIDES.length - 1, index));
+        var token = ++switchToken;
+        isTransitioning = true;
+
+        hostEl.classList.add("is-fading");
+        global.setTimeout(function () {
+          if (token !== switchToken) return;
+          if (activeApi && typeof activeApi.destroy === "function") {
+            try { activeApi.destroy(); } catch (_) {}
+          }
+          activeApi = null;
+          hostEl.innerHTML = "";
+
+          currentIdx = target;
+          elapsedMs = 0;
+          isTransitioning = false;
+          var slide = SLIDES[currentIdx];
+
+          phoneEl.setAttribute("data-tone", slide.tone || "dark");
+          if (slide.frame) hostEl.setAttribute("data-frame", slide.frame);
+          else hostEl.removeAttribute("data-frame");
+
+          tapZonesEl.classList.toggle("is-disabled", Boolean(slide.interactive));
+
+          // Minimalist bottom title only on animation slides
+          if (slide.titleOnly) {
+            overlayEl.classList.remove("is-hidden");
+            statLblEl.textContent = slide.titleOnly;
+          } else {
+            overlayEl.classList.add("is-hidden");
+          }
+
+          activeApi = slide.mount(hostEl, {
+            goTo: goTo,
+            next: nextSlide
+          });
+
+          syncPause();
+          updateBars();
+          global.requestAnimationFrame(function () {
+            if (token === switchToken) hostEl.classList.remove("is-fading");
+          });
+        }, currentIdx === -1 ? 0 : 160);
+      }
+
+      function nextSlide() {
+        if (currentIdx < SLIDES.length - 1) goTo(currentIdx + 1);
+      }
+
+      function prevSlide() {
+        if (elapsedMs > 1200 && currentIdx > 0 && currentIdx < SLIDES.length - 1) {
+          elapsedMs = 0;
+          updateBars();
+        } else if (currentIdx > 0) {
+          goTo(currentIdx - 1);
+        }
+      }
+
+      function storyLoop(now) {
+        var dt = Math.min(100, Math.max(0, now - lastTick));
+        lastTick = now;
+        if (currentIdx >= 0 && !isPaused() && !isTransitioning) {
+          var s = SLIDES[currentIdx];
+          if (s.duration > 0) {
+            elapsedMs += dt;
+            if (elapsedMs >= s.duration) {
+              elapsedMs = s.duration;
+              updateBars();
+              if (currentIdx < SLIDES.length - 1) goTo(currentIdx + 1);
+            } else {
+              updateBars();
+            }
+          }
+        }
+        global.requestAnimationFrame(storyLoop);
+      }
+      global.requestAnimationFrame(storyLoop);
+
+      // Tap, hold, swipe & keyboard controls
+      var pressTimer = null, didHold = false, didSwipe = false, sx = 0, sy = 0;
+      tapZonesEl.addEventListener("pointerdown", function (e) {
+        sx = e.clientX; sy = e.clientY; didHold = false; didSwipe = false;
+        clearTimeout(pressTimer);
+        pressTimer = global.setTimeout(function () {
+          didHold = true; holdPaused = true; syncPause();
+        }, 220);
+      });
+      function endHold() {
+        clearTimeout(pressTimer);
+        if (holdPaused) { holdPaused = false; syncPause(); }
+      }
+      tapZonesEl.addEventListener("pointerup", function (e) {
+        var wasHold = didHold; endHold();
+        if (wasHold) return;
+        var dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+          didSwipe = true;
+          if (dx < 0) nextSlide(); else prevSlide();
+        }
+      });
+      tapZonesEl.addEventListener("pointercancel", endHold);
+      tapZonesEl.addEventListener("pointerleave", endHold);
+
+      prevZone.addEventListener("click", function () {
+        if (didHold || didSwipe) { didHold = false; didSwipe = false; return; }
+        prevSlide();
+      });
+      nextZone.addEventListener("click", function () {
+        if (didHold || didSwipe) { didHold = false; didSwipe = false; return; }
+        nextSlide();
+      });
+      deskPrev.addEventListener("click", prevSlide);
+      deskNext.addEventListener("click", nextSlide);
+      pauseBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        userPaused = !userPaused;
+        syncPause();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.code === "ArrowRight") { e.preventDefault(); nextSlide(); }
+        else if (e.code === "ArrowLeft") { e.preventDefault(); prevSlide(); }
+        else if (e.code === "Space") { e.preventDefault(); userPaused = !userPaused; syncPause(); }
+      });
+
+      goTo(0);
+    })(window);
+  </script>
+</body>
+</html>
