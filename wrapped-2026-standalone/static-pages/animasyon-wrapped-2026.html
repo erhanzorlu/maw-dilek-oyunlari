@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -8,7 +9,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
 
   <!-- All 10 standalone animation stylesheets -->
   <link rel="stylesheet" href="../css/wrapped-2026/10-dilek-kasifi.css?v=1" />
@@ -24,9 +27,14 @@
   <link rel="stylesheet" href="../css/wrapped-2026/20-fikirlerin-mimarlari.css?v=3" />
 
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       width: 100%;
       height: 100%;
@@ -89,10 +97,12 @@
       transform: scale(1.26) translateY(-2%);
       transform-origin: center center;
     }
+
     .aw-stage-host[data-frame="wide-sy"] .sy-svg {
       transform: scale(1.22) translate(-3%, -2%);
       transform-origin: center center;
     }
+
     .aw-stage-host[data-frame="wide-ag"] .ag-svg {
       transform: scale(1.20) translate(-2%, -2%);
       transform-origin: center center;
@@ -138,22 +148,46 @@
 
     .aw-book-content {
       position: relative;
-      z-index: 3;
+      z-index: 4;
+      margin-top: auto;
+      margin-bottom: clamp(44px, 11%, 92px);
       max-width: 340px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       animation: awSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .aw-emblem {
-      width: 84px;
-      height: 84px;
-      display: grid;
-      place-items: center;
-      filter: drop-shadow(0 12px 28px rgba(255, 207, 63, 0.42));
-      animation: awFloat 3.4s ease-in-out infinite;
+    .aw-intro-star {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 144px;
+      height: 132px;
+      z-index: 3;
+      pointer-events: none;
+      will-change: transform;
+      filter: drop-shadow(0 12px 26px rgba(255, 208, 30, 0.34));
+    }
+
+    .aw-intro-star-eyes {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: awStarBlink 4.1s infinite;
+    }
+
+    @keyframes awStarBlink {
+
+      0%,
+      91%,
+      100% {
+        transform: scaleY(1);
+      }
+
+      94.5% {
+        transform: scaleY(0.12);
+      }
     }
 
     .aw-book-chip {
@@ -173,11 +207,11 @@
       margin: 0;
       font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
       font-weight: 800;
-      font-size: clamp(32px, 8.6vw, 44px);
-      line-height: 1.04;
-      letter-spacing: -0.035em;
+      font-size: clamp(22px, 5.6vw, 28px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
       color: #fffaf0;
-      text-shadow: 0 8px 28px rgba(0, 8, 28, 0.55);
+      text-shadow: 0 6px 24px rgba(0, 8, 28, 0.55);
     }
 
     .aw-book-title span {
@@ -290,7 +324,9 @@
       transition: transform 0.16s ease, filter 0.16s ease;
     }
 
-    .aw-cta:active { transform: scale(0.97); }
+    .aw-cta:active {
+      transform: scale(0.97);
+    }
 
     .aw-cta--gold {
       background: linear-gradient(135deg, #ffe066 0%, #f5b922 100%);
@@ -326,13 +362,13 @@
     }
 
     .aw-bars {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      display: flex;
       gap: 4px;
       margin-bottom: 10px;
     }
 
     .aw-bar {
+      flex: 1;
       height: 3.2px;
       border-radius: 999px;
       overflow: hidden;
@@ -416,7 +452,9 @@
       transition: transform 0.14s ease, background 0.3s ease, color 0.3s ease;
     }
 
-    .aw-icon-btn:active { transform: scale(0.92); }
+    .aw-icon-btn:active {
+      transform: scale(0.92);
+    }
 
     .aw-phone[data-tone="dark"] .aw-icon-btn {
       background: rgba(8, 22, 56, 0.64);
@@ -653,34 +691,71 @@
       transform: translateY(-50%) scale(1.06);
     }
 
-    .aw-desk-nav--prev { left: max(16px, calc(50% - 310px)); }
-    .aw-desk-nav--next { right: max(16px, calc(50% - 310px)); }
+    .aw-desk-nav--prev {
+      left: max(16px, calc(50% - 310px));
+    }
+
+    .aw-desk-nav--next {
+      right: max(16px, calc(50% - 310px));
+    }
 
     @media (max-width: 680px) {
-      .aw-desk-nav { display: none; }
+      .aw-desk-nav {
+        display: none;
+      }
     }
 
     @keyframes awSlideUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @keyframes awFloat {
-      0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50%      { transform: translateY(-8px) rotate(2deg); }
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(-2deg);
+      }
+
+      50% {
+        transform: translateY(-8px) rotate(2deg);
+      }
     }
 
     @keyframes awPulse {
-      0%, 100% { opacity: 0.65; }
-      50%      { opacity: 1; }
+
+      0%,
+      100% {
+        opacity: 0.65;
+      }
+
+      50% {
+        opacity: 1;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .aw-book-content, .aw-emblem, .aw-book-hint { animation: none; }
-      .aw-stage-host { transition: none; }
+
+      .aw-book-content,
+      .aw-emblem,
+      .aw-book-hint {
+        animation: none;
+      }
+
+      .aw-stage-host {
+        transition: none;
+      }
     }
   </style>
 </head>
+
 <body>
   <button type="button" class="aw-desk-nav aw-desk-nav--prev" id="awDeskPrev" aria-label="Önceki sahne">‹</button>
   <button type="button" class="aw-desk-nav aw-desk-nav--next" id="awDeskNext" aria-label="Sonraki sahne">›</button>
@@ -701,8 +776,10 @@
       <div class="aw-topbar">
         <div></div>
         <div class="aw-top-actions">
-          <button type="button" class="aw-icon-btn" id="awPauseBtn" aria-label="Duraklat / Oynat" title="Duraklat / Oynat">❚❚</button>
-          <button type="button" class="aw-icon-btn" id="awMenuBtn" aria-label="Tüm sahneler" title="Tüm sahneler">☰</button>
+          <button type="button" class="aw-icon-btn" id="awPauseBtn" aria-label="Duraklat / Oynat"
+            title="Duraklat / Oynat">❚❚</button>
+          <button type="button" class="aw-icon-btn" id="awMenuBtn" aria-label="Tüm sahneler"
+            title="Tüm sahneler">☰</button>
         </div>
       </div>
     </header>
@@ -744,49 +821,237 @@
     (function () {
       "use strict";
 
-      /* ---------- Starfield Backdrop Helper for Intro & Outro ---------- */
-      function mountStarfield(canvas) {
+      /* ---------- Intro Storybook Star Flight + Colorful Crayon Stardust Trail ---------- */
+      function buildPouchStarSVG() {
+        return (
+          '<svg width="144" height="132" viewBox="0 0 180 165" aria-hidden="true">' +
+          "<defs>" +
+          '<filter id="awCrayonStar" x="-12%" y="-12%" width="124%" height="124%">' +
+          '<feTurbulence class="aw-star-boil" type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="2" result="n"/>' +
+          '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>' +
+          "</filter>" +
+          '<radialGradient id="awStarFill" cx="44%" cy="38%" r="62%">' +
+          '<stop offset="0%" stop-color="#FFE42E"/>' +
+          '<stop offset="68%" stop-color="#FFD00B"/>' +
+          '<stop offset="100%" stop-color="#F5B800"/>' +
+          "</radialGradient>" +
+          "</defs>" +
+          '<g filter="url(#awCrayonStar)">' +
+          // Plump, organic, curved 5-arm storybook star silhouette (matching reference!)
+          '<path d="M84 14 C89 14 97 44 106 54 C118 60 156 54 162 60 C166 66 138 89 135 103 C135 117 159 136 156 142 C151 149 112 142 94 134 C76 136 37 154 30 148 C25 142 46 113 44 98 C39 84 12 62 15 53 C19 45 55 58 67 52 C74 44 79 14 84 14 Z" fill="url(#awStarFill)"/>' +
+          // Soft sunny inner highlight & warm shading
+          '<path d="M82 28 C78 44 72 56 60 62" fill="none" stroke="#FFF494" stroke-width="5" stroke-linecap="round" opacity="0.65"/>' +
+          '<path d="M104 126 C120 132 138 138 148 138" fill="none" stroke="#EDA400" stroke-width="6" stroke-linecap="round" opacity="0.38"/>' +
+          // Terracotta-orange crossbody messenger strap
+          '<path d="M46 53 C57 78 81 98 112 106 L139 109 L137 116 L108 114 C74 105 49 84 39 56 Z" fill="#D94912"/>' +
+          // Rounded satchel pouch on hip + flap + button + tiny sparkles on pouch
+          '<path d="M98 99 C104 94 126 95 133 102 C137 116 131 134 116 136 C101 137 93 118 98 99 Z" fill="#C93D0D"/>' +
+          '<path d="M97 99 C106 94 126 96 133 103 C128 114 106 115 97 104 Z" fill="#E6571C"/>' +
+          '<path d="M99 104 C109 112 125 112 131 104" fill="none" stroke="#A62D08" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>' +
+          '<circle cx="115" cy="111" r="2.2" fill="#9E2706"/>' +
+          // Cute tiny colorful sparkles peeking out of the pouch
+          '<path d="M122 117 L124 121 L128 123 L124 125 L122 129 L120 125 L116 123 L120 121 Z" fill="#FFE03A"/>' +
+          '<circle cx="113" cy="121" r="2" fill="#5BC8FF"/>' +
+          '<path d="M134 104 L135.5 107 L138.5 108.5 L135.5 110 L134 113 L132.5 110 L129.5 108.5 L132.5 107 Z" fill="#46B8FF"/>' +
+          // Adorable wide-set round dark eyes, cute orange ring nose & sweet smile!
+          '<g class="aw-intro-star-eyes">' +
+          '<circle cx="67" cy="74" r="5.6" fill="#17120E"/>' +
+          '<circle cx="105" cy="80" r="5.6" fill="#17120E"/>' +
+          '<circle cx="65.4" cy="72" r="1.4" fill="#FFFFFF" opacity="0.82"/>' +
+          '<circle cx="103.4" cy="78" r="1.4" fill="#FFFFFF" opacity="0.82"/>' +
+          "</g>" +
+          '<circle cx="86" cy="76" r="5.2" fill="none" stroke="#E56312" stroke-width="2.5"/>' +
+          '<path d="M75 84 Q84 93 94 86" fill="none" stroke="#E05710" stroke-width="2.6" stroke-linecap="round"/>' +
+          "</g>" +
+          "</svg>"
+        );
+      }
+
+      function mountIntroScene(slideEl) {
+        var canvas = slideEl.querySelector("canvas");
+        var starEl = slideEl.querySelector(".aw-intro-star");
+        var boilEl = slideEl.querySelector(".aw-star-boil");
         var ctx = canvas.getContext("2d");
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var w = 400, h = 720;
+        var w = 420, h = 746;
         var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
         function resize() {
-          var rect = canvas.getBoundingClientRect();
-          w = Math.max(240, rect.width || 400);
-          h = Math.max(400, rect.height || 720);
+          var rect = slideEl.getBoundingClientRect();
+          w = Math.max(240, rect.width || 420);
+          h = Math.max(400, rect.height || 746);
           canvas.width = Math.round(w * dpr);
           canvas.height = Math.round(h * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
         resize();
 
-        var stars = [];
-        for (var i = 0; i < 68; i++) {
-          stars.push({
+        // Background twinkling stars
+        var bgStars = [];
+        for (var i = 0; i < 66; i++) {
+          bgStars.push({
             x: Math.random(),
             y: Math.random(),
-            r: 0.9 + Math.random() * 2.2,
-            gold: Math.random() > 0.35,
+            r: 0.8 + Math.random() * 2.0,
+            gold: Math.random() > 0.38,
             phase: Math.random() * Math.PI * 2,
-            spd: 1.1 + Math.random() * 2.2
+            spd: 1.0 + Math.random() * 2.2
           });
+        }
+
+        // Colorful crayon stardust particle pool (exact reference shapes & palette!)
+        var TRAIL_PALETTE = [
+          { kind: "diamond", col: "#FF681A" }, // tangerine 4-pt diamond
+          { kind: "diamond", col: "#2EA4F2" }, // sky blue 4-pt diamond
+          { kind: "star5", col: "#FFE224" }, // sunny yellow 5-pt star
+          { kind: "star5", col: "#B2EA32" }, // lime 5-pt star
+          { kind: "asterisk", col: "#AEE62E" }, // lime 8-ray asterisk
+          { kind: "asterisk", col: "#F7A6CB" }, // pastel pink 8-ray asterisk
+          { kind: "ring", col: "#FFE224" }, // yellow hollow ring
+          { kind: "ring", col: "#48C6F0" }, // blue hollow ring
+          { kind: "plus", col: "#F7A6CB" }, // pink tiny plus
+          { kind: "dot", col: "#FF7824" }, // orange dot
+          { kind: "dot", col: "#2EA4F2" }  // blue dot
+        ];
+        var trail = [];
+        var emitAcc = 0;
+
+        function spawnTrailDust(px, py, vx, vy) {
+          if (trail.length >= 64) trail.shift();
+          var spec = TRAIL_PALETTE[Math.floor(Math.random() * TRAIL_PALETTE.length)];
+          trail.push({
+            kind: spec.kind,
+            col: spec.col,
+            x: px + (Math.random() - 0.5) * 18,
+            y: py + (Math.random() - 0.5) * 18,
+            vx: -vx * 0.24 + (Math.random() - 0.5) * 34,
+            vy: -vy * 0.22 + (Math.random() - 0.5) * 28 - 10,
+            size: spec.kind === "dot" ? (2.4 + Math.random() * 2.4) : (5.5 + Math.random() * 5.8),
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 2.8,
+            age: 0,
+            life: 1.05 + Math.random() * 0.75
+          });
+        }
+
+        function drawDustShape(p, alpha, sc) {
+          var s = p.size * sc;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.col;
+          ctx.strokeStyle = p.col;
+          ctx.lineCap = "round";
+
+          if (p.kind === "diamond") {
+            ctx.beginPath();
+            ctx.moveTo(0, -s * 1.25);
+            ctx.quadraticCurveTo(s * 0.22, -s * 0.22, s * 1.05, 0);
+            ctx.quadraticCurveTo(s * 0.22, s * 0.22, 0, s * 1.25);
+            ctx.quadraticCurveTo(-s * 0.22, s * 0.22, -s * 1.05, 0);
+            ctx.quadraticCurveTo(-s * 0.22, -s * 0.22, 0, -s * 1.25);
+            ctx.fill();
+          } else if (p.kind === "star5") {
+            ctx.beginPath();
+            for (var k = 0; k < 10; k++) {
+              var a = -Math.PI / 2 + (k * Math.PI) / 5;
+              var rad = k % 2 === 0 ? s : s * 0.48;
+              if (k === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+              else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+            }
+            ctx.closePath();
+            ctx.fill();
+          } else if (p.kind === "asterisk") {
+            ctx.lineWidth = Math.max(1.5, s * 0.22);
+            for (var r = 0; r < 4; r++) {
+              var ang = (r * Math.PI) / 4;
+              ctx.beginPath();
+              ctx.moveTo(Math.cos(ang) * -s, Math.sin(ang) * -s);
+              ctx.lineTo(Math.cos(ang) * s, Math.sin(ang) * s);
+              ctx.stroke();
+            }
+          } else if (p.kind === "ring") {
+            ctx.lineWidth = Math.max(1.6, s * 0.24);
+            ctx.beginPath();
+            ctx.arc(0, 0, s * 0.56, 0, Math.PI * 2);
+            ctx.stroke();
+          } else if (p.kind === "plus") {
+            ctx.lineWidth = Math.max(1.5, s * 0.24);
+            ctx.beginPath();
+            ctx.moveTo(-s * 0.72, 0); ctx.lineTo(s * 0.72, 0);
+            ctx.moveTo(0, -s * 0.72); ctx.lineTo(0, s * 0.72);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, s, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        function starPosAt(time) {
+          // Graceful sweeping figure-8 flight across upper-mid sky
+          var cx = w * (0.50 + 0.26 * Math.sin(time * 0.92));
+          var cy = h * (0.34 + 0.115 * Math.sin(time * 1.84 + 0.35));
+          return { x: cx, y: cy };
         }
 
         var raf = null;
         var paused = false;
-        var t = 0;
+        var t = 0.6;
         var last = performance.now();
+        var prevPos = starPosAt(t);
+
+        // Pre-seed a gorgeous trail right from frame 0 so it looks alive immediately!
+        for (var pre = 0; pre < 18; pre++) {
+          var ptBack = starPosAt(t - pre * 0.045);
+          spawnTrailDust(ptBack.x + 28, ptBack.y + 18, -50, -10);
+          trail[trail.length - 1].age = pre * 0.065;
+        }
+
+        var boilSeed = 2;
+        var boilTimer = window.setInterval(function () {
+          if (paused || reduced || !boilEl) return;
+          boilSeed = (boilSeed % 7) + 1;
+          boilEl.setAttribute("seed", String(boilSeed));
+        }, 140);
 
         function draw(now) {
           var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
           last = now;
           if (!paused && !reduced) t += dt;
 
+          // 1. Update star position & banking tilt
+          var pos = starPosAt(t);
+          var vx = dt > 0.001 ? (pos.x - prevPos.x) / dt : 0;
+          var vy = dt > 0.001 ? (pos.y - prevPos.y) / dt : 0;
+          prevPos = pos;
+
+          var tilt = Math.max(-14, Math.min(14, vx * 0.065)) + Math.sin(t * 3.1) * 3.5;
+          var bobScale = 1 + Math.sin(t * 2.8) * 0.035;
+          starEl.style.transform =
+            "translate3d(" + (pos.x - 72).toFixed(1) + "px, " + (pos.y - 66).toFixed(1) + "px, 0) " +
+            "rotate(" + tilt.toFixed(1) + "deg) scale(" + bobScale.toFixed(3) + ")";
+
+          // Emit colorful crayon stardust right from the orange satchel pouch!
+          if (!paused && !reduced) {
+            emitAcc += dt;
+            while (emitAcc >= 0.052) {
+              emitAcc -= 0.052;
+              var rad = (tilt * Math.PI) / 180;
+              // Pouch mouth offset from star center (+34, +24) rotated by tilt
+              var pouchX = pos.x + Math.cos(rad) * 34 - Math.sin(rad) * 24;
+              var pouchY = pos.y + Math.sin(rad) * 34 + Math.cos(rad) * 24;
+              spawnTrailDust(pouchX, pouchY, vx, vy);
+            }
+          }
+
+          // 2. Render background twinkling stars + colorful crayon trail
           ctx.clearRect(0, 0, w, h);
-          for (var i = 0; i < stars.length; i++) {
-            var s = stars[i];
-            var a = 0.25 + 0.72 * (0.5 + 0.5 * Math.sin(t * s.spd + s.phase));
+          for (var i = 0; i < bgStars.length; i++) {
+            var s = bgStars[i];
+            var a = 0.22 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.spd + s.phase));
             ctx.globalAlpha = a;
             ctx.fillStyle = s.gold ? "#ffe074" : "#d8ecff";
             ctx.beginPath();
@@ -794,6 +1059,25 @@
             ctx.fill();
           }
           ctx.globalAlpha = 1;
+
+          for (var j = trail.length - 1; j >= 0; j--) {
+            var p = trail[j];
+            if (!paused && !reduced) {
+              p.age += dt;
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.rot += p.vrot * dt;
+            }
+            if (p.age >= p.life) {
+              trail.splice(j, 1);
+              continue;
+            }
+            var prog = p.age / p.life;
+            var alpha = prog < 0.14 ? prog / 0.14 : Math.max(0, 1 - Math.pow((prog - 0.14) / 0.86, 1.5));
+            var sc = 0.65 + Math.sin(prog * Math.PI) * 0.45;
+            drawDustShape(p, alpha, sc);
+          }
+
           raf = window.requestAnimationFrame(draw);
         }
 
@@ -805,27 +1089,13 @@
           play: function () { paused = false; },
           destroy: function () {
             if (raf !== null) window.cancelAnimationFrame(raf);
+            window.clearInterval(boilTimer);
             window.removeEventListener("resize", resize);
           }
         };
       }
 
-      function buildStarEmblemSVG() {
-        return (
-          '<svg width="82" height="82" viewBox="0 0 100 100" aria-hidden="true">' +
-            '<path d="M50 8 L61 35 L90 38 L68 57 L74 86 L50 71 L26 86 L32 57 L10 38 L39 35 Z" fill="#FFCF3F" stroke="#E0731A" stroke-width="5" stroke-linejoin="round"/>' +
-            '<circle cx="42" cy="48" r="3.6" fill="#33201A"/>' +
-            '<circle cx="58" cy="48" r="3.6" fill="#33201A"/>' +
-            '<circle cx="43.3" cy="46.6" r="1.3" fill="#FFFFFF"/>' +
-            '<circle cx="59.3" cy="46.6" r="1.3" fill="#FFFFFF"/>' +
-            '<ellipse cx="36" cy="54" rx="4.2" ry="2.4" fill="#FF6B93" opacity="0.65"/>' +
-            '<ellipse cx="64" cy="54" rx="4.2" ry="2.4" fill="#FF6B93" opacity="0.65"/>' +
-            '<path d="M44 55 Q50 63 56 55" fill="none" stroke="#C8342A" stroke-width="3.2" stroke-linecap="round"/>' +
-          "</svg>"
-        );
-      }
-
-      /* ---------- 12 Slides: Intro + All 10 Animations + Outro ---------- */
+      /* ---------- 12 Slides: Intro + All 10 Animations + Finale ---------- */
       var SLIDES = [
         {
           slug: "acilis",
@@ -838,17 +1108,14 @@
           mount: function (el) {
             el.innerHTML =
               '<div class="aw-book-slide">' +
-                '<canvas class="aw-book-canvas" aria-hidden="true"></canvas>' +
-                '<div class="aw-book-halftone" aria-hidden="true"></div>' +
-                '<div class="aw-book-content">' +
-                  '<div class="aw-emblem">' + buildStarEmblemSVG() + "</div>" +
-                  '<span class="aw-book-chip">MAKE-A-WISH TÜRKİYE · 2026</span>' +
-                  '<h1 class="aw-book-title">Gönüllülerimizin<span>Sihirli Dünyası</span></h1>' +
-                  '<p class="aw-book-desc">Bir dileği gerçeğe dönüştüren 10 farklı yolculuğumuz, el çizimi animasyonlarla hayat buldu.</p>' +
-                  '<span class="aw-book-hint">Dokun veya izlemeye devam et →</span>' +
-                "</div>" +
+              '<canvas class="aw-book-canvas" aria-hidden="true"></canvas>' +
+              '<div class="aw-book-halftone" aria-hidden="true"></div>' +
+              '<div class="aw-intro-star">' + buildPouchStarSVG() + "</div>" +
+              '<div class="aw-book-content">' +
+              '<h1 class="aw-book-title">2026 Yılı<span>Dernek Serüvenin</span></h1>' +
+              "</div>" +
               "</div>";
-            return mountStarfield(el.querySelector("canvas"));
+            return mountIntroScene(el.querySelector(".aw-book-slide"));
           }
         },
         {
@@ -1005,8 +1272,8 @@
               '<h1 class="aw-finale-title">Nurcan, Erhan &amp; Fatma Nur</h1>' +
               '<p class="aw-finale-sub">Fikirleriyle ve emeğiyle hayat veren ekibimiz ✦</p>' +
               '<div class="aw-finale-row">' +
-                '<button type="button" class="aw-cta aw-cta--gold" id="awReplayBtn">↻ Baştan İzle</button>' +
-                '<button type="button" class="aw-cta aw-cta--ghost" id="awBrowseBtn">☰ Sahneler</button>' +
+              '<button type="button" class="aw-cta aw-cta--gold" id="awReplayBtn">↻ Baştan İzle</button>' +
+              '<button type="button" class="aw-cta aw-cta--ghost" id="awBrowseBtn">☰ Sahneler</button>' +
               "</div>";
             el.appendChild(overlay);
 
@@ -1025,21 +1292,21 @@
       ];
 
       /* ---------- DOM Refs ---------- */
-      var phoneEl        = document.getElementById("awPhone");
-      var hostEl         = document.getElementById("awStageHost");
-      var barsEl         = document.getElementById("awBars");
-      var tapZonesEl     = document.getElementById("awTapZones");
-      var prevZone       = document.getElementById("awPrevZone");
-      var nextZone       = document.getElementById("awNextZone");
-      var deskPrev       = document.getElementById("awDeskPrev");
-      var deskNext       = document.getElementById("awDeskNext");
-      var pauseBtn       = document.getElementById("awPauseBtn");
-      var menuBtn        = document.getElementById("awMenuBtn");
-      var captionWrap    = document.getElementById("awCaptionWrap");
-      var slideTitle     = document.getElementById("awSlideTitle");
+      var phoneEl = document.getElementById("awPhone");
+      var hostEl = document.getElementById("awStageHost");
+      var barsEl = document.getElementById("awBars");
+      var tapZonesEl = document.getElementById("awTapZones");
+      var prevZone = document.getElementById("awPrevZone");
+      var nextZone = document.getElementById("awNextZone");
+      var deskPrev = document.getElementById("awDeskPrev");
+      var deskNext = document.getElementById("awDeskNext");
+      var pauseBtn = document.getElementById("awPauseBtn");
+      var menuBtn = document.getElementById("awMenuBtn");
+      var captionWrap = document.getElementById("awCaptionWrap");
+      var slideTitle = document.getElementById("awSlideTitle");
       var drawerBackdrop = document.getElementById("awDrawerBackdrop");
-      var drawerClose    = document.getElementById("awDrawerClose");
-      var drawerList     = document.getElementById("awDrawerList");
+      var drawerClose = document.getElementById("awDrawerClose");
+      var drawerList = document.getElementById("awDrawerList");
 
       /* ---------- Build Progress Bars & Drawer List ---------- */
       var barFills = [];
@@ -1056,7 +1323,11 @@
         pill.type = "button";
         pill.className = "aw-scene-pill";
         pill.setAttribute("data-idx", String(idx));
-        var badge = idx === 0 ? "GİRİŞ" : (idx === SLIDES.length - 1 ? "FİNAL" : "SAHNE " + (idx < 10 ? "0" + idx : idx));
+        var badge = idx === 0
+          ? "GİRİŞ"
+          : (idx === SLIDES.length - 1
+          ? "FİNAL"
+          : "SAHNE " + (idx < 10 ? "0" + idx : idx));
         pill.innerHTML = "<small>" + badge + "</small><strong>" + slide.shortLabel + "</strong>";
         pill.addEventListener("click", function () {
           closeDrawer();
@@ -1324,4 +1595,5 @@
     })();
   </script>
 </body>
+
 </html>
