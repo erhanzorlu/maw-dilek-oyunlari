@@ -1,0 +1,665 @@
+/* ==========================================================================
+   @module 21-kapi-2027.css
+   @owns   "2027 Sürpriz Kapısı" — Az sahneli gönüllüler için 3 aşamalı
+           oyunlaştırılmış 9:16 Story sahnesi:
+           1) Altın-safir yıldız tozu kazı-kazan (canvas scratch-off)
+           2) El çizimi kilitli 2027 masal kapısının açılması ve içeri giriş
+           3) Kişiye özel 3 yeni 2027 keşif kartı + "2027 Niyetim ★" damgası
+   ========================================================================== */
+
+.k27-stage {
+  --k27-speed: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0a1940;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Risograph halftone & crayon grain overlays */
+.k27-halftone {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 250, 224, 0.34) 1.1px, transparent 1.7px);
+  background-size: 9px 9px;
+  opacity: 0.34;
+}
+
+.k27-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 21;
+  pointer-events: none;
+  opacity: 0.24;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.55'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* ==========================================================================
+   PHASE 1 & 2: ENCHANTED ARCHWAY + 3D DOUBLE DOORS + SCRATCH VEIL
+   ========================================================================== */
+.k27-portal-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  transform-origin: 50% 54%;
+  transition:
+    transform 1.45s cubic-bezier(0.45, 0.04, 0.3, 1),
+    opacity 0.95s ease;
+  will-change: transform, opacity;
+}
+
+.k27-stage[data-phase="entering"] .k27-portal-scene,
+.k27-stage[data-phase="revealed"] .k27-portal-scene {
+  transform: scale(2.75);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Warm light flooding out from behind the opening double doors */
+.k27-door-backglow {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 68%;
+  height: 54%;
+  transform: translate(-50%, -50%) scale(0.75);
+  border-radius: 50% 50% 18% 18%;
+  background: radial-gradient(
+    ellipse at center,
+    #ffffff 0%,
+    #fff6ba 28%,
+    #ffd452 58%,
+    rgba(255, 198, 66, 0) 82%
+  );
+  opacity: 0.25;
+  z-index: 1;
+  transition: opacity 1.2s ease, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.k27-stage[data-phase="unlocking"] .k27-door-backglow {
+  opacity: 0.6;
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+.k27-stage[data-phase="opening"] .k27-door-backglow,
+.k27-stage[data-phase="entering"] .k27-door-backglow {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.42);
+}
+
+/* Full 9:16 storybook archway frame SVG */
+.k27-arch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  display: block;
+  pointer-events: none;
+}
+
+/* 3D Perspective Door Aperture aligned accurately with the SVG archway opening */
+.k27-door-aperture {
+  position: absolute;
+  left: 19.8%;
+  top: 29.8%;
+  width: 60.4%;
+  height: 49.4%;
+  z-index: 2;
+  border-radius: 162px 162px 10px 10px;
+  overflow: hidden;
+  perspective: 920px;
+  background: radial-gradient(
+    ellipse 86% 78% at 50% 56%,
+    #fffef0 0%,
+    #ffe98c 48%,
+    #ffbe48 100%
+  );
+  box-shadow: inset 0 0 38px rgba(255, 224, 110, 0.72);
+}
+
+/* Subtle interior sunrise rays peeking as doors swing open */
+.k27-interior-rays {
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.42) 0deg 12deg,
+    rgba(255, 232, 130, 0) 12deg 28deg
+  );
+  animation: k27Spin 24s linear infinite;
+  opacity: 0.85;
+}
+
+.k27-door-leaves {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  transform-style: preserve-3d;
+}
+
+.k27-leaf {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1.65s cubic-bezier(0.26, 0.84, 0.32, 1);
+  will-change: transform;
+}
+
+.k27-leaf--left {
+  transform-origin: left center;
+}
+
+.k27-leaf--right {
+  transform-origin: right center;
+}
+
+.k27-stage[data-phase="opening"] .k27-leaf--left,
+.k27-stage[data-phase="entering"] .k27-leaf--left {
+  transform: rotateY(-80deg);
+}
+
+.k27-stage[data-phase="opening"] .k27-leaf--right,
+.k27-stage[data-phase="entering"] .k27-leaf--right {
+  transform: rotateY(80deg);
+}
+
+.k27-leaf svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Golden Star Padlock centered on the double doors */
+.k27-padlock {
+  position: absolute;
+  left: 50%;
+  top: 56.5%;
+  width: 92px;
+  height: 108px;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(8, 14, 42, 0.52));
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.k27-padlock-shackle {
+  transform-box: fill-box;
+  transform-origin: 78% 100%;
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.k27-stage[data-phase="unlocking"] .k27-padlock {
+  animation: k27LockPop 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.k27-stage[data-phase="unlocking"] .k27-padlock-shackle {
+  transform: translateY(-10px) rotate(24deg);
+}
+
+.k27-stage[data-phase="opening"] .k27-padlock,
+.k27-stage[data-phase="entering"] .k27-padlock,
+.k27-stage[data-phase="revealed"] .k27-padlock {
+  opacity: 0;
+  transform: translate(-50%, -95%) scale(1.25) rotate(14deg);
+}
+
+/* Scratch-off Stardust Canvas Veil */
+.k27-scratch-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+
+.k27-stage:not([data-phase="scratch"]) .k27-scratch-layer {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.k27-scratch-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Scratch hint & gentle progress bar */
+.k27-scratch-hint {
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  transition: opacity 0.32s ease, transform 0.32s ease;
+}
+
+.k27-scratch-hint.is-faded {
+  opacity: 0;
+  transform: translate(-50%, -56%) scale(0.94);
+}
+
+.k27-hand-glide {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 224, 102, 0.2);
+  border: 1.5px solid rgba(255, 224, 102, 0.64);
+  box-shadow: 0 0 28px rgba(255, 212, 82, 0.45);
+  animation: k27Glide 2.2s ease-in-out infinite;
+}
+
+.k27-hint-pill {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(8, 22, 58, 0.84);
+  border: 1px solid rgba(255, 224, 118, 0.52);
+  color: #fff8de;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px rgba(4, 10, 30, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.k27-scratch-meter {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(26px, 5%, 44px);
+  transform: translateX(-50%);
+  z-index: 10;
+  width: min(74%, 260px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.k27-stage:not([data-phase="scratch"]) .k27-scratch-meter {
+  opacity: 0;
+}
+
+.k27-meter-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 238, 178, 0.88);
+  text-shadow: 0 2px 10px rgba(4, 10, 30, 0.7);
+}
+
+.k27-meter-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 232, 160, 0.28);
+  overflow: hidden;
+}
+
+.k27-meter-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffe066 0%, #5be8cc 55%, #ff9bc6 100%);
+  transition: width 0.12s linear;
+}
+
+/* ==========================================================================
+   PHASE 3: INSIDE 2027 — PERSONALIZED DISCOVERY & "2027 NİYETİM ★" STAMP CARD
+   ========================================================================== */
+.k27-world-inside {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(24px, 4.8%, 40px) 20px clamp(20px, 4%, 34px);
+  background:
+    radial-gradient(ellipse 92% 46% at 50% 18%, rgba(255, 252, 218, 0.94) 0%, rgba(255, 240, 170, 0) 70%),
+    radial-gradient(ellipse 84% 48% at 50% 90%, rgba(255, 198, 92, 0.5) 0%, rgba(255, 198, 92, 0) 72%),
+    linear-gradient(180deg, #86d7ff 0%, #c8f0ff 30%, #fff4c2 62%, #ffe17d 100%);
+  transition:
+    opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.k27-stage[data-phase="revealed"] .k27-world-inside {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.k27-inside-decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.k27-inside-head {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 356px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.k27-mascot-wrap {
+  width: 56px;
+  height: 56px;
+  animation: k27Hop 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 8px 16px rgba(196, 102, 24, 0.24));
+}
+
+.k27-mascot-wrap svg {
+  width: 100%;
+  height: 100%;
+}
+
+.k27-inside-chip {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #2a1f5c;
+  color: #ffe31a;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgba(42, 31, 92, 0.2);
+}
+
+.k27-inside-title {
+  margin: 0;
+  font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: clamp(24px, 6.4vw, 31px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: #2a1f5c;
+}
+
+.k27-inside-msg {
+  margin: 0;
+  font-size: 12.2px;
+  font-weight: 600;
+  line-height: 1.42;
+  color: #3a306b;
+}
+
+/* Collectible 2-Column 2027 Discovery Badge Grid (7 categories) */
+.k27-cards {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 392px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 6px 0;
+}
+
+.k27-card {
+  position: relative;
+  width: 100%;
+  appearance: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 16px;
+  background: rgba(255, 253, 244, 0.93);
+  border: 2px solid rgba(42, 31, 92, 0.18);
+  box-shadow:
+    0 6px 14px rgba(140, 92, 18, 0.11),
+    0 2.5px 0 rgba(42, 31, 92, 0.13);
+  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* When odd count (e.g. 7 cards), center the last card cleanly across both columns */
+.k27-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 72%;
+}
+
+.k27-stage[data-phase="revealed"] .k27-card {
+  animation: k27CardIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.k27-stage[data-phase="revealed"] .k27-card:nth-child(1) { animation-delay: 0.08s; }
+.k27-stage[data-phase="revealed"] .k27-card:nth-child(2) { animation-delay: 0.14s; }
+.k27-stage[data-phase="revealed"] .k27-card:nth-child(3) { animation-delay: 0.20s; }
+.k27-stage[data-phase="revealed"] .k27-card:nth-child(4) { animation-delay: 0.26s; }
+.k27-stage[data-phase="revealed"] .k27-card:nth-child(5) { animation-delay: 0.32s; }
+.k27-stage[data-phase="revealed"] .k27-card:nth-child(6) { animation-delay: 0.38s; }
+.k27-stage[data-phase="revealed"] .k27-card:nth-child(7) { animation-delay: 0.44s; }
+
+.k27-card:hover {
+  border-color: #2a1f5c;
+  background: #ffffff;
+}
+
+.k27-card:active {
+  transform: scale(0.97);
+}
+
+.k27-card.is-stamped {
+  background: #fffdf2;
+  border-color: #e84c3d;
+  box-shadow:
+    0 8px 18px rgba(232, 76, 61, 0.18),
+    0 2.5px 0 rgba(232, 76, 61, 0.26);
+}
+
+.k27-card-icon {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--card-tint, #fff2bf);
+  border: 1.6px solid rgba(42, 31, 92, 0.14);
+}
+
+.k27-card-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.k27-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.k27-card-title {
+  display: block;
+  font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #2a1f5c;
+  line-height: 1.12;
+}
+
+.k27-card-desc {
+  display: block;
+  font-size: 10.3px;
+  font-weight: 600;
+  color: #4f467d;
+  line-height: 1.26;
+}
+
+/* Hand-drawn "2027 NİYETİM ★" Rubber Stamp */
+.k27-stamp {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  transform: rotate(-7deg) scale(1.7);
+  padding: 2.5px 7px;
+  border-radius: 7px;
+  border: 1.8px solid #e03c31;
+  background: rgba(255, 245, 224, 0.97);
+  color: #d62d22;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(224, 60, 49, 0.24);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.k27-card.is-stamped .k27-stamp {
+  animation: k27StampSlam 0.34s cubic-bezier(0.2, 1.38, 0.45, 1) forwards;
+}
+
+/* Footer note + optional replay button */
+.k27-inside-foot {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.k27-foot-note {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2a1f5c;
+  opacity: 0.88;
+}
+
+.k27-replay-btn {
+  appearance: none;
+  border: 1.8px solid rgba(42, 31, 92, 0.24);
+  background: rgba(255, 252, 238, 0.85);
+  color: #2a1f5c;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.15s ease;
+}
+
+.k27-replay-btn:hover { background: #ffffff; }
+.k27-replay-btn:active { transform: scale(0.96); }
+
+/* Live Particle Burst Overlay Canvas (for scratch sparks, unlock burst & stamp confetti!) */
+.k27-fx-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Ambient SVG twinkle */
+.k27-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: k27Twinkle 2.4s ease-in-out infinite;
+}
+
+.k27-stage.is-paused *,
+.k27-stage.is-paused *::before,
+.k27-stage.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes k27Glide {
+  0%, 100% { transform: translate(-22px, 6px) rotate(-10deg); }
+  50% { transform: translate(22px, -8px) rotate(12deg); }
+}
+
+@keyframes k27LockPop {
+  0%   { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  25%  { transform: translate(-50%, -50%) scale(1.08) rotate(-8deg); }
+  50%  { transform: translate(-50%, -50%) scale(1.14) rotate(8deg); }
+  78%  { transform: translate(-50%, -56%) scale(1.2) rotate(-4deg); opacity: 1; }
+  100% { transform: translate(-50%, -76%) scale(0.95) rotate(10deg); opacity: 0; }
+}
+
+@keyframes k27Spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes k27Hop {
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50% { transform: translateY(-7px) rotate(3deg); }
+}
+
+@keyframes k27CardIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes k27StampSlam {
+  0%   { opacity: 0; transform: rotate(-18deg) scale(1.8); }
+  65%  { opacity: 1; transform: rotate(-5deg) scale(0.92); }
+  100% { opacity: 1; transform: rotate(-7deg) scale(1); }
+}
+
+@keyframes k27Twinkle {
+  0%, 100% { transform: scale(0.5); opacity: 0.4; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k27-stage * {
+    animation-play-state: paused !important;
+  }
+}
