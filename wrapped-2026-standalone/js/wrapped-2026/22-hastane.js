@@ -99,9 +99,16 @@
     "M160 165 Q186 92 196 76 Q200 68 204 76 Q214 92 240 165 Q258 205 252 240 " +
     "Q236 278 200 282 Q164 278 148 240 Q142 205 160 165Z";
 
-  function buildDefs(id) {
-    return (
-      "<defs>" +
+  function detectIOS() {
+    var nav = global.navigator || {};
+    return /iP(ad|hone|od)/.test(nav.userAgent || "") ||
+      (nav.platform === "MacIntel" && (nav.maxTouchPoints || 0) > 1);
+  }
+
+  function buildDefs(id, lite) {
+    var filters = lite
+      ? ""
+      : (
         // Signature Dilek Kaşifi crayon outline + line-boil filter for Yıldız!
         '<filter id="hsStarInk-' + id + '" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">' +
           '<feTurbulence class="hs-boil" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="2" result="warp"/>' +
@@ -115,7 +122,11 @@
         '<filter id="hsRoomWobble-' + id + '" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">' +
           '<feTurbulence class="hs-boil" type="fractalNoise" baseFrequency="0.032" numOctaves="1" seed="2" result="w"/>' +
           '<feDisplacementMap in="SourceGraphic" in2="w" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>' +
-        "</filter>" +
+        "</filter>"
+      );
+    return (
+      "<defs>" +
+        filters +
         '<radialGradient id="hsPaperGlow-' + id + '" cx="0.5" cy="0.5" r="0.5">' +
           '<stop offset="0" stop-color="#FFF9C4" stop-opacity="0.88"/>' +
           '<stop offset="0.55" stop-color="#7AF0DA" stop-opacity="0.32"/>' +
@@ -132,9 +143,9 @@
   }
 
   /* ---------- Warm Pediatric Hospital Room Backdrop (9:16 Vertical) ---------- */
-  function buildHospitalRoom(id) {
+  function buildHospitalRoom(id, lite) {
     return (
-      '<g filter="url(#hsRoomWobble-' + id + ')">' +
+      "<g" + (lite ? "" : ' filter="url(#hsRoomWobble-' + id + ')"') + ">" +
         // Soft pastel mint wainscot wall lower band
         '<rect x="0" y="458" width="540" height="222" fill="#C6EDE3" opacity="0.72"/>' +
         '<line x1="0" y1="458" x2="540" y2="458" stroke="#8CCEC0" stroke-width="4"/>' +
@@ -221,9 +232,9 @@
   }
 
   /* ---------- Hospital Bed + Happy Child Drawing on Bed Tray ---------- */
-  function buildBedAndChild(id) {
+  function buildBedAndChild(id, lite) {
     return (
-      '<g filter="url(#hsRoomWobble-' + id + ')">' +
+      "<g" + (lite ? "" : ' filter="url(#hsRoomWobble-' + id + ')"') + ">" +
         // Bed floor shadow
         '<ellipse cx="194" cy="756" rx="146" ry="20" fill="#B5894A" opacity="0.26"/>' +
 
@@ -317,11 +328,12 @@
   }
 
   /* ---------- Wooden Visitor Chair + Seated Dilek Kaşifi Star Drawing With Child! ---------- */
-  function buildChairAndStar(id) {
+  function buildChairAndStar(id, lite) {
     var hatch = "";
     for (var i = 0; i < 5; i++) {
       hatch += '<path d="M' + (222 + i * 5) + " " + (230 - i * 3) + ' l9 -12" stroke="' + C.starShade + '" stroke-width="2.4" stroke-linecap="round" opacity="0.4"/>';
     }
+    var starStroke = lite ? ' stroke="' + C.starInk + '" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke"' : "";
 
     return (
       '<g>' +
@@ -329,7 +341,7 @@
         '<ellipse cx="424" cy="756" rx="68" ry="15" fill="#B5894A" opacity="0.26"/>' +
 
         // --- WOODEN VISITOR CHAIR BESIDE THE HOSPITAL BED (Backrest + Legs + Seat) ---
-        '<g filter="url(#hsRoomWobble-' + id + ')">' +
+        "<g" + (lite ? "" : ' filter="url(#hsRoomWobble-' + id + ')"') + ">" +
           // Chair backrest on right side
           '<rect x="454" y="514" width="18" height="148" rx="8" fill="' + C.chair + '" stroke="' + C.roomInk + '" stroke-width="2.5"/>' +
           '<rect x="444" y="534" width="28" height="16" rx="6" fill="' + C.chairDark + '" stroke="' + C.roomInk + '" stroke-width="2.2"/>' +
@@ -345,27 +357,27 @@
 
         // --- EXACT DİLEK KAŞİFİ GOLDEN STAR SEATED ON THE CHAIR, DRAWING ON THE BED! ---
         '<g class="hs-star-rig" transform="translate(414 634) scale(0.95) translate(-200 -266)">' +
-          '<g filter="url(#hsStarInk-' + id + ')">' +
+          "<g" + (lite ? "" : ' filter="url(#hsStarInk-' + id + ')"') + ">" +
 
             // 1. Swinging Seated Star Boots dangling happily off the front of the chair!
             '<g class="hs-boot-a" transform="translate(174 268)">' +
-              '<path d="M -16 -8 L -32 34 L -10 42 L 10 -4 Z" fill="' + C.starFar + '"/>' +
-              '<path d="M -38 28 L -10 38 L -20 56 C -34 62, -52 54, -46 42 Z" fill="' + C.bootFar + '"/>' +
+              '<path d="M -16 -8 L -32 34 L -10 42 L 10 -4 Z" fill="' + C.starFar + '"' + starStroke + "/>" +
+              '<path d="M -38 28 L -10 38 L -20 56 C -34 62, -52 54, -46 42 Z" fill="' + C.bootFar + '"' + starStroke + "/>" +
               roundStar(-30, 46, 5.8, 2.5, -10, C.bootStar) +
             "</g>" +
             '<g class="hs-boot-b" transform="translate(198 270)">' +
-              '<path d="M -14 -8 L -26 36 L -4 44 L 12 -4 Z" fill="' + C.star + '"/>' +
-              '<path d="M -34 30 L -4 40 L -14 58 C -28 64, -48 56, -42 44 Z" fill="' + C.boot + '"/>' +
+              '<path d="M -14 -8 L -26 36 L -4 44 L 12 -4 Z" fill="' + C.star + '"' + starStroke + "/>" +
+              '<path d="M -34 30 L -4 40 L -14 58 C -28 64, -48 56, -42 44 Z" fill="' + C.boot + '"' + starStroke + "/>" +
               roundStar(-24, 48, 6.2, 2.7, 10, C.bootStar) +
             "</g>" +
 
             // 2. Exact Dilek Kaşifi Star Body (tilted gently left toward the child & drawing pad!)
             '<g class="hs-star-body" transform="translate(200 240) rotate(-9) translate(-200 -240)">' +
               // Back little golden arm resting gently on chair side
-              '<path d="M 244 206 C 266 218, 268 244, 250 250 C 238 254, 232 238, 238 220 Z" fill="' + C.starFar + '"/>' +
+              '<path d="M 244 206 C 266 218, 268 244, 250 250 C 238 254, 232 238, 238 220 Z" fill="' + C.starFar + '"' + starStroke + "/>" +
 
               // Main golden star body
-              '<path d="' + STAR_BODY_PATH + '" fill="' + C.star + '"/>' +
+              '<path d="' + STAR_BODY_PATH + '" fill="' + C.star + '"' + starStroke + "/>" +
               '<g clip-path="url(#hsStarClip-' + id + ')">' +
                 '<path d="M214 92 Q238 140 254 196" fill="none" stroke="' + C.starShade + '" stroke-width="14" stroke-linecap="round" opacity="0.5"/>' +
                 '<path d="M190 96 Q176 128 167 162" fill="none" stroke="' + C.starHi + '" stroke-width="6" stroke-linecap="round" opacity="0.95"/>' +
@@ -392,7 +404,7 @@
 
               // 3. YILDIZ'S ANIMATED DRAWING ARM REACHING RIGHT ONTO THE WHITE SKETCHBOOK PAPER!
               '<g class="hs-star-arm" transform="translate(158 202)">' +
-                '<path d="M 14 -12 C -20 -18, -66 -12, -96 0 C -110 6, -104 22, -86 20 C -54 14, -18 12, 16 14 Z" fill="' + C.star + '"/>' +
+                '<path d="M 14 -12 C -20 -18, -66 -12, -96 0 C -110 6, -104 22, -86 20 C -54 14, -18 12, 16 14 Z" fill="' + C.star + '"' + starStroke + "/>" +
                 '<path d="M -18 -4 Q -54 -4 -84 8" fill="none" stroke="' + C.starHi + '" stroke-width="4" stroke-linecap="round" opacity="0.85"/>' +
                 // Turquoise crayon held right in Yıldız's golden star tip, drawing on the bed sketchbook paper!
                 '<g transform="translate(-98 10) rotate(-30)">' +
@@ -409,14 +421,14 @@
   }
 
   /* ---------- Full 9:16 Vertical Hospital SVG ---------- */
-  function buildMarkup(id) {
+  function buildMarkup(id, lite) {
     return (
       '<svg class="hs-svg" viewBox="0 0 540 960" preserveAspectRatio="xMidYMid meet" role="img" ' +
         'aria-label="Hastane: yatağında mutlu bir çocuk ve yanındaki sandalyede oturan Yıldız yatak üzerinde birlikte resim çiziyor">' +
-        buildDefs(id) +
-        buildHospitalRoom(id) +
-        buildBedAndChild(id) +
-        buildChairAndStar(id) +
+        buildDefs(id, lite) +
+        buildHospitalRoom(id, lite) +
+        buildBedAndChild(id, lite) +
+        buildChairAndStar(id, lite) +
         // Rising rainbow/star imagination sparkles floating UP from their shared drawing!
         '<g class="hs-magic-sparks"></g>' +
       "</svg>"
@@ -430,13 +442,14 @@
     var id = ++instanceCount;
     var rnd = seeded(202691 + id * 41);
     var reduced = Boolean(global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var lite = detectIOS();
 
     var stage = document.createElement("div");
-    stage.className = "hs-stage";
+    stage.className = "hs-stage" + (lite ? " hs-stage--ios" : "");
     stage.innerHTML =
-      buildMarkup(id) +
+      buildMarkup(id, lite) +
       '<div class="hs-halftone" aria-hidden="true"></div>' +
-      '<div class="hs-grain" aria-hidden="true"></div>';
+      (lite ? "" : '<div class="hs-grain" aria-hidden="true"></div>');
     container.appendChild(stage);
 
     var winCloud = stage.querySelector(".hs-win-cloud");
@@ -451,11 +464,12 @@
     var padGlow = stage.querySelector(".hs-pad-glow");
     var artStar = stage.querySelector(".hs-art-star");
     var sparksGroup = stage.querySelector(".hs-magic-sparks");
-    var boilEls = Array.prototype.slice.call(stage.querySelectorAll(".hs-boil"));
+    var boilEls = lite ? [] : Array.prototype.slice.call(stage.querySelectorAll(".hs-boil"));
 
-    // --- 26 Rising Imagination Sparkles (Dilek Kaşifi pastel stars, hearts & crayon dashes!) ---
+    // --- Rising Imagination Sparkles (Dilek Kaşifi pastel stars, hearts & crayon dashes!) ---
     var sparks = [];
-    for (var i = 0; i < 26; i++) {
+    var sparkTotal = lite ? 14 : 26;
+    for (var i = 0; i < sparkTotal; i++) {
       var roll = rnd();
       var kind = "spark4";
       if (roll < 0.38) kind = "star5";
@@ -518,12 +532,13 @@
     var paused = false;
     var rafId = null;
     var lastTs = performance.now();
+    var frameAcc = 0;
     var boilTimer = null;
     var boilSeeds = [2, 5, 9, 13];
     var boilIdx = 0;
 
     function startBoil() {
-      if (boilTimer || reduced) return;
+      if (boilTimer || reduced || lite || !boilEls.length) return;
       boilTimer = setInterval(function () {
         boilIdx = (boilIdx + 1) % boilSeeds.length;
         for (var bi = 0; bi < boilEls.length; bi++) {
@@ -602,7 +617,15 @@
           sparks[i].life += step * sparks[i].lifeSpeed;
           if (sparks[i].life >= 1) sparks[i].life -= 1;
         }
-        renderFrame(simTime);
+        if (!lite) {
+          renderFrame(simTime);
+        } else {
+          frameAcc += dt;
+          if (frameAcc >= 0.032) {
+            frameAcc = 0;
+            renderFrame(simTime);
+          }
+        }
       }
 
       rafId = requestAnimationFrame(tick);

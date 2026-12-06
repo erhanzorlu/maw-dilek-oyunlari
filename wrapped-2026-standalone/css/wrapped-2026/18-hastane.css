@@ -64,6 +64,11 @@
   animation-play-state: paused !important;
 }
 
+/* iOS Safari fast-path: skip full-screen mix-blend-mode grain readback */
+.hs-stage--ios .hs-grain {
+  display: none;
+}
+
 @keyframes hsBlink {
   0%, 92%, 100% { transform: scaleY(1); }
   95.5% { transform: scaleY(0.12); }
