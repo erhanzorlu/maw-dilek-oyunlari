@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet" />
 
   <!-- All 10 animation stylesheets + 2027 Surprise Door -->
@@ -581,7 +581,7 @@
       transform: scale(0.96);
     }
 
-    /* ---------- Final Slide: Minimalist Award + Shareable 1080x1920 Summary Card ---------- */
+    /* ---------- Final Slide: Personalized Vinyl Record Playlist ---------- */
     .wp-final-slide {
       position: relative;
       width: 100%;
@@ -590,123 +590,71 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
-      padding: 68px 22px calc(env(safe-area-inset-bottom, 0px) + 28px);
+      gap: 14px;
+      padding: calc(env(safe-area-inset-top, 0px) + 56px) 16px calc(env(safe-area-inset-bottom, 0px) + 20px);
       overflow: hidden;
-      background:
-        radial-gradient(ellipse 88% 54% at 50% 24%, rgba(44, 114, 232, 0.44) 0%, transparent 66%),
-        radial-gradient(ellipse 80% 48% at 50% 82%, rgba(255, 207, 63, 0.18) 0%, transparent 66%),
-        linear-gradient(180deg, #061436 0%, #0b2054 54%, #050f2b 100%);
+      background: #111216;
     }
 
-    .wp-summary-card {
+    .wp-final-slide::before {
+      content: "";
+      position: absolute;
+      inset: -45%;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0.04) 44%, rgba(0, 0, 0, 0.28) 68%, rgba(0, 0, 0, 0.6) 100%),
+        repeating-radial-gradient(
+          circle at 50% 50%,
+          rgba(255, 255, 255, 0.032) 0px,
+          rgba(255, 255, 255, 0.032) 1.5px,
+          rgba(8, 9, 12, 0.92) 2px,
+          rgba(8, 9, 12, 0.92) 4.5px
+        );
+    }
+
+    .wp-final-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(128deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 34%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0.07) 100%),
+        linear-gradient(180deg, rgba(8, 9, 12, 0.56) 0%, rgba(8, 9, 12, 0) 18%, rgba(8, 9, 12, 0) 76%, rgba(8, 9, 12, 0.72) 100%);
+    }
+
+    .wp-vinyl-heading {
       position: relative;
       z-index: 4;
-      width: 100%;
-      max-width: 356px;
-      padding: 28px 22px 26px;
-      border-radius: 28px;
-      background:
-        radial-gradient(ellipse 90% 60% at 50% 0%, rgba(255, 224, 85, 0.18) 0%, transparent 68%),
-        rgba(9, 24, 64, 0.78);
-      border: 1.5px solid rgba(255, 224, 118, 0.38);
-      box-shadow:
-        0 24px 60px rgba(2, 6, 22, 0.56),
-        0 0 0 1px rgba(255, 255, 255, 0.08) inset;
-      backdrop-filter: blur(12px);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      animation: wpSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .wp-sum-year {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(255, 238, 178, 0.82);
-    }
-
-    .wp-sum-name {
       margin: 0;
+      padding: 0 8px;
       font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
       font-weight: 800;
-      font-size: clamp(28px, 7.2vw, 36px);
-      line-height: 1.04;
-      letter-spacing: -0.035em;
-      color: #fffaf0;
+      font-size: clamp(24px, 6.8vw, 34px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      text-align: center;
+      color: #EFE576;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.72);
+      animation: wpSlideUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .wp-sum-award {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 15px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #ffe56b 0%, #f5bc24 100%);
-      color: #181436;
-      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      box-shadow: 0 8px 22px rgba(245, 188, 36, 0.32);
+    .wp-vinyl-wrap {
+      position: relative;
+      z-index: 4;
+      width: min(88%, 356px);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      animation: wpVinylSettle 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .wp-sum-stats {
+    .wp-vinyl-svg {
       width: 100%;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 232, 160, 0.18);
-    }
-
-    .wp-sum-stat {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .wp-sum-stat strong {
-      font-family: "Bricolage Grotesque", sans-serif;
-      font-weight: 800;
-      font-size: clamp(32px, 8.6vw, 40px);
-      line-height: 0.95;
-      letter-spacing: -0.04em;
-      color: #ffe055;
-    }
-
-    .wp-sum-stat span {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: rgba(235, 243, 255, 0.82);
-      line-height: 1.2;
-    }
-
-    .wp-sum-tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .wp-sum-tag {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 232, 160, 0.22);
-      color: #fff7df;
-      font-size: 11.5px;
-      font-weight: 700;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.62));
     }
 
     .wp-final-actions {
@@ -716,7 +664,7 @@
       max-width: 310px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .wp-cta {
@@ -740,14 +688,14 @@
     }
 
     .wp-cta--gold {
-      background: linear-gradient(135deg, #ffe56b 0%, #f5bc24 100%);
-      color: #181436;
-      box-shadow: 0 12px 30px rgba(245, 188, 36, 0.34);
+      background: linear-gradient(135deg, #EFE576 0%, #E4C844 100%);
+      color: #151822;
+      box-shadow: 0 12px 30px rgba(239, 229, 118, 0.24);
     }
 
     .wp-cta--ghost {
       background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 232, 160, 0.3);
+      border: 1px solid rgba(239, 229, 118, 0.32);
       color: #fff8e2;
       backdrop-filter: blur(8px);
     }
@@ -869,13 +817,26 @@
       }
     }
 
+    @keyframes wpVinylSettle {
+      from {
+        opacity: 0;
+        transform: rotate(-14deg) scale(0.92);
+      }
+
+      to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .wp-stage-host {
         transition: none;
       }
 
       .wp-intro-text,
-      .wp-summary-card,
+      .wp-vinyl-heading,
+      .wp-vinyl-wrap,
       .wp-stat-num {
         animation: none;
       }
@@ -911,7 +872,7 @@
   </section>
 
   <!-- Volunteer dictionary + all 10 animation modules + 2027 Surprise Door -->
-  <script src="../js/wrapped-2026/volunteers-2026.js?v=4"></script>
+  <script src="../js/wrapped-2026/volunteers-2026.js?v=5"></script>
   <script src="../js/wrapped-2026/14-dilek-kasifi.js?v=1"></script>
   <script src="../js/wrapped-2026/15-super-yildiz.js?v=1"></script>
   <script src="../js/wrapped-2026/16-aracli-gonullu.js?v=1"></script>
@@ -941,7 +902,7 @@
           hasCar: Boolean(raw.hasCar),
           hasEvent: Boolean(raw.hasEvent || (parseInt(raw.events || raw.eventCount, 10) || 0) > 0),
           hasHospital: Boolean(raw.hasHospital || (parseInt(raw.hospitalVisits || raw.hospitalVisitCount, 10) || 0) > 0),
-          hospitalLabel: raw.hospitalLabel || "Hastane",
+          hospitalLabel: raw.hospitalLabel || "Hastane Ziyareti",
           hasOffice: Boolean(raw.hasOffice || (parseInt(raw.officeSupport || raw.officeSupportCount, 10) || 0) > 0),
           officeLabel: raw.officeLabel || "Ofis Destek",
           hasEducation: Boolean(raw.hasEducation),
@@ -1618,132 +1579,434 @@
         };
       }
 
-      /* ---------- 4. 1080x1920 HD Instagram Story PNG Exporter ---------- */
-      function downloadSummaryPng(v, stats, tags) {
+      /* ---------- 4. Vinyl Record Playlist Helpers & 1080x1920 Story PNG Exporter ---------- */
+      var vinylSvgUid = 0;
+
+      function toTrUpper(str) {
+        return String(str || "").toLocaleUpperCase("tr-TR");
+      }
+
+      function escapeXml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatPlaylistHeading(fullName) {
+        var cleaned = String(fullName || "Gönüllü").trim().replace(/\s+/g, " ");
+        var parts = cleaned.split(" ");
+        var given = parts.length >= 2 ? parts.slice(0, -1).join(" ") : cleaned;
+        var lastWord = given.split(" ").pop().toLocaleLowerCase("tr-TR");
+
+        var thinLNames = ["şevval", "lal", "hilal", "nihal", "kemal", "bilal", "celal"];
+        var suffix = "";
+        if (thinLNames.indexOf(lastWord) !== -1) {
+          suffix = "in";
+        } else {
+          var lastChar = lastWord.charAt(lastWord.length - 1);
+          var endsWithVowel = /[aeıioöuü]/.test(lastChar);
+          var vowels = lastWord.match(/[aeıioöuü]/g);
+          var lastVowel = vowels && vowels.length ? vowels[vowels.length - 1] : "i";
+          var base = "in";
+          if (lastVowel === "a" || lastVowel === "ı") base = "ın";
+          else if (lastVowel === "e" || lastVowel === "i") base = "in";
+          else if (lastVowel === "o" || lastVowel === "u") base = "un";
+          else if (lastVowel === "ö" || lastVowel === "ü") base = "ün";
+          suffix = (endsWithVowel ? "n" : "") + base;
+        }
+        return given + "'" + suffix + " Playlist'i";
+      }
+
+      function buildVinylTracks(v) {
+        var items = [];
+        if (v.taken > 0) items.push("DİLEK ALIMI - " + v.taken);
+        if (v.fulfilled > 0) items.push("DİLEK GERÇEKLEŞTİRME - " + v.fulfilled);
+        if (v.familyCalls > 0) items.push("ARAMA EKİBİ - ARA BENİ LÜTFEN");
+        if (v.hasEvent) items.push("ETKİNLİK");
+        if (v.hasHospital) items.push(toTrUpper(v.hospitalLabel || "Hastane Ziyareti") + " - HOŞ GELDİNİİZ, NEREDEN ÇIKTINIZ!");
+        if (v.hasEducation) items.push(toTrUpper(v.educationLabel || "Eğitim Koordinasyon") + " - BİZE NELER NELER ÖĞRETTİLER");
+        if (v.hasCar) items.push("ARAÇLI GÖNÜLLÜ");
+        if (v.hasOffice) items.push(toTrUpper(v.officeLabel || "Ofis Destek") + " - MAZERETİM VAR OFİSTEYİM BEN");
+        if (v.hasToys) items.push("OYUNCAK MUCİTLERİ - BENİMLE OYNAR MISIN?");
+        if (v.hasSiteGame) items.push("SİTE OYUN EKİBİ");
+        return items.map(function (label, idx) {
+          return (idx + 1) + ". " + toTrUpper(label);
+        });
+      }
+
+      function getVinylTrackLayout(trackCount) {
+        if (trackCount === 2) {
+          return {
+            isSingle45: true,
+            topSlots: 1,
+            botSlots: 1,
+            topStart: 146,
+            botStart: 342,
+            rowH: 52,
+            fontSize: 18.2,
+            baseOff: 34,
+            stampLeft: "45 RPM",
+            stampRight: "SINGLE"
+          };
+        }
+        var topSlots = Math.ceil(trackCount / 2);
+        var botSlots = Math.floor(trackCount / 2);
+        var maxSide = Math.max(topSlots, botSlots);
+        var rowH = 25, fontSize = 12.2, baseOff = 18;
+        if (maxSide <= 2) {
+          rowH = 44; fontSize = 16.6; baseOff = 29;
+        } else if (maxSide === 3) {
+          rowH = 38; fontSize = 15.8; baseOff = 26;
+        } else if (maxSide === 4) {
+          rowH = 30; fontSize = 14.0; baseOff = 21;
+        }
+        return {
+          isSingle45: false,
+          topSlots: topSlots,
+          botSlots: botSlots,
+          topStart: Math.round(179 - (topSlots * rowH) / 2),
+          botStart: Math.round(361 - (botSlots * rowH) / 2),
+          rowH: rowH,
+          fontSize: fontSize,
+          baseOff: baseOff,
+          stampLeft: "SIDE A",
+          stampRight: "2026"
+        };
+      }
+
+      function buildVinylSvg(v, tracks) {
+        var uid = ++vinylSvgUid;
+        var cx = 270, cy = 270, labelR = 236, lineR = 212, innerR = 208;
+        var layout = getVinylTrackLayout(tracks.length);
+        var lineStrokeW = layout.isSingle45 ? "1.6" : "1.35";
+        var lineStrokeOp = layout.isSingle45 ? "0.8" : "0.72";
+
+        var linesHtml = "";
+        var textHtml = "";
+
+        function addBlock(startY, slots, trackStartIdx) {
+          for (var r = 0; r <= slots; r++) {
+            var y = startY + r * layout.rowH;
+            var dy = y - cy;
+            var hw = Math.sqrt(Math.max(0, lineR * lineR - dy * dy));
+            linesHtml +=
+              '<line x1="' + (cx - hw).toFixed(1) + '" y1="' + y.toFixed(1) +
+              '" x2="' + (cx + hw).toFixed(1) + '" y2="' + y.toFixed(1) +
+              '" stroke="#1F5B73" stroke-width="' + lineStrokeW + '" stroke-opacity="' + lineStrokeOp + '"/>';
+          }
+          for (var i = 0; i < slots; i++) {
+            var trIdx = trackStartIdx + i;
+            if (trIdx >= tracks.length) continue;
+            var label = tracks[trIdx];
+            var ty = startY + i * layout.rowH + layout.baseOff;
+            var dyT = ty - cy;
+            var rowHW = Math.sqrt(Math.max(0, innerR * innerR - dyT * dyT));
+            var availW = rowHW * 2 - 20;
+            var ls = 0.4;
+            var estW = label.length * (layout.fontSize * 0.64 + ls);
+            var fs = layout.fontSize;
+            if (estW > availW) {
+              ls = 0.15;
+              fs = Math.max(7.2, (availW - label.length * ls) / (label.length * 0.64));
+            }
+            var tx = cx - rowHW + 10;
+            textHtml +=
+              '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) +
+              '" font-family="\'IBM Plex Mono\', monospace" font-size="' + fs.toFixed(2) +
+              '" font-weight="700" fill="#1F5B73" letter-spacing="' + ls + '">' +
+              escapeXml(label) + "</text>";
+          }
+        }
+
+        addBlock(layout.topStart, layout.topSlots, 0);
+        addBlock(layout.botStart, layout.botSlots, layout.topSlots);
+
+        var bottomArcText = v.awardTitle
+          ? "★  " + toTrUpper(v.awardTitle) + "  ★"
+          : "MAKE-A-WISH · 2026";
+
+        return (
+          '<svg class="wp-vinyl-svg" viewBox="0 0 540 540" role="img" aria-label="' + escapeXml(formatPlaylistHeading(v.fullName)) + '">' +
+            "<defs>" +
+              '<radialGradient id="wpVinylBg-' + uid + '" cx="45%" cy="38%" r="68%">' +
+                '<stop offset="0%" stop-color="#F2E26C"/>' +
+                '<stop offset="62%" stop-color="#EAD85A"/>' +
+                '<stop offset="100%" stop-color="#DDC746"/>' +
+              "</radialGradient>" +
+              '<pattern id="wpVinylRib-' + uid + '" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">' +
+                '<rect width="4" height="8" fill="rgba(165, 138, 22, 0.08)"/>' +
+              "</pattern>" +
+              '<pattern id="wpVinylHole-' + uid + '" width="5" height="5" patternUnits="userSpaceOnUse">' +
+                '<rect width="5" height="5" fill="#E8ECF0"/>' +
+                '<path d="M0 0 L5 5 M5 0 L0 5" stroke="rgba(155, 166, 182, 0.42)" stroke-width="0.9"/>' +
+              "</pattern>" +
+              '<clipPath id="wpVinylClip-' + uid + '">' +
+                '<circle cx="270" cy="270" r="' + labelR + '"/>' +
+              "</clipPath>" +
+              '<path id="wpVinylTopArc-' + uid + '" d="M 74,270 A 196,196 0 0,1 466,270"/>' +
+              '<path id="wpVinylBotArc-' + uid + '" d="M 62,270 A 208,208 0 0,0 478,270"/>' +
+            "</defs>" +
+            '<circle cx="270" cy="270" r="244" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1.5"/>' +
+            '<circle cx="270" cy="270" r="' + labelR + '" fill="url(#wpVinylBg-' + uid + ')" stroke="#171B22" stroke-width="2.5"/>' +
+            '<g clip-path="url(#wpVinylClip-' + uid + ')">' +
+              '<circle cx="270" cy="270" r="' + labelR + '" fill="url(#wpVinylRib-' + uid + ')"/>' +
+              '<circle cx="270" cy="270" r="230" fill="none" stroke="rgba(140, 114, 16, 0.16)" stroke-width="1.2"/>' +
+              linesHtml +
+              textHtml +
+              '<text font-family="\'IBM Plex Mono\', monospace" font-size="15.5" font-weight="700" fill="#1F5B73" letter-spacing="2.2">' +
+                '<textPath href="#wpVinylTopArc-' + uid + '" startOffset="50%" text-anchor="middle">DİLEK  ★  UMUT  ★  HAYAL</textPath>' +
+              "</text>" +
+              '<text font-family="\'IBM Plex Mono\', monospace" font-size="14" font-weight="700" fill="#1F5B73" letter-spacing="2.2">' +
+                '<textPath href="#wpVinylBotArc-' + uid + '" startOffset="50%" text-anchor="middle">' + escapeXml(bottomArcText) + "</textPath>" +
+              "</text>" +
+              '<text x="136" y="274" text-anchor="middle" font-family="\'IBM Plex Mono\', monospace" font-size="9.5" font-weight="700" fill="#1F5B73" opacity="0.52" letter-spacing="1.4">' + escapeXml(layout.stampLeft) + "</text>" +
+              '<text x="404" y="274" text-anchor="middle" font-family="\'IBM Plex Mono\', monospace" font-size="9.5" font-weight="700" fill="#1F5B73" opacity="0.52" letter-spacing="1.4">' + escapeXml(layout.stampRight) + "</text>" +
+            "</g>" +
+            '<circle cx="270" cy="270" r="21" fill="none" stroke="rgba(130, 106, 18, 0.34)" stroke-width="2"/>' +
+            '<circle cx="270" cy="270" r="18" fill="url(#wpVinylHole-' + uid + ')" stroke="#1F5B73" stroke-width="1.6"/>' +
+          "</svg>"
+        );
+      }
+
+      function drawCanvasArcText(ctx, text, cx, cy, r, isTop, fontSpec, color, letterSpacing) {
+        var chars = String(text || "").split("");
+        if (!chars.length) return;
+        ctx.save();
+        ctx.font = fontSpec;
+        ctx.fillStyle = color;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        var widths = chars.map(function (ch) {
+          return ctx.measureText(ch).width + letterSpacing;
+        });
+        var totalW = widths.reduce(function (acc, val) { return acc + val; }, 0) - letterSpacing;
+        var totalAngle = totalW / r;
+        var curAngle = isTop
+          ? (-Math.PI / 2 - totalAngle / 2)
+          : (Math.PI / 2 + totalAngle / 2);
+
+        for (var i = 0; i < chars.length; i++) {
+          var halfAdv = (widths[i] - letterSpacing) / 2;
+          var charAngle = isTop
+            ? (curAngle + halfAdv / r)
+            : (curAngle - halfAdv / r);
+          var px = cx + r * Math.cos(charAngle);
+          var py = cy + r * Math.sin(charAngle);
+
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(isTop ? (charAngle + Math.PI / 2) : (charAngle - Math.PI / 2));
+          ctx.fillText(chars[i], 0, 0);
+          ctx.restore();
+
+          var step = widths[i] / r;
+          curAngle = isTop ? (curAngle + step) : (curAngle - step);
+        }
+        ctx.restore();
+      }
+
+      function downloadSummaryPng(v, tracks) {
         var c = document.createElement("canvas");
         c.width = 1080;
         c.height = 1920;
         var ctx = c.getContext("2d");
 
-        // Sapphire Make-A-Wish night gradient
-        var bg = ctx.createLinearGradient(0, 0, 0, 1920);
-        bg.addColorStop(0, "#061436");
-        bg.addColorStop(0.52, "#0c235c");
-        bg.addColorStop(1, "#050f2b");
-        ctx.fillStyle = bg;
+        var cx = 540, cy = 960;
+        var scale = 452 / 236;
+        var labelR = 452;
+
+        // 1. Full-bleed dark vinyl record surface with concentric micro-grooves
+        ctx.fillStyle = "#111216";
         ctx.fillRect(0, 0, 1080, 1920);
 
-        // Warm golden top bloom
-        var bloom = ctx.createRadialGradient(540, 560, 20, 540, 560, 620);
-        bloom.addColorStop(0, "rgba(255, 224, 85, 0.24)");
-        bloom.addColorStop(0.55, "rgba(44, 118, 240, 0.14)");
-        bloom.addColorStop(1, "rgba(6, 20, 54, 0)");
-        ctx.fillStyle = bloom;
-        ctx.fillRect(0, 0, 1080, 1920);
-
-        // Subtle seeded twinkling stars
-        var seed = v.id || 2026;
-        function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
-        for (var s = 0; s < 110; s++) {
-          ctx.fillStyle = s % 3 === 0 ? "#FFE066" : "#DCEEFF";
-          ctx.globalAlpha = 0.25 + rnd() * 0.65;
+        for (var gr = 468; gr <= 1140; gr += 6.5) {
           ctx.beginPath();
-          ctx.arc(rnd() * 1080, rnd() * 1920, 1.8 + rnd() * 4, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.arc(cx, cy, gr, 0, Math.PI * 2);
+          ctx.strokeStyle = (Math.round(gr) % 2 === 0)
+            ? "rgba(255, 255, 255, 0.042)"
+            : "rgba(0, 0, 0, 0.55)";
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
         }
-        ctx.globalAlpha = 1;
 
-        // Center collectible card
-        var cx = 96, cy = 430, cw = 888, ch = 1040, rad = 64;
+        // Soft diagonal studio reflection on black vinyl
+        var sheen = ctx.createLinearGradient(0, 0, 1080, 1920);
+        sheen.addColorStop(0, "rgba(255, 255, 255, 0.09)");
+        sheen.addColorStop(0.32, "rgba(255, 255, 255, 0)");
+        sheen.addColorStop(0.68, "rgba(255, 255, 255, 0)");
+        sheen.addColorStop(1, "rgba(255, 255, 255, 0.07)");
+        ctx.fillStyle = sheen;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        // 2. Top playlist title in butter yellow
+        var heading = formatPlaylistHeading(v.fullName);
+        var headFs = 78;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = "#EFE576";
+        while (headFs > 44) {
+          ctx.font = '800 ' + headFs + 'px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif';
+          if (ctx.measureText(heading).width <= 940) break;
+          headFs -= 2;
+        }
+        ctx.fillText(heading, 540, 315);
+
+        // 3. Center butter-yellow vinyl label
         ctx.save();
+        ctx.shadowColor = "rgba(0, 0, 0, 0.58)";
+        ctx.shadowBlur = 52;
+        ctx.shadowOffsetY = 22;
+        var labelGrad = ctx.createRadialGradient(cx - 45, cy - 110, 30, cx, cy, labelR);
+        labelGrad.addColorStop(0, "#F2E26C");
+        labelGrad.addColorStop(0.62, "#EAD85A");
+        labelGrad.addColorStop(1, "#DDC746");
+        ctx.fillStyle = labelGrad;
         ctx.beginPath();
-        ctx.moveTo(cx + rad, cy);
-        ctx.arcTo(cx + cw, cy, cx + cw, cy + ch, rad);
-        ctx.arcTo(cx + cw, cy + ch, cx, cy + ch, rad);
-        ctx.arcTo(cx, cy + ch, cx, cy, rad);
-        ctx.arcTo(cx, cy, cx + cw, cy, rad);
-        ctx.closePath();
-        ctx.fillStyle = "rgba(9, 24, 64, 0.86)";
+        ctx.arc(cx, cy, labelR, 0, Math.PI * 2);
         ctx.fill();
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = "rgba(255, 224, 118, 0.48)";
-        ctx.stroke();
         ctx.restore();
 
-        // Top star mark & year
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#FFE055";
-        ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("★  MAKE-A-WISH TÜRKİYE · 2026  ★", 540, 548);
-
-        // Volunteer name
-        ctx.fillStyle = "#FFFAF0";
-        ctx.font = '800 84px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(v.fullName, 540, 690);
-
-        var curY = 760;
-
-        // Award badge if present
-        if (v.awardTitle) {
-          ctx.font = '800 36px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif';
-          var label = "★  " + v.awardTitle;
-          var tw = ctx.measureText(label).width + 96;
-          var px = 540 - tw / 2, py = curY - 36, ph = 82;
-          var gPill = ctx.createLinearGradient(px, py, px + tw, py + ph);
-          gPill.addColorStop(0, "#FFE56B");
-          gPill.addColorStop(1, "#F5BC24");
-          ctx.fillStyle = gPill;
-          ctx.beginPath();
-          ctx.roundRect(px, py, tw, ph, 41);
-          ctx.fill();
-          ctx.fillStyle = "#181436";
-          ctx.fillText(label, 540, curY + 18);
-          curY += 120;
-        }
-
-        // Divider
-        ctx.strokeStyle = "rgba(255, 232, 160, 0.24)";
-        ctx.lineWidth = 2.5;
+        // Outer pressed ring
+        ctx.strokeStyle = "#171B22";
+        ctx.lineWidth = 5;
         ctx.beginPath();
-        ctx.moveTo(190, curY);
-        ctx.lineTo(890, curY);
+        ctx.arc(cx, cy, labelR, 0, Math.PI * 2);
         ctx.stroke();
-        curY += 118;
 
-        // Stats row
-        if (stats.length > 0) {
-          var colW = 740 / stats.length;
-          var startX = 540 - (colW * (stats.length - 1)) / 2;
-          stats.forEach(function (st, idx) {
-            var sx = startX + idx * colW;
-            ctx.fillStyle = "#FFE055";
-            ctx.font = '800 108px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif';
-            ctx.fillText(String(st.value), sx, curY);
-            ctx.fillStyle = "rgba(235, 243, 255, 0.88)";
-            ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText(st.label, sx, curY + 48);
-          });
-          curY += 150;
+        // Clipped linen texture, ruled lines & tracklist inside the circular label
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, labelR, 0, Math.PI * 2);
+        ctx.clip();
+
+        // Diagonal ribbed paper texture
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-38 * Math.PI / 180);
+        ctx.fillStyle = "rgba(165, 138, 22, 0.08)";
+        for (var rx = -labelR * 1.6; rx <= labelR * 1.6; rx += 15) {
+          ctx.fillRect(rx, -labelR * 1.6, 7.5, labelR * 3.2);
+        }
+        ctx.restore();
+
+        // Subtle inner pressed ring
+        ctx.strokeStyle = "rgba(140, 114, 16, 0.18)";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 230 * scale, 0, Math.PI * 2);
+        ctx.stroke();
+
+        var layout = getVinylTrackLayout(tracks.length);
+        var lineR = 212 * scale;
+        var innerR = 208 * scale;
+
+        function drawPngBlock(svgStartY, slots, trackStartIdx) {
+          var rowH = layout.rowH * scale;
+          var startY = cy + (svgStartY - 270) * scale;
+          var baseOff = layout.baseOff * scale;
+          var baseFs = layout.fontSize * scale;
+
+          ctx.strokeStyle = layout.isSingle45 ? "rgba(31, 91, 115, 0.8)" : "rgba(31, 91, 115, 0.72)";
+          ctx.lineWidth = layout.isSingle45 ? 3.0 : 2.6;
+          for (var r = 0; r <= slots; r++) {
+            var y = startY + r * rowH;
+            var dy = y - cy;
+            var hw = Math.sqrt(Math.max(0, lineR * lineR - dy * dy));
+            ctx.beginPath();
+            ctx.moveTo(cx - hw, y);
+            ctx.lineTo(cx + hw, y);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = "#1F5B73";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          for (var i = 0; i < slots; i++) {
+            var trIdx = trackStartIdx + i;
+            if (trIdx >= tracks.length) continue;
+            var label = tracks[trIdx];
+            var ty = startY + i * rowH + baseOff;
+            var dyT = ty - cy;
+            var rowHW = Math.sqrt(Math.max(0, innerR * innerR - dyT * dyT));
+            var availW = rowHW * 2 - 20 * scale;
+            var fs = baseFs;
+            ctx.font = '700 ' + fs.toFixed(1) + 'px "IBM Plex Mono", monospace';
+            var measured = ctx.measureText(label).width;
+            if (measured > availW) {
+              fs = Math.max(13, fs * (availW / measured));
+              ctx.font = '700 ' + fs.toFixed(1) + 'px "IBM Plex Mono", monospace';
+            }
+            ctx.fillText(label, cx - rowHW + 10 * scale, ty);
+          }
         }
 
-        // Numberless tags
-        if (tags.length > 0) {
-          ctx.fillStyle = "rgba(255, 245, 214, 0.88)";
-          ctx.font = '700 32px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText(tags.join("  ·  "), 540, curY + 18);
-        }
+        drawPngBlock(layout.topStart, layout.topSlots, 0);
+        drawPngBlock(layout.botStart, layout.botSlots, layout.topSlots);
 
-        // Clean bottom brand signature
-        ctx.fillStyle = "rgba(255, 232, 168, 0.56)";
-        ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("2026 Yılı Dernek Serüvenin", 540, 1660);
+        // Curved top & bottom label text
+        drawCanvasArcText(
+          ctx,
+          "DİLEK  ★  UMUT  ★  HAYAL",
+          cx, cy, 196 * scale, true,
+          '700 ' + Math.round(15.5 * scale) + 'px "IBM Plex Mono", monospace',
+          "#1F5B73", 4.2
+        );
+        var bottomArcText = v.awardTitle
+          ? "★  " + toTrUpper(v.awardTitle) + "  ★"
+          : "MAKE-A-WISH · 2026";
+        drawCanvasArcText(
+          ctx,
+          bottomArcText,
+          cx, cy, 208 * scale, false,
+          '700 ' + Math.round(14 * scale) + 'px "IBM Plex Mono", monospace',
+          "#1F5B73", 4.2
+        );
+
+        // Subtle spindle flank stamps
+        ctx.save();
+        ctx.globalAlpha = 0.52;
+        ctx.fillStyle = "#1F5B73";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = '700 ' + Math.round(9.5 * scale) + 'px "IBM Plex Mono", monospace';
+        ctx.fillText(layout.stampLeft, cx - 134 * scale, cy);
+        ctx.fillText(layout.stampRight, cx + 134 * scale, cy);
+        ctx.restore();
+
+        ctx.restore(); // end label clip
+
+        // Center spindle hole
+        ctx.strokeStyle = "rgba(130, 106, 18, 0.34)";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 40, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = "#E8ECF0";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#1F5B73";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Bottom brand footer
+        ctx.fillStyle = "rgba(239, 229, 118, 0.56)";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.font = '700 26px "IBM Plex Mono", "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("MAKE-A-WISH TÜRKİYE · 2026", 540, 1660);
 
         var slug = v.fullName.toLowerCase()
           .replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
           .replace(/ı/g, "i").replace(/ö/g, "o").replace(/ç/g, "c")
           .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
         var a = document.createElement("a");
-        a.download = "make-a-wish-2026-" + (slug || "ozet") + ".png";
+        a.download = "make-a-wish-2026-" + (slug || "playlist") + ".png";
         a.href = c.toDataURL("image/png");
         document.body.appendChild(a);
         a.click();
@@ -1909,6 +2172,8 @@
           });
         }
 
+        var hasVinylSlide = doneCats.length >= 2;
+
         // 5) Automatic 2027 Surprise Door ONLY for <= 2 category volunteers (Nilsu, Cansu, Ela, etc.)
         if (doneCats.length <= 2) {
           slides.push({
@@ -1927,10 +2192,11 @@
               var nextBtn = document.createElement("button");
               nextBtn.type = "button";
               nextBtn.className = "wp-door-next";
-              nextBtn.textContent = "Özete Geç →";
+              nextBtn.textContent = hasVinylSlide ? "Özete Geç →" : "↻ Baştan İzle";
               nextBtn.addEventListener("click", function (e) {
                 e.stopPropagation();
-                helpers.next();
+                if (hasVinylSlide) helpers.next();
+                else helpers.goTo(0);
               });
               var insideFoot = box.querySelector(".k27-inside-foot");
               if (insideFoot) insideFoot.appendChild(nextBtn);
@@ -1951,50 +2217,46 @@
           });
         }
 
-        // 6) Final Slide: Minimalist Award + Shareable 1080x1920 Summary Card (NO Nurcan/Erhan/Fatma Nur!)
-        slides.push({
-          slug: "ozet",
-          tone: "dark",
-          duration: 0,
-          interactive: true,
-          mount: function (el, helpers) {
-            var statsHtml = summaryStats.map(function (st) {
-              return '<div class="wp-sum-stat"><strong>' + st.value + "</strong><span>" + st.label + "</span></div>";
-            }).join("");
+        // 6) Final Slide: Personalized Vinyl Record Playlist (ONLY for 2+ category volunteers; NO Nurcan/Erhan/Fatma Nur!)
+        if (hasVinylSlide) {
+          slides.push({
+            slug: "ozet",
+            tone: "dark",
+            duration: 0,
+            interactive: true,
+            mount: function (el, helpers) {
+              var vinylTracks = buildVinylTracks(v);
+              var playlistTitle = formatPlaylistHeading(v.fullName);
 
-            var tagsHtml = summaryTags.map(function (t) {
-              return '<span class="wp-sum-tag">' + t + "</span>";
-            }).join("");
+              el.innerHTML =
+                '<div class="wp-final-slide">' +
+                  '<h1 class="wp-vinyl-heading">' + escapeXml(playlistTitle) + "</h1>" +
+                  '<div class="wp-vinyl-wrap">' +
+                    buildVinylSvg(v, vinylTracks) +
+                  "</div>" +
+                  '<div class="wp-final-actions">' +
+                    '<button type="button" class="wp-cta wp-cta--gold" id="wpDownloadBtn">↓ Story Kartını İndir</button>' +
+                    '<button type="button" class="wp-cta wp-cta--ghost" id="wpReplayBtn">↻ Baştan İzle</button>' +
+                  "</div>" +
+                "</div>";
 
-            el.innerHTML =
-              '<div class="wp-final-slide">' +
-              '<canvas class="wp-canvas" aria-hidden="true"></canvas>' +
-              '<div class="wp-halftone" aria-hidden="true"></div>' +
-              '<article class="wp-summary-card">' +
-              '<div class="wp-sum-year">★ MAKE-A-WISH · 2026 ★</div>' +
-              '<h1 class="wp-sum-name">' + v.fullName + "</h1>" +
-              (v.awardTitle ? '<div class="wp-sum-award">★ ' + v.awardTitle + "</div>" : "") +
-              (statsHtml ? '<div class="wp-sum-stats">' + statsHtml + "</div>" : "") +
-              (tagsHtml ? '<div class="wp-sum-tags">' + tagsHtml + "</div>" : "") +
-              "</article>" +
-              '<div class="wp-final-actions">' +
-              '<button type="button" class="wp-cta wp-cta--gold" id="wpDownloadBtn">↓ Story Kartını İndir</button>' +
-              '<button type="button" class="wp-cta wp-cta--ghost" id="wpReplayBtn">↻ Baştan İzle</button>' +
-              "</div>" +
-              "</div>";
+              el.querySelector("#wpDownloadBtn").addEventListener("click", function (e) {
+                e.stopPropagation();
+                downloadSummaryPng(v, vinylTracks);
+              });
+              el.querySelector("#wpReplayBtn").addEventListener("click", function (e) {
+                e.stopPropagation();
+                helpers.goTo(0);
+              });
 
-            el.querySelector("#wpDownloadBtn").addEventListener("click", function (e) {
-              e.stopPropagation();
-              downloadSummaryPng(v, summaryStats, summaryTags);
-            });
-            el.querySelector("#wpReplayBtn").addEventListener("click", function (e) {
-              e.stopPropagation();
-              helpers.goTo(0);
-            });
-
-            return mountQuietStars(el.querySelector("canvas"));
-          }
-        });
+              return {
+                pause: function () {},
+                play: function () {},
+                destroy: function () {}
+              };
+            }
+          });
+        }
 
         return slides;
       }
@@ -2083,13 +2345,9 @@
 
           tapZonesEl.classList.toggle("is-disabled", Boolean(slide.interactive));
 
-          // Minimalist bottom title only on animation slides
-          if (slide.titleOnly) {
-            overlayEl.classList.remove("is-hidden");
-            statLblEl.textContent = slide.titleOnly;
-          } else {
-            overlayEl.classList.add("is-hidden");
-          }
+          // Keep animation slides purely visual (no bottom text overlay)
+          overlayEl.classList.add("is-hidden");
+          statLblEl.textContent = "";
 
           activeApi = slide.mount(hostEl, {
             goTo: goTo,

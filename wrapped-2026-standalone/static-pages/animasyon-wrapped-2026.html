@@ -1340,8 +1340,8 @@
         var badge = idx === 0
           ? "GİRİŞ"
           : (idx === SLIDES.length - 1
-          ? "FİNAL"
-          : "SAHNE " + (idx < 10 ? "0" + idx : idx));
+            ? "FİNAL"
+            : "SAHNE " + (idx < 10 ? "0" + idx : idx));
         pill.innerHTML = "<small>" + badge + "</small><strong>" + slide.shortLabel + "</strong>";
         pill.addEventListener("click", function () {
           closeDrawer();
@@ -1424,13 +1424,9 @@
           // Disable tap zones on Outro so CTA buttons are directly clickable
           tapZonesEl.classList.toggle("is-disabled", currentIdx === SLIDES.length - 1);
 
-          // Update bottom title only
-          if (slide.hasCaption) {
-            slideTitle.textContent = slide.title;
-            captionWrap.classList.remove("is-hidden");
-          } else {
-            captionWrap.classList.add("is-hidden");
-          }
+          // Keep animation slides purely visual (no bottom text overlay)
+          captionWrap.classList.add("is-hidden");
+          slideTitle.textContent = "";
 
           // Mount active animation
           activeApi = slide.mount(hostEl, {

@@ -72,6 +72,52 @@
       hasSiteGame: true,
       awardTitle: "",
       specialScene: "erhan-satranc"
+    },
+    "2004": {
+      id: 2004,
+      fullName: "Buğra Orhan",
+      taken: 43,
+      fulfilled: 2,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: false,
+      hasHospital: false,
+      hasOffice: false,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Dilek Kaşifi"
+    },
+    "2005": {
+      id: 2005,
+      fullName: "Barış Yılmaz",
+      taken: 36,
+      fulfilled: 1,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: true,
+      hasHospital: false,
+      hasOffice: false,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Dilek Kaşifi"
+    },
+    "2006": {
+      id: 2006,
+      fullName: "Melek Seçil Aka",
+      taken: 5,
+      fulfilled: 1,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: false,
+      hasHospital: false,
+      hasOffice: false,
+      hasEducation: true,
+      educationLabel: "Eğitim Koordinasyon",
+      hasToys: false,
+      hasSiteGame: true,
+      awardTitle: "Eğitim ve Oyun Perisi"
     }
   };
 })(window);
