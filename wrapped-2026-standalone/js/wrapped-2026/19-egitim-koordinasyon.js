@@ -89,9 +89,16 @@
     return d + "Z";
   }
 
-  function buildDefs(id) {
-    return (
-      "<defs>" +
+  function detectIOS() {
+    var nav = global.navigator || {};
+    return /iP(ad|hone|od)/.test(nav.userAgent || "") ||
+      (nav.platform === "MacIntel" && (nav.maxTouchPoints || 0) > 1);
+  }
+
+  function buildDefs(id, lite) {
+    var filters = lite
+      ? ""
+      : (
         // Painterly gouache/crayon hand-drawn wobble (animated 130ms line-boil)
         '<filter id="ekPaint-' + id + '" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">' +
           '<feTurbulence class="ek-boil" type="fractalNoise" baseFrequency="0.036" numOctaves="2" seed="3" result="n"/>' +
@@ -108,8 +115,11 @@
         "</filter>" +
         '<filter id="ekSoftGlow-' + id + '" x="-40%" y="-40%" width="180%" height="180%">' +
           '<feGaussianBlur stdDeviation="5.5"/>' +
-        "</filter>" +
-
+        "</filter>"
+      );
+    return (
+      "<defs>" +
+        filters +
         // Exploding turquoise-mint fan gradient erupting from open book upward!
         '<linearGradient id="ekFanGrad-' + id + '" x1="0.45" y1="0.95" x2="0.6" y2="0.04">' +
           '<stop offset="0" stop-color="#2AF5D8" stop-opacity="0.96"/>' +
@@ -182,12 +192,13 @@
   }
 
   /* ---------- Static Painterly Background Brushstrokes in the Turquoise Fan ---------- */
-  function buildFanBrushstrokes(rnd) {
+  function buildFanBrushstrokes(rnd, lite) {
     var out = "";
     var originX = 266;
     var originY = 515;
     // Fan sweeps from upper-left (-116 deg) to upper-right (-30 deg), just like the reference art!
-    for (var i = 0; i < 42; i++) {
+    var strokeCount = lite ? 24 : 42;
+    for (var i = 0; i < strokeCount; i++) {
       var angleDeg = -114 + rnd() * 82;
       var rad = (angleDeg * Math.PI) / 180;
       var startD = 75 + rnd() * 190;
@@ -244,21 +255,25 @@
   }
 
   /* ---------- Full 9:16 Vertical SVG Scene ---------- */
-  function buildMarkup(id, rnd) {
+  function buildMarkup(id, rnd, lite) {
+    var paintAttr = lite ? "" : ' filter="url(#ekPaint-' + id + ')"';
+    var fanBlurAttr = lite ? "" : ' filter="url(#ekFanBlur-' + id + ')"';
+    var lightBlurAttr = lite ? "" : ' filter="url(#ekLightBlur-' + id + ')"';
+    var softGlowAttr = lite ? "" : ' filter="url(#ekSoftGlow-' + id + ')"';
     return (
       '<svg class="ek-svg" viewBox="0 0 540 960" preserveAspectRatio="xMidYMid slice" role="img" ' +
         'aria-label="Eğitim Koordinasyon: açık sihirli kitaptan yayılan ışığın yüzünü aydınlattığı havada süzülen şapkalı genç">' +
-        buildDefs(id) +
+        buildDefs(id, lite) +
 
         // 1. Massive Painterly Turquoise-Mint Magic Fan Bursting Upward Behind & Above the Book!
         '<g class="ek-fan-rig">' +
-          '<path filter="url(#ekFanBlur-' + id + ')" fill="url(#ekFanGrad-' + id + ')" ' +
+          '<path' + fanBlurAttr + ' fill="url(#ekFanGrad-' + id + ')"' + (lite ? ' opacity="0.86"' : "") + " " +
             'd="M 218 548 C 145 430, 68 250, 28 32 L 548 16 C 534 260, 468 455, 355 568 Z"/>' +
           // Secondary inner luminous aqua core
-          '<path filter="url(#ekFanBlur-' + id + ')" fill="#4AF8D8" opacity="0.55" ' +
+          '<path' + fanBlurAttr + ' fill="#4AF8D8" opacity="' + (lite ? "0.42" : "0.55") + '" ' +
             'd="M 244 522 C 192 410, 148 270, 122 110 L 458 118 C 436 286, 386 432, 326 544 Z"/>' +
           // Painterly diagonal brushstroke streaks matching reference artwork
-          '<g filter="url(#ekPaint-' + id + ')">' + buildFanBrushstrokes(rnd) + "</g>" +
+          "<g" + paintAttr + ">" + buildFanBrushstrokes(rnd, lite) + "</g>" +
         "</g>" +
 
         // 2. Dynamic Rising Pastel Stars, Brush Comets & White Sparkles Erupting Out of the Book!
@@ -268,13 +283,13 @@
         '<g class="ek-hero-rig" transform="translate(274 525)">' +
 
           // Back crimson polka-dot cape skirt billowing behind shorts
-          '<g filter="url(#ekPaint-' + id + ')">' +
+          "<g" + paintAttr + ">" +
             '<path class="ek-cape-back" d="M -22 -46 C 24 -52, 74 -34, 96 18 C 106 42, 114 68, 108 86 C 72 104, 18 106, -24 88 Z" ' +
               'fill="url(#ekDots-' + id + ')"/>' +
           "</g>" +
 
           // Dangling Playful Legs & Pointy Starred Boots (animated gently out-of-phase!)
-          '<g filter="url(#ekPaint-' + id + ')">' +
+          "<g" + paintAttr + ">" +
             // Left leg + boot
             '<g transform="translate(-44 106)"><g class="ek-leg-l">' +
               buildBoot(id, true) +
@@ -291,7 +306,7 @@
           "</g>" +
 
           // Upper Torso, Colorful Painterly Cape, Head, Wizard Hat & Raised Wonder Hands
-          '<g filter="url(#ekPaint-' + id + ')">' +
+          "<g" + paintAttr + ">" +
             // Colorful coral-pink painterly wizard cloak/tunic
             '<path d="M -54 -48 C -24 -68, 36 -66, 68 -44 C 94 -24, 104 28, 112 72 C 74 84, 12 84, -46 70 C -62 34, -64 -16, -54 -48 Z" ' +
               'fill="url(#ekCapeGrad-' + id + ')"/>' +
@@ -386,22 +401,22 @@
 
           // 4. RADIANT VOLUMETRIC BOOK-LIGHT BEAM SHINING UPWARD ONTO FACE & HANDS!
           '<g class="ek-beam-group">' +
-            '<path class="ek-beam-cone" filter="url(#ekLightBlur-' + id + ')" fill="url(#ekBookBeam-' + id + ')" ' +
+            '<path class="ek-beam-cone"' + lightBlurAttr + ' fill="url(#ekBookBeam-' + id + ')" ' +
               'd="M -68 2 C -110 -86, -98 -182, 8 -204 C 112 -184, 122 -84, 72 6 Q 0 28 -68 2 Z"/>' +
             // Bright focused heart of the book glow illuminating chin, face & raised fingers!
-            '<ellipse class="ek-beam-core" filter="url(#ekSoftGlow-' + id + ')" cx="2" cy="-58" rx="68" ry="86" fill="url(#ekFaceLight-' + id + ')" opacity="0.88"/>' +
+            '<ellipse class="ek-beam-core"' + softGlowAttr + ' cx="2" cy="-58" rx="68" ry="86" fill="url(#ekFaceLight-' + id + ')" opacity="0.88"/>' +
           "</g>" +
 
           // 5. OPEN TEAL "MAGIC" BOOK WITH CRESCENT MOON & RADIANT GLOWING PAGES!
           '<g transform="translate(-8 32) rotate(-14)"><g class="ek-book-rig">' +
-            '<g filter="url(#ekPaint-' + id + ')">' +
+            "<g" + paintAttr + ">" +
               // Glowing white fanning pages inside the open book!
               '<path d="M -104 -46 C -68 -66, -26 -54, 0 -22 C 26 -54, 72 -66, 108 -46 L 98 -14 L 0 18 L -94 -14 Z" fill="#FFFFFF"/>' +
               // Secondary gently fluttering glowing page sheets
               '<path class="ek-page-l" d="M -98 -42 C -62 -56, -22 -44, 0 -18 L -88 -12 Z" fill="#FFFDF0" stroke="#D2F2EA" stroke-width="1.6"/>' +
               '<path class="ek-page-r" d="M 102 -42 C 64 -56, 24 -44, 0 -18 L 90 -12 Z" fill="#FFFDF0" stroke="#D2F2EA" stroke-width="1.6"/>' +
               // Bright glowing book spine core
-              '<ellipse class="ek-page-core" filter="url(#ekSoftGlow-' + id + ')" cx="0" cy="-24" rx="58" ry="20" fill="#FFFFFF" opacity="0.96"/>' +
+              '<ellipse class="ek-page-core"' + softGlowAttr + ' cx="0" cy="-24" rx="58" ry="20" fill="' + (lite ? "url(#ekBookBeam-" + id + ")" : "#FFFFFF") + '" opacity="0.96"/>' +
 
               // Left teal hardcover face (angled back)
               '<path d="M -112 -46 L 0 4 L 0 84 L -102 36 Z" fill="' + P.bookDark + '"/>' +
@@ -436,13 +451,14 @@
     var id = ++instanceCount;
     var rnd = seeded(202677 + id * 31);
     var reduced = Boolean(global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var lite = detectIOS();
 
     var stage = document.createElement("div");
-    stage.className = "ek-stage";
+    stage.className = "ek-stage" + (lite ? " ek-stage--ios" : "");
     stage.innerHTML =
-      buildMarkup(id, rnd) +
+      buildMarkup(id, rnd, lite) +
       '<div class="ek-halftone" aria-hidden="true"></div>' +
-      '<div class="ek-grain" aria-hidden="true"></div>';
+      (lite ? "" : '<div class="ek-grain" aria-hidden="true"></div>');
     container.appendChild(stage);
 
     var heroRig = stage.querySelector(".ek-hero-rig");
@@ -462,11 +478,11 @@
     var palmGlows = Array.prototype.slice.call(stage.querySelectorAll(".ek-palm-glow"));
     var fanRig = stage.querySelector(".ek-fan-rig");
     var magicGroup = stage.querySelector(".ek-magic-particles");
-    var boilEls = Array.prototype.slice.call(stage.querySelectorAll(".ek-boil"));
+    var boilEls = lite ? [] : Array.prototype.slice.call(stage.querySelectorAll(".ek-boil"));
 
-    // --- 56 Rising Magic Particles: Pastel 5-Point Stars, Painterly Comets & Crisp Sparkles! ---
+    // --- Rising Magic Particles: Pastel 5-Point Stars, Painterly Comets & Crisp Sparkles! ---
     var particles = [];
-    var totalParticles = 56;
+    var totalParticles = lite ? 22 : 56;
     for (var i = 0; i < totalParticles; i++) {
       var roll = rnd();
       var kind = "spark";
@@ -527,12 +543,13 @@
     var paused = false;
     var rafId = null;
     var lastTs = performance.now();
+    var frameAcc = 0;
     var boilTimer = null;
     var boilSeeds = [3, 7, 11, 16];
     var boilIdx = 0;
 
     function startBoil() {
-      if (boilTimer || reduced) return;
+      if (boilTimer || reduced || lite || !boilEls.length) return;
       boilTimer = setInterval(function () {
         boilIdx = (boilIdx + 1) % boilSeeds.length;
         for (var bi = 0; bi < boilEls.length; bi++) {
@@ -640,7 +657,15 @@
           particles[i].life += step * particles[i].lifeSpeed;
           if (particles[i].life >= 1) particles[i].life -= 1;
         }
-        renderFrame(simTime);
+        if (!lite) {
+          renderFrame(simTime);
+        } else {
+          frameAcc += dt;
+          if (frameAcc >= 0.032) {
+            frameAcc = 0;
+            renderFrame(simTime);
+          }
+        }
       }
 
       rafId = requestAnimationFrame(tick);

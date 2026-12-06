@@ -161,9 +161,16 @@
   }
 
   /* ---------- defs (Dilek Kaşifi unified ink + painterly glow + wobble) ---------- */
-  function buildDefs(id) {
-    return (
-      "<defs>" +
+  function detectIOS() {
+    var nav = global.navigator || {};
+    return /iP(ad|hone|od)/.test(nav.userAgent || "") ||
+      (nav.platform === "MacIntel" && (nav.maxTouchPoints || 0) > 1);
+  }
+
+  function buildDefs(id, lite) {
+    var filters = lite
+      ? ""
+      : (
         // Unified warm crayon ink outline + 8fps hand-drawn line-boil (exact Dilek Kaşifi method!)
         '<filter id="etInk-' + id + '" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">' +
           '<feTurbulence class="et-boil" type="fractalNoise" baseFrequency="0.036" numOctaves="1" seed="2" result="warp"/>' +
@@ -192,7 +199,11 @@
         '<filter id="etWobble-' + id + '" x="-12%" y="-12%" width="124%" height="124%">' +
           '<feTurbulence class="et-boil" type="fractalNoise" baseFrequency="0.048" numOctaves="1" seed="2" result="w"/>' +
           '<feDisplacementMap in="SourceGraphic" in2="w" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>' +
-        "</filter>" +
+        "</filter>"
+      );
+    return (
+      "<defs>" +
+        filters +
         // Painterly magic festival tail gradient
         '<linearGradient id="etTail-' + id + '" gradientUnits="userSpaceOnUse" x1="425" y1="365" x2="20" y2="210">' +
           '<stop offset="0" stop-color="#FFE866" stop-opacity="0.92"/>' +
@@ -602,11 +613,12 @@
   }
 
   /* ---------- Painterly Festival Magic Wake & Crayon Streaks (exact Dilek Kaşifi buildTail!) ---------- */
-  function buildFestivalWake(id, rnd) {
+  function buildFestivalWake(id, rnd, lite) {
     var P0 = { x: 430, y: 392 }, P1 = { x: 320, y: 318 }, P2 = { x: 185, y: 268 }, P3 = { x: 18, y: 215 };
     var streaks = "";
     var cols = ["#FFFFFF", "#3FE0C4", "#FFE65A", "#FF8FB8", "#A68CFF", "#FF9A3C", "#9BEA6A"];
-    for (var i = 0; i < 30; i++) {
+    var streakCount = lite ? 14 : 30;
+    for (var i = 0; i < streakCount; i++) {
       var t = 0.06 + rnd() * 0.86;
       var p = bezier(P0, P1, P2, P3, t);
       var q = bezier(P0, P1, P2, P3, Math.min(1, t + 0.02));
@@ -622,7 +634,8 @@
         '" stroke-linecap="round" opacity="' + f(0.5 + rnd() * 0.45) + '"/>';
     }
     var sparks = "";
-    for (var k = 0; k < 10; k++) {
+    var sparkCount = lite ? 5 : 10;
+    for (var k = 0; k < sparkCount; k++) {
       var pt = bezier(P0, P1, P2, P3, 0.08 + rnd() * 0.84);
       sparks +=
         '<g class="et-twinkle" style="animation-delay:-' + f(rnd() * 2.4) + 's">' +
@@ -632,22 +645,28 @@
     return (
       '<g class="et-tail">' +
         // Glowing sun-aura behind the swinging paper lantern
-        '<circle class="et-lantern-glow" filter="url(#etGlow-' + id + ')" cx="432" cy="396" r="120" fill="url(#etLanternAura-' + id + ')"/>' +
+        '<circle class="et-lantern-glow"' + (lite ? "" : ' filter="url(#etGlow-' + id + ')"') + ' cx="432" cy="396" r="120" fill="url(#etLanternAura-' + id + ')"/>' +
         // Painterly sweeping festival magic stream
-        '<path filter="url(#etGlow-' + id + ')" fill="url(#etTail-' + id + ')" d="M442 362 C335 288 188 214 14 176 L0 318 C172 332 325 384 426 426 Z"/>' +
-        '<g filter="url(#etWobble-' + id + ')">' + streaks + "</g>" +
+        '<path' + (lite ? ' opacity="0.82"' : ' filter="url(#etGlow-' + id + ')"') + ' fill="url(#etTail-' + id + ')" d="M442 362 C335 288 188 214 14 176 L0 318 C172 332 325 384 426 426 Z"/>' +
+        '<g' + (lite ? "" : ' filter="url(#etWobble-' + id + ')"') + ">" + streaks + "</g>" +
         sparks +
       "</g>"
     );
   }
 
   /* ---------- Floating Magic Particles from Lantern, Trumpet & Ballerina Wand (CSS driven!) ---------- */
-  function buildParticles(rnd) {
-    var sources = [
-      { x: 428, y: 396, n: 18, dirX: -1 }, // Lantern trail
-      { x: 222, y: 530, n: 9, dirX: 0.45 }, // Princess trumpet notes
-      { x: 102, y: 572, n: 11, dirX: -0.65 } // Ballerina star wand
-    ];
+  function buildParticles(rnd, lite) {
+    var sources = lite
+      ? [
+        { x: 428, y: 396, n: 8, dirX: -1 },
+        { x: 222, y: 530, n: 4, dirX: 0.45 },
+        { x: 102, y: 572, n: 5, dirX: -0.65 }
+      ]
+      : [
+        { x: 428, y: 396, n: 18, dirX: -1 }, // Lantern trail
+        { x: 222, y: 530, n: 9, dirX: 0.45 }, // Princess trumpet notes
+        { x: 102, y: 572, n: 11, dirX: -0.65 } // Ballerina star wand
+      ];
     var out = "";
     sources.forEach(function (src) {
       out += '<g transform="translate(' + src.x + " " + src.y + ')">';
@@ -677,11 +696,12 @@
   }
 
   /* ---------- Drifting Risograph Misprint Stars + Festive Overhead Bunting ---------- */
-  function buildSkyAndBunting(id, rnd) {
+  function buildSkyAndBunting(id, rnd, lite) {
     var cols = ["#FF9EC4", "#FFCF3F", "#A68CFF", "#FF9A3C", "#3FE0C4", "#FF7FA8"];
     var out = "<g>";
     // Drifting spinning risograph offset-print stars (exact Dilek Kaşifi signature!)
-    for (var i = 0; i < 9; i++) {
+    var driftCount = lite ? 5 : 9;
+    for (var i = 0; i < driftCount; i++) {
       var y = 62 + rnd() * 255;
       var R = 12 + rnd() * 20;
       var col = cols[i % cols.length];
@@ -699,7 +719,8 @@
         "</g>";
     }
     // Twinkling 4-point white sparkles across sky
-    for (var k = 0; k < 16; k++) {
+    var twinkleCount = lite ? 7 : 16;
+    for (var k = 0; k < twinkleCount; k++) {
       out +=
         '<g class="et-twinkle" style="animation-delay:-' + f(rnd() * 2.6) + 's">' +
           sparkle(f(16 + rnd() * 508), f(36 + rnd() * 380), f(3.5 + rnd() * 5), "#FFFFFF") +
@@ -726,7 +747,7 @@
         '<circle cx="' + f(xm) + '" cy="' + f((sag0 + sag1) * 0.5 + 14) + '" r="2.6" fill="#FFFDF5" opacity="0.82"/>';
     }
     out +=
-      '<g class="et-bunting-sway" filter="url(#etWobble-' + id + ')">' +
+      '<g class="et-bunting-sway"' + (lite ? "" : ' filter="url(#etWobble-' + id + ')"') + ">" +
         '<path d="M-12 32 Q270 158 552 32" fill="none" stroke="' + C.ink + '" stroke-width="3.2" stroke-linecap="round"/>' +
         flags +
       "</g>";
@@ -775,8 +796,8 @@
   }
 
   /* ---------- Dynamic Waving Silk Ribbon Path Generator ---------- */
-  function waveRibbon(anchorX, anchorY, len, dirX, dirY, t, phase, amp, freq) {
-    var segs = 12;
+  function waveRibbon(anchorX, anchorY, len, dirX, dirY, t, phase, amp, freq, segCount) {
+    var segs = segCount || 12;
     var perpX = -dirY;
     var perpY = dirX;
     var d = "";
@@ -792,32 +813,38 @@
   }
 
   /* ---------- Full 9:16 Risograph Parade SVG Assembly ---------- */
-  function buildSvg(id, rnd) {
+  function buildSvg(id, rnd, lite) {
+    var figuresHtml =
+      buildBearAndRiders(id) +
+      buildPrincess(id) +
+      buildBallerina(id) +
+      buildAviator(id) +
+      buildCowgirl(id) +
+      buildGreenElf(id) +
+      buildPrinceLeader(id);
+    if (lite) {
+      // Strip heavy feTurbulence+feMorphology ink filters on iOS Safari for buttery 60fps
+      figuresHtml = figuresHtml
+        .replace(/ filter="url\(#etInkBack-[^"]+\)"/g, "")
+        .replace(/ filter="url\(#etInk-[^"]+\)"/g, "");
+    }
     return (
       '<svg class="et-svg" viewBox="0 0 540 960" preserveAspectRatio="xMidYMid meet" role="img" ' +
         'aria-label="Etkinlik: Dilek Kaşifi risograf tekniğiyle parlayan fenerli küçük kral, yeşil elf, ayı sırtında korsan ve denizci, tahta atlı kovboy, trompetli prenses, pilot çocuk ve balerin birlikte yürüyor">' +
-        buildDefs(id) +
-        buildSkyAndBunting(id, rnd) +
+        buildDefs(id, lite) +
+        buildSkyAndBunting(id, rnd, lite) +
         buildGround() +
-        buildFestivalWake(id, rnd) +
+        buildFestivalWake(id, rnd, lite) +
         // Real-time waving crayon-wobble silk ribbons from Lantern Pole & Princess Hat!
-        '<g filter="url(#etWobble-' + id + ')" fill="none" stroke-linecap="round">' +
+        '<g' + (lite ? "" : ' filter="url(#etWobble-' + id + ')"') + ' fill="none" stroke-linecap="round">' +
           '<path class="et-rib-lan-teal" stroke="' + C.ribbonTeal + '" stroke-width="8.5" opacity="0.92"/>' +
           '<path class="et-rib-lan-pink" stroke="' + C.ribbonPink + '" stroke-width="7" opacity="0.92"/>' +
           '<path class="et-rib-hat-pink" stroke="' + C.ribbonPink + '" stroke-width="6" opacity="0.92"/>' +
           '<path class="et-rib-hat-coral" stroke="' + C.ribbonCoral + '" stroke-width="5" opacity="0.9"/>' +
           '<path class="et-rib-hat-teal" stroke="' + C.ribbonTeal + '" stroke-width="5.2" opacity="0.86"/>' +
         "</g>" +
-        buildParticles(rnd) +
-        // Back row (midground depth)
-        buildBearAndRiders(id) +
-        buildPrincess(id) +
-        // Front row (foreground festival heroes)
-        buildBallerina(id) +
-        buildAviator(id) +
-        buildCowgirl(id) +
-        buildGreenElf(id) +
-        buildPrinceLeader(id) +
+        buildParticles(rnd, lite) +
+        figuresHtml +
       "</svg>"
     );
   }
@@ -829,16 +856,17 @@
     var id = ++instanceCount;
     var rnd = seeded(202644 + id * 31);
     var reduced = Boolean(global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var lite = detectIOS();
 
     var stage = document.createElement("div");
-    stage.className = "et-stage";
+    stage.className = "et-stage" + (lite ? " et-stage--ios" : "");
     stage.innerHTML =
-      buildSvg(id, rnd) +
+      buildSvg(id, rnd, lite) +
       '<div class="et-halftone" aria-hidden="true"></div>' +
-      '<div class="et-grain" aria-hidden="true"></div>';
+      (lite ? "" : '<div class="et-grain" aria-hidden="true"></div>');
     container.appendChild(stage);
 
-    var boilEls = Array.prototype.slice.call(stage.querySelectorAll(".et-boil"));
+    var boilEls = lite ? [] : Array.prototype.slice.call(stage.querySelectorAll(".et-boil"));
     var ribLanTeal = stage.querySelector(".et-rib-lan-teal");
     var ribLanPink = stage.querySelector(".et-rib-lan-pink");
     var ribHatPink = stage.querySelector(".et-rib-hat-pink");
@@ -852,24 +880,26 @@
     var paused = false;
     var speed = Math.max(0.4, Math.min(2.2, Number(opts.speed) || 1));
     var simTime = 0.8;
+    var ribbonAcc = 0;
     var lastTs = performance.now();
+    var ribSegs = lite ? 7 : 12;
 
     function paintRibbons(t) {
       var bob = Math.sin(t * Math.PI * 4) * -3.5;
       var lanTipX = 452;
       var lanTipY = 336 + bob;
-      if (ribLanTeal) ribLanTeal.setAttribute("d", waveRibbon(lanTipX, lanTipY, 275, -0.96, 0.22, t, 0.2, 17, 5.2));
-      if (ribLanPink) ribLanPink.setAttribute("d", waveRibbon(lanTipX - 3, lanTipY + 6, 232, -0.94, 0.34, t, 1.9, 20, 4.6));
+      if (ribLanTeal) ribLanTeal.setAttribute("d", waveRibbon(lanTipX, lanTipY, 275, -0.96, 0.22, t, 0.2, 17, 5.2, ribSegs));
+      if (ribLanPink) ribLanPink.setAttribute("d", waveRibbon(lanTipX - 3, lanTipY + 6, 232, -0.94, 0.34, t, 1.9, 20, 4.6, ribSegs));
 
       var hatTipX = 104;
       var hatTipY = 464 + Math.sin(t * Math.PI * 4 + 1.5) * -3.5;
-      if (ribHatPink) ribHatPink.setAttribute("d", waveRibbon(hatTipX, hatTipY, 130, -0.96, -0.22, t, 0.7, 13, 5.4));
-      if (ribHatCoral) ribHatCoral.setAttribute("d", waveRibbon(hatTipX, hatTipY + 4, 115, -0.98, 0.05, t, 2.2, 12, 6.0));
-      if (ribHatTeal) ribHatTeal.setAttribute("d", waveRibbon(hatTipX, hatTipY + 8, 104, -0.94, 0.22, t, 3.6, 11, 5.0));
+      if (ribHatPink) ribHatPink.setAttribute("d", waveRibbon(hatTipX, hatTipY, 130, -0.96, -0.22, t, 0.7, 13, 5.4, ribSegs));
+      if (ribHatCoral) ribHatCoral.setAttribute("d", waveRibbon(hatTipX, hatTipY + 4, 115, -0.98, 0.05, t, 2.2, 12, 6.0, ribSegs));
+      if (ribHatTeal) ribHatTeal.setAttribute("d", waveRibbon(hatTipX, hatTipY + 8, 104, -0.94, 0.22, t, 3.6, 11, 5.0, ribSegs));
     }
 
     function startBoil() {
-      if (boilTimer || reduced) return;
+      if (boilTimer || reduced || lite || !boilEls.length) return;
       boilTimer = setInterval(function () {
         seedIdx = (seedIdx + 1) % seeds.length;
         for (var i = 0; i < boilEls.length; i++) {
@@ -890,7 +920,15 @@
       lastTs = now;
       if (!paused) {
         simTime += dt * speed;
-        paintRibbons(simTime);
+        if (!lite) {
+          paintRibbons(simTime);
+        } else {
+          ribbonAcc += dt;
+          if (ribbonAcc >= 0.042) {
+            ribbonAcc = 0;
+            paintRibbons(simTime);
+          }
+        }
       }
       rafId = requestAnimationFrame(tick);
     }

@@ -205,6 +205,15 @@
   animation-play-state: paused !important;
 }
 
+/* iOS Safari fast-path: remove full-screen mix-blend-mode grain readback */
+.et-stage--ios .et-grain {
+  display: none;
+}
+
+.et-stage--ios .et-ground-scroll {
+  will-change: transform;
+}
+
 /* ---------- Keyframes ---------- */
 @keyframes etBob {
   0%, 100% { transform: translateY(0); }
