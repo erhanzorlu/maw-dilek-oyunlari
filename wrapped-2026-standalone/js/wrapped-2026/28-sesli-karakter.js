@@ -408,7 +408,7 @@
     var onEndedCb = typeof opts.onEnded === "function" ? opts.onEnded : null;
 
     var audioFile = String(opts.src || "").trim();
-    var src = /^(https?:|\/|\.\.)/.test(audioFile) ? audioFile : ("../assets/videos/" + audioFile);
+    var src = /^(https?:|\/|\.\.)/.test(audioFile) ? audioFile : ("../assets/videos/" + encodeURIComponent(audioFile));
 
     var charType = String(opts.character || "girl").toLowerCase();
     var charSvg = charType === "boy" ? buildBoySvg(id) : buildGirlSvg(id);

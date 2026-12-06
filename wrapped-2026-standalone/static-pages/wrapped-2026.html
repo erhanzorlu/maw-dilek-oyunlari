@@ -1293,7 +1293,7 @@
   </div>
 
   <!-- Volunteer dictionary + all 10 animation modules + 2027 Surprise Door -->
-  <script src="../js/wrapped-2026/volunteers-2026.js?v=15"></script>
+  <script src="../js/wrapped-2026/volunteers-2026.js?v=16"></script>
   <script src="../js/wrapped-2026/14-dilek-kasifi.js?v=2"></script>
   <script src="../js/wrapped-2026/15-super-yildiz.js?v=1"></script>
   <script src="../js/wrapped-2026/16-aracli-gonullu.js?v=1"></script>
@@ -1306,7 +1306,7 @@
   <script src="../js/wrapped-2026/23-site-oyun-ekibi.js?v=1"></script>
   <script src="../js/wrapped-2026/25-kapi-2027.js?v=5"></script>
   <script src="../js/wrapped-2026/26-erhan-satranc.js?v=1"></script>
-  <script src="../js/wrapped-2026/28-sesli-karakter.js?v=2"></script>
+  <script src="../js/wrapped-2026/28-sesli-karakter.js?v=3"></script>
 
   <script>
     (function (global) {
@@ -2349,7 +2349,7 @@
       }
 
       function mountVideoSlide(el, videoFile, helpers, soundBtn) {
-        var src = /^(https?:|\/|\.\.)/.test(videoFile) ? videoFile : ("../assets/videos/" + videoFile);
+        var src = /^(https?:|\/|\.\.)/.test(videoFile) ? videoFile : ("../assets/videos/" + encodeURIComponent(videoFile));
         el.innerHTML =
           '<div class="wp-video-slide">' +
             '<video class="wp-video-el" playsinline webkit-playsinline preload="auto"></video>' +
@@ -3019,6 +3019,7 @@
             tone: "dark",
             duration: 5000,
             titleOnly: "Arama Perisi",
+            quote: "Telefonun başında dilek ailesi arıyorum.",
             mount: function (el) { return AramaPerisi.mount(el, { theme: "night", speed: 1 }); }
           });
         }
