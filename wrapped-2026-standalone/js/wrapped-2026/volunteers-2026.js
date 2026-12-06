@@ -77,7 +77,8 @@
       hasToys: false,
       hasSiteGame: true,
       awardTitle: "Site Mimarı",
-      specialScene: "erhan-satranc"
+      specialScene: "erhan-satranc",
+      video: "ErhanZorlu.mp4"
     },
     "2004": {
       id: 2004,
