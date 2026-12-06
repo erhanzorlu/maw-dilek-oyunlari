@@ -108,7 +108,8 @@
       hasEducation: false,
       hasToys: false,
       hasSiteGame: false,
-      awardTitle: "Dilek Kaşifi"
+      awardTitle: "Dilek Kaşifi",
+      video: "BarisYilmaz.mp4"
     },
     "2006": {
       id: 2006,
@@ -125,6 +126,42 @@
       hasToys: false,
       hasSiteGame: true,
       awardTitle: "Eğitim ve Oyun Perisi"
+    },
+    "2007": {
+      id: 2007,
+      fullName: "Yasemin Tarhan",
+      taken: 67,
+      fulfilled: 9,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: false,
+      hasHospital: true,
+      hospitalLabel: "Hastane Ziyareti",
+      hasOffice: false,
+      hasEducation: true,
+      educationLabel: "Eğitim Koordinasyon",
+      hasToys: true,
+      hasSiteGame: false,
+      awardTitle: "Yıldızı Parlayanlar",
+      video: "YaseminTarhan.mp4"
+    },
+    "2008": {
+      id: 2008,
+      fullName: "Nazlı Şişmanoğlu",
+      taken: 28,
+      fulfilled: 5,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: true,
+      hasHospital: true,
+      hospitalLabel: "Hastane & Konuk Evi",
+      hasOffice: false,
+      hasEducation: true,
+      educationLabel: "Eğitim Koordinasyon",
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Yıldızı Parlayanlar",
+      video: "NazliSismanoglu.mp4"
     }
   };
 })(window);
