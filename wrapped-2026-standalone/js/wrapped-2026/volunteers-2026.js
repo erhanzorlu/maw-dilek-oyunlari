@@ -125,7 +125,8 @@
       educationLabel: "Eğitim Koordinasyon",
       hasToys: false,
       hasSiteGame: true,
-      awardTitle: "Eğitim ve Oyun Perisi"
+      awardTitle: "Eğitim ve Oyun Perisi",
+      video: "MelekSecilAka.mp4"
     },
     "2007": {
       id: 2007,
@@ -338,6 +339,53 @@
       hasSiteGame: false,
       awardTitle: "Dilek Kaşifi",
       video: "CansuAtay.mp4"
+    },
+    "2019": {
+      id: 2019,
+      fullName: "Ela Alpgiray",
+      taken: 22,
+      fulfilled: 0,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: true,
+      hasHospital: false,
+      hasOffice: false,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Dilek Kaşifi",
+      video: "ElaAlpgiray.mp4"
+    },
+    "2020": {
+      id: 2020,
+      fullName: "Delfin Özaker",
+      taken: 21,
+      fulfilled: 2,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: false,
+      hasHospital: false,
+      hasOffice: false,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Dilek Kaşifi"
+    },
+    "2021": {
+      id: 2021,
+      fullName: "Nilsu Aydın",
+      taken: 20,
+      fulfilled: 0,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: false,
+      hasHospital: false,
+      hasOffice: false,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Dilek Kaşifi",
+      video: "NilsuAydin.mp4"
     }
   };
 })(window);
