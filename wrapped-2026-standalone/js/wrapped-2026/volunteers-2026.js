@@ -290,6 +290,54 @@
       awardTitle: "Yıldızı Parlayanlar",
       video: "RozerinGumuş.mp3",
       voiceCharacter: "girl"
+    },
+    "2016": {
+      id: 2016,
+      fullName: "Atahan Davut Polat",
+      taken: 36,
+      fulfilled: 1,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: false,
+      hasHospital: false,
+      hasOffice: false,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Dilek Kaşifi",
+      video: "AtahanDavutPolat.mp4"
+    },
+    "2017": {
+      id: 2017,
+      fullName: "İremnur Şanlıtürk",
+      taken: 27,
+      fulfilled: 1,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: false,
+      hasHospital: false,
+      hasOffice: false,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Dilek Kaşifi",
+      video: "İremnurSanliturk.mp4"
+    },
+    "2018": {
+      id: 2018,
+      fullName: "Cansu Atay",
+      taken: 24,
+      fulfilled: 0,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: true,
+      hasHospital: false,
+      hasOffice: false,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Dilek Kaşifi",
+      video: "CansuAtay.mp4"
     }
   };
 })(window);
