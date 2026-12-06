@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../css/wrapped-2026/19-site-oyun-ekibi.css?v=1" />
   <link rel="stylesheet" href="../css/wrapped-2026/21-kapi-2027.css?v=3" />
   <link rel="stylesheet" href="../css/wrapped-2026/22-erhan-satranc.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/24-sesli-karakter.css?v=1" />
 
   <style>
     *,
@@ -264,9 +265,9 @@
       margin: 0;
       font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
       font-weight: 800;
-      font-size: clamp(1.12rem, 0.85rem + 1.4vw, 1.42rem);
+      font-size: clamp(1.22rem, 0.92rem + 1.55vw, 1.52rem);
       line-height: 1.12;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
       text-wrap: balance;
     }
 
@@ -281,21 +282,21 @@
 
     .wp-stat-quote {
       margin: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-weight: 600;
-      font-size: clamp(0.84rem, 0.72rem + 0.65vw, 0.96rem);
-      line-height: 1.42;
-      letter-spacing: -0.01em;
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.92rem, 0.78rem + 0.78vw, 1.06rem);
+      line-height: 1.28;
+      letter-spacing: -0.02em;
       text-wrap: pretty;
-      max-width: 36ch;
+      max-width: 34ch;
     }
 
     .wp-phone[data-tone="dark"] .wp-stat-quote {
-      color: rgba(255, 250, 236, 0.95);
+      color: #fffaf0;
     }
 
     .wp-phone[data-tone="light"] .wp-stat-quote {
-      color: rgba(42, 31, 92, 0.88);
+      color: #2a1f5c;
     }
 
     /* ---------- Pre-Animation Story Intro Text Slides ---------- */
@@ -309,75 +310,14 @@
       padding: 84px 28px;
       text-align: center;
       overflow: hidden;
-      background: linear-gradient(180deg, #051133 0%, #0a1f56 54%, #050f2c 100%);
-    }
-
-    .wp-text-slide--car {
       background:
-        radial-gradient(ellipse 84% 62% at 50% 42%, rgba(16, 62, 148, 0.65) 0%, transparent 68%),
-        linear-gradient(180deg, #051133 0%, #091d52 54%, #040d28 100%);
+        radial-gradient(ellipse 84% 66% at 58% 44%, #0c3178 0%, #051842 54%, #020a20 100%);
     }
 
-    .wp-text-slide--office {
-      background:
-        radial-gradient(ellipse 86% 62% at 50% 42%, #fff9e3 0%, #ffe8ad 58%, #f8cb82 100%);
-    }
-
-    .wp-text-slide--hospital {
-      background:
-        radial-gradient(ellipse 86% 62% at 50% 42%, #f4fdf9 0%, #d8f5ec 58%, #b9e6dc 100%);
-    }
-
-    .wp-text-slide--toys {
-      background:
-        radial-gradient(ellipse 86% 62% at 50% 42%, #fbf4e4 0%, #f5e2bc 58%, #ecc992 100%);
-    }
-
-    .wp-text-slide--light .wp-mesh-orb {
-      mix-blend-mode: normal;
-      opacity: 0.45;
-    }
-
-    .wp-text-slide--office .wp-mesh-orb--1 {
-      background: radial-gradient(circle, #ffba3b 0%, rgba(255, 186, 59, 0) 72%);
-    }
-
-    .wp-text-slide--office .wp-mesh-orb--2 {
-      background: radial-gradient(circle, #5cdcc6 0%, rgba(92, 220, 198, 0) 72%);
-    }
-
-    .wp-text-slide--office .wp-mesh-orb--3 {
-      background: radial-gradient(circle, #ff9966 0%, rgba(255, 153, 102, 0) 72%);
-    }
-
-    .wp-text-slide--hospital .wp-mesh-orb--1 {
-      background: radial-gradient(circle, #79d4f7 0%, rgba(121, 212, 247, 0) 72%);
-    }
-
-    .wp-text-slide--hospital .wp-mesh-orb--2 {
-      background: radial-gradient(circle, #ffe27a 0%, rgba(255, 226, 122, 0) 72%);
-    }
-
-    .wp-text-slide--hospital .wp-mesh-orb--3 {
-      background: radial-gradient(circle, #6ee0c0 0%, rgba(110, 224, 192, 0) 72%);
-    }
-
-    .wp-text-slide--toys .wp-mesh-orb--1 {
-      background: radial-gradient(circle, #ffd15c 0%, rgba(255, 209, 92, 0) 72%);
-    }
-
-    .wp-text-slide--toys .wp-mesh-orb--2 {
-      background: radial-gradient(circle, #f07b6e 0%, rgba(240, 123, 110, 0) 72%);
-    }
-
-    .wp-text-slide--toys .wp-mesh-orb--3 {
-      background: radial-gradient(circle, #77d4bc 0%, rgba(119, 212, 188, 0) 72%);
-    }
-
-    .wp-text-slide--light .wp-halftone {
-      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.56) 1.15px, transparent 1.75px);
-      background-size: 9px 9px;
-      opacity: 0.45;
+    .wp-text-slide .wp-halftone {
+      background-image: radial-gradient(circle, rgba(168, 224, 255, 0.14) 1px, transparent 1.6px);
+      background-size: 11px 11px;
+      opacity: 0.4;
     }
 
     .wp-text-slide .wp-canvas {
@@ -402,18 +342,6 @@
       animation: wpPop 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .wp-text-slide--office .wp-text-spark {
-      color: #c96a1b;
-    }
-
-    .wp-text-slide--hospital .wp-text-spark {
-      color: #24786b;
-    }
-
-    .wp-text-slide--toys .wp-text-spark {
-      color: #b5452e;
-    }
-
     .wp-text-hero {
       margin: 0;
       font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
@@ -425,21 +353,6 @@
       color: #fffaf0;
       text-shadow: 0 6px 28px rgba(2, 8, 28, 0.65);
       animation: wpSlideUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
-    }
-
-    .wp-text-slide--office .wp-text-hero {
-      color: #2a1f5c;
-      text-shadow: 0 2px 0 rgba(255, 249, 224, 0.85);
-    }
-
-    .wp-text-slide--hospital .wp-text-hero {
-      color: #21384a;
-      text-shadow: 0 2px 0 rgba(244, 253, 249, 0.88);
-    }
-
-    .wp-text-slide--toys .wp-text-hero {
-      color: #4a2818;
-      text-shadow: 0 2px 0 rgba(251, 244, 228, 0.85);
     }
 
     /* ---------- Dedicated Spotify-Wrapped Number Slides (Lava Lamp Editions!) ---------- */
@@ -1366,7 +1279,7 @@
   </div>
 
   <!-- Volunteer dictionary + all 10 animation modules + 2027 Surprise Door -->
-  <script src="../js/wrapped-2026/volunteers-2026.js?v=13"></script>
+  <script src="../js/wrapped-2026/volunteers-2026.js?v=14"></script>
   <script src="../js/wrapped-2026/14-dilek-kasifi.js?v=2"></script>
   <script src="../js/wrapped-2026/15-super-yildiz.js?v=1"></script>
   <script src="../js/wrapped-2026/16-aracli-gonullu.js?v=1"></script>
@@ -1379,6 +1292,7 @@
   <script src="../js/wrapped-2026/23-site-oyun-ekibi.js?v=1"></script>
   <script src="../js/wrapped-2026/25-kapi-2027.js?v=5"></script>
   <script src="../js/wrapped-2026/26-erhan-satranc.js?v=1"></script>
+  <script src="../js/wrapped-2026/28-sesli-karakter.js?v=1"></script>
 
   <script>
     (function (global) {
@@ -1414,6 +1328,7 @@
           hasSiteGame: Boolean(raw.hasSiteGame),
           awardTitle: String(raw.awardTitle || "").trim(),
           video: String(raw.video || "").trim(),
+          voiceCharacter: String(raw.voiceCharacter || "").trim(),
           specialScene: String(raw.specialScene || "").trim()
         };
       }
@@ -2098,272 +2013,24 @@
         };
       }
 
-      function mountStoryBurst(canvas, variant) {
-        var ctx = canvas.getContext("2d");
-        var dpr = Math.min(global.devicePixelRatio || 1, isIOS ? 1.5 : 2);
-        var w = 420, h = 746;
-        var isDark = variant === "car";
-        var reduced = !!(global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches);
-
-        function resize() {
-          var r = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : null;
-          w = Math.max(240, (r && r.width) || 420);
-          h = Math.max(400, (r && r.height) || 746);
-          canvas.width = Math.round(w * dpr);
-          canvas.height = Math.round(h * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        resize();
-
-        var PALETTES = {
-          car: ["#FFE055", "#FFAD33", "#FF6B8E", "#44DEC4", "#68C8FF", "#FFF6C4"],
-          office: ["#E84855", "#FF7A2F", "#2A9D8F", "#FF5D8F", "#6B4CE6", "#F4A216"],
-          hospital: ["#FF5C8A", "#2A9D8F", "#FF9A3C", "#5B6CE8", "#E63960", "#F2A818"],
-          toys: ["#E03B36", "#FF7F50", "#2EA89A", "#E64980", "#7B5CE0", "#E89C1C"]
-        };
-        var palette = PALETTES[variant] || PALETTES.car;
-        var kinds = ["star5", "heart", "star5", "heart", "spark"];
-
-        // Subtle background twinkling stars (dark sky) or soft floating light dots (light sky)
-        var bgStars = [];
-        var bgCount = isDark ? (isIOS ? 32 : 52) : (isIOS ? 14 : 24);
-        for (var i = 0; i < bgCount; i++) {
-          bgStars.push({
-            x: Math.random(),
-            y: Math.random(),
-            r: 0.9 + Math.random() * 2.0,
-            gold: Math.random() > 0.35,
-            ph: Math.random() * Math.PI * 2,
-            sp: 1.2 + Math.random() * 2.0
-          });
-        }
-
-        var parts = [];
-        var density = isIOS ? 0.65 : 1;
-
-        function addBurst(cxRatio, cyRatio, baseCount, minSpd, maxSpd, minAng, maxAng, grav) {
-          var count = Math.max(6, Math.round(baseCount * density));
-          var ox = cxRatio * w;
-          var oy = cyRatio * h;
-          for (var i = 0; i < count; i++) {
-            var kind = kinds[(i + Math.floor(Math.random() * 2)) % kinds.length];
-            var col = palette[(i + Math.floor(Math.random() * palette.length)) % palette.length];
-            var ang = minAng + Math.random() * (maxAng - minAng);
-            var spd = minSpd + Math.random() * (maxSpd - minSpd);
-            var size = kind === "spark"
-              ? (3.2 + Math.random() * 3.0)
-              : (7.5 + Math.random() * 7.2);
-            parts.push({
-              kind: kind,
-              col: col,
-              x: ox + (Math.random() - 0.5) * 18,
-              y: oy + (Math.random() - 0.5) * 18,
-              vx: Math.cos(ang) * spd,
-              vy: Math.sin(ang) * spd,
-              grav: grav != null ? grav : 195,
-              drag: 0.978,
-              size: size,
-              rot: Math.random() * Math.PI * 2,
-              vrot: (Math.random() - 0.5) * 5.2,
-              age: 0,
-              life: 1.55 + Math.random() * 0.95
-            });
-          }
-        }
-
-        function spawnAmbientRise() {
-          var kind = Math.random() > 0.48 ? "heart" : "star5";
-          var col = palette[Math.floor(Math.random() * palette.length)];
-          parts.push({
-            kind: kind,
-            col: col,
-            x: (0.08 + Math.random() * 0.84) * w,
-            y: h + 18,
-            vx: (Math.random() - 0.5) * 32,
-            vy: -(95 + Math.random() * 85),
-            grav: -12,
-            drag: 0.996,
-            size: 6.5 + Math.random() * 6.0,
-            rot: (Math.random() - 0.5) * 0.6,
-            vrot: (Math.random() - 0.5) * 2.2,
-            age: 0,
-            life: 2.2 + Math.random() * 0.9
-          });
-        }
-
-        function drawParticle(p, alpha, scaleMult) {
-          if (alpha <= 0.01) return;
-          var s = p.size * scaleMult;
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.col;
-
-          if (p.kind === "heart") {
-            ctx.beginPath();
-            ctx.moveTo(0, -s * 0.25);
-            ctx.bezierCurveTo(-s * 0.55, -s * 0.88, -s * 1.15, -s * 0.05, 0, s * 0.82);
-            ctx.bezierCurveTo(s * 1.15, -s * 0.05, s * 0.55, -s * 0.88, 0, -s * 0.25);
-            ctx.closePath();
-            ctx.fill();
-            ctx.fillStyle = "rgba(255, 255, 255, 0.42)";
-            ctx.beginPath();
-            ctx.arc(-s * 0.34, -s * 0.22, s * 0.17, 0, Math.PI * 2);
-            ctx.fill();
-          } else if (p.kind === "star5") {
-            ctx.beginPath();
-            for (var k = 0; k < 10; k++) {
-              var a = -Math.PI / 2 + (k * Math.PI) / 5;
-              var rad = k % 2 === 0 ? s : s * 0.46;
-              if (k === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
-              else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
-            }
-            ctx.closePath();
-            ctx.fill();
-          } else {
-            ctx.beginPath();
-            ctx.moveTo(0, -s * 1.2);
-            ctx.quadraticCurveTo(s * 0.22, -s * 0.22, s * 1.2, 0);
-            ctx.quadraticCurveTo(s * 0.22, s * 0.22, 0, s * 1.2);
-            ctx.quadraticCurveTo(-s * 0.22, s * 0.22, -s * 1.2, 0);
-            ctx.quadraticCurveTo(-s * 0.22, -s * 0.22, 0, -s * 1.2);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-
-        if (reduced) {
-          addBurst(0.20, 0.24, 10, 40, 110, 0, Math.PI * 2, 0);
-          addBurst(0.80, 0.24, 10, 40, 110, 0, Math.PI * 2, 0);
-          addBurst(0.50, 0.78, 10, 40, 110, 0, Math.PI * 2, 0);
-          for (var ri = 0; ri < parts.length; ri++) {
-            parts[ri].x += parts[ri].vx * 0.55;
-            parts[ri].y += parts[ri].vy * 0.55;
-          }
-        }
-
-        var wave1Done = reduced;
-        var wave2Done = reduced;
-        var wave3Done = reduced;
-        var riseAcc = 0;
-        var raf = null, paused = false, destroyed = false, t = 0, last = performance.now();
-
-        function draw(now) {
-          if (destroyed) return;
-          var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
-          last = now;
-
-          if (!paused && !reduced) {
-            t += dt;
-            if (!wave1Done && t >= 0.05) {
-              wave1Done = true;
-              addBurst(0.50, 0.48, 28, 120, 310, 0, Math.PI * 2, 185);
-              addBurst(0.16, 0.80, 14, 200, 360, -Math.PI * 0.62, -Math.PI * 0.16, 220);
-              addBurst(0.84, 0.80, 14, 200, 360, -Math.PI * 0.84, -Math.PI * 0.38, 220);
-            }
-            if (!wave2Done && t >= 1.05) {
-              wave2Done = true;
-              addBurst(0.22, 0.24, 18, 95, 240, 0, Math.PI * 2, 175);
-              addBurst(0.78, 0.26, 18, 95, 240, 0, Math.PI * 2, 175);
-            }
-            if (!wave3Done && t >= 2.15) {
-              wave3Done = true;
-              addBurst(0.50, 0.28, 20, 100, 260, 0, Math.PI * 2, 170);
-            }
-
-            riseAcc += dt;
-            var riseInterval = isIOS ? 0.34 : 0.22;
-            while (riseAcc >= riseInterval) {
-              riseAcc -= riseInterval;
-              if (parts.length < (isIOS ? 54 : 96)) {
-                spawnAmbientRise();
-              }
-            }
-          }
-
-          ctx.clearRect(0, 0, w, h);
-
-          for (var i = 0; i < bgStars.length; i++) {
-            var s = bgStars[i];
-            ctx.globalAlpha = (isDark ? 0.24 : 0.32) + 0.56 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph));
-            ctx.fillStyle = isDark ? (s.gold ? "#FFE066" : "#D6ECFF") : "#FFFFFF";
-            ctx.beginPath();
-            ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.globalAlpha = 1;
-
-          for (var j = parts.length - 1; j >= 0; j--) {
-            var p = parts[j];
-            if (!paused && !reduced) {
-              p.age += dt;
-              var damp = Math.pow(p.drag, dt * 60);
-              p.vx *= damp;
-              p.vy = p.vy * damp + p.grav * dt;
-              p.x += p.vx * dt;
-              p.y += p.vy * dt;
-              p.rot += p.vrot * dt;
-            }
-            if (p.age >= p.life || p.y > h + 50 || p.y < -60) {
-              parts.splice(j, 1);
-              continue;
-            }
-            var prog = p.age / p.life;
-            var alpha = prog < 0.12 ? (prog / 0.12) : (prog > 0.68 ? Math.max(0, (1 - prog) / 0.32) : 1);
-            var popScale = prog < 0.16 ? (0.45 + (prog / 0.16) * 0.65) : 1;
-            drawParticle(p, alpha, popScale);
-          }
-
-          if (!reduced) {
-            raf = global.requestAnimationFrame(draw);
-          }
-        }
-
-        global.addEventListener("resize", resize);
-        raf = global.requestAnimationFrame(draw);
-        return {
-          pause: function () { paused = true; },
-          play: function () {
-            if (!paused) return;
-            paused = false;
-            last = performance.now();
-            if (reduced) raf = global.requestAnimationFrame(draw);
-          },
-          destroy: function () {
-            destroyed = true;
-            if (raf !== null) global.cancelAnimationFrame(raf);
-            global.removeEventListener("resize", resize);
-          }
-        };
-      }
-
       function makeStoryIntroSlide(slug, text, variant, opts) {
         var cfg = opts || {};
-        var isLight = variant !== "car";
-        var tone = isLight ? "light" : "dark";
-        var slideCls = "wp-text-slide wp-text-slide--" + variant + (isLight ? " wp-text-slide--light" : "");
 
         return {
           slug: slug,
-          tone: tone,
+          tone: "dark",
           duration: cfg.duration || 3900,
           mount: function (el) {
             el.innerHTML =
-              '<div class="' + slideCls + '">' +
-                '<div class="wp-mesh-layer" aria-hidden="true">' +
-                  '<div class="wp-mesh-orb wp-mesh-orb--1"></div>' +
-                  '<div class="wp-mesh-orb wp-mesh-orb--2"></div>' +
-                  '<div class="wp-mesh-orb wp-mesh-orb--3"></div>' +
-                "</div>" +
-                '<div class="wp-halftone" aria-hidden="true"></div>' +
+              '<div class="wp-text-slide wp-text-slide--' + variant + '">' +
                 '<canvas class="wp-canvas" aria-hidden="true"></canvas>' +
+                '<div class="wp-halftone" aria-hidden="true"></div>' +
                 '<div class="wp-text-content">' +
                   '<span class="wp-text-spark" aria-hidden="true">✦</span>' +
                   '<h1 class="wp-text-hero">' + escapeXml(text) + "</h1>" +
                 "</div>" +
               "</div>";
-            return mountStoryBurst(el.querySelector("canvas"), variant);
+            return mountQuietStars(el.querySelector("canvas"));
           }
         };
       }
@@ -2446,16 +2113,7 @@
         if (upper === "YILDIZI PARLAYANLAR") {
           return { kicker: "Bu yılın", hero: "Yıldızı Parlayanı", tail: "sen oldun" };
         }
-        if (upper === "DİLEK KAŞİFİ") {
-          return { kicker: "Bu yılın", hero: "Dilek Kaşifi", tail: "sen oldun" };
-        }
-        if (upper === "DİLEK PERİSİ") {
-          return { kicker: "Bu yılın", hero: "Dilek Perisi", tail: "sen oldun" };
-        }
-        if (upper === "SİTE MİMARI") {
-          return { kicker: "Bu yılın", hero: "Site Mimarı", tail: "sen oldun" };
-        }
-        return { kicker: "", hero: title, tail: "oldun" };
+        return { kicker: "Bu yılın", hero: title, tail: "sen oldun" };
       }
 
       function mountAwardCelebration(canvas) {
@@ -3353,12 +3011,18 @@
         if (v.hasEvent) {
           doneCats.push("etkinlik");
           summaryTags.push("Etkinlik");
+          slides.push(makeStoryIntroSlide(
+            "etkinlik-giris",
+            "Durgunluğa hiç gelemedin. Stantlardan çocuk etkinliklerine kadar her etkinlikte enerjinle ortamı canlandırdın.",
+            "event",
+            { duration: 4500 }
+          ));
           slides.push({
             slug: "etkinlik",
             tone: "light",
-            duration: 6000,
+            duration: 6200,
             titleOnly: "Etkinlik",
-            quote: "Bakın burası dilekte çıkar, mutlaka not alın.",
+            quote: "Hadi be abla, kalk kız. Oynayalım azcık.",
             mount: function (el) { return EtkinlikAnimasyon.mount(el, { speed: 1 }); }
           });
         }
@@ -3521,13 +3185,24 @@
           });
         }
 
-        // 5c) Award Reveal & Personal Video (video is always second-to-last: before Vinyl if present, otherwise before Award)
+        // 5c) Award Reveal & Personal Video / Audio Story (always second-to-last: before Vinyl if present, otherwise before Award)
+        var isAudioMedia = /\.(mp3|m4a|wav|ogg)(\?|$)/i.test(v.video);
         var videoSlideObj = hasVideoSlide
           ? {
             slug: "video",
             tone: "dark",
             duration: 0,
             mount: function (el, helpers) {
+              if (isAudioMedia && global.SesliKarakterAnimasyon) {
+                return global.SesliKarakterAnimasyon.mount(el, {
+                  src: v.video,
+                  character: v.voiceCharacter || "girl",
+                  soundBtn: soundBtn,
+                  onEnded: function () {
+                    if (helpers && typeof helpers.next === "function") helpers.next();
+                  }
+                });
+              }
               return mountVideoSlide(el, v.video, helpers, soundBtn);
             }
           }

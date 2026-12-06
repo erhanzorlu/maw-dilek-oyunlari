@@ -162,6 +162,25 @@
       hasSiteGame: false,
       awardTitle: "Yıldızı Parlayanlar",
       video: "NazliSismanoglu.mp4"
+    },
+    "2009": {
+      id: 2009,
+      fullName: "Ecre Sena Arıcan",
+      taken: 13,
+      fulfilled: 6,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: true,
+      hasHospital: false,
+      hasOffice: true,
+      officeLabel: "Ofis Destek",
+      hasEducation: true,
+      educationLabel: "Eğitim Koordinasyon",
+      hasToys: true,
+      hasSiteGame: false,
+      awardTitle: "Yıldızı Parlayanlar",
+      video: "EcreSenaArican.mp3",
+      voiceCharacter: "girl"
     }
   };
 })(window);

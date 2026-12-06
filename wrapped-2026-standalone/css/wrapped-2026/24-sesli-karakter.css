@@ -1,0 +1,145 @@
+/* ==========================================================================
+   @module 24-sesli-karakter.css
+   @owns   Make-A-Wish Wrapped 2026 — Sesli Mesaj & Konuşan Karakter Sahnesi
+           (Dilek Kaşifi / masal risograf tasarım dilinde, iOS 60fps uyumlu,
+            sıfır SVG filtreli konuşan çocuk karakteri + ses dalgası + kalp/yıldızlar)
+   ========================================================================== */
+
+.sk-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 84% 58% at 50% 38%, rgba(56, 128, 240, 0.42) 0%, transparent 66%),
+    radial-gradient(ellipse 74% 48% at 50% 76%, rgba(255, 196, 84, 0.22) 0%, transparent 64%),
+    linear-gradient(180deg, #07153c 0%, #102764 52%, #061130 100%);
+}
+
+.sk-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sk-halftone {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 245, 200, 0.22) 1px, transparent 1.65px);
+  background-size: 10px 10px;
+  opacity: 0.36;
+}
+
+.sk-svg {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Eye blinking (compositor-friendly transform) */
+.sk-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: skBlink 4.2s ease-in-out infinite;
+}
+
+.sk-star-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: skBlink 3.6s ease-in-out -1.4s infinite;
+}
+
+/* Sound equalizer pill at bottom */
+.sk-hud {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 26px);
+  z-index: 16;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.sk-eq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(6, 17, 46, 0.72);
+  border: 1px solid rgba(255, 224, 118, 0.3);
+  box-shadow: 0 10px 26px rgba(2, 6, 20, 0.45);
+}
+
+.sk-eq-bar {
+  width: 4px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe566 0%, #ff7ea8 100%);
+  transform-origin: center bottom;
+  transform: scaleY(0.24);
+  will-change: transform;
+}
+
+.sk-eq-bar:nth-child(2n) {
+  background: linear-gradient(180deg, #6ef2d6 0%, #ffe566 100%);
+}
+
+.sk-unmute-btn {
+  pointer-events: auto;
+  appearance: none;
+  border: 1px solid #fff3b0;
+  border-radius: 999px;
+  padding: 11px 22px;
+  background: linear-gradient(135deg, #ffe055 0%, #f5b922 100%);
+  color: #161432;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 12px 30px rgba(245, 185, 34, 0.38);
+  transition: transform 0.15s ease, opacity 0.22s ease;
+}
+
+.sk-unmute-btn:active {
+  transform: scale(0.95);
+}
+
+.sk-unmute-btn.is-hidden {
+  display: none;
+}
+
+.sk-stage.is-paused *,
+.sk-stage.is-paused *::before,
+.sk-stage.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes skBlink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94.5% { transform: scaleY(0.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-eyes,
+  .sk-star-eyes {
+    animation: none !important;
+  }
+}
