@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -9,10 +10,16 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
 
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
     :root {
       --bg-deep: #061334;
@@ -24,7 +31,8 @@
       --coral: #ff7373;
     }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       width: 100%;
       height: 100%;
@@ -199,11 +207,42 @@
       pointer-events: none;
       transition: border-color 0.22s ease;
     }
-    .scan-reticle.is-locked .scan-corner { border-color: var(--emerald); }
-    .scan-corner--tl { top: 10px; left: 10px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 8px; }
-    .scan-corner--tr { top: 10px; right: 10px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 8px; }
-    .scan-corner--bl { bottom: 10px; left: 10px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 8px; }
-    .scan-corner--br { bottom: 10px; right: 10px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 8px; }
+
+    .scan-reticle.is-locked .scan-corner {
+      border-color: var(--emerald);
+    }
+
+    .scan-corner--tl {
+      top: 10px;
+      left: 10px;
+      border-top-width: 3px;
+      border-left-width: 3px;
+      border-top-left-radius: 8px;
+    }
+
+    .scan-corner--tr {
+      top: 10px;
+      right: 10px;
+      border-top-width: 3px;
+      border-right-width: 3px;
+      border-top-right-radius: 8px;
+    }
+
+    .scan-corner--bl {
+      bottom: 10px;
+      left: 10px;
+      border-bottom-width: 3px;
+      border-left-width: 3px;
+      border-bottom-left-radius: 8px;
+    }
+
+    .scan-corner--br {
+      bottom: 10px;
+      right: 10px;
+      border-bottom-width: 3px;
+      border-right-width: 3px;
+      border-bottom-right-radius: 8px;
+    }
 
     /* Idle decorative mini waveform inside box before camera starts */
     .scan-idle-wave {
@@ -249,8 +288,15 @@
     }
 
     @keyframes scanSweep {
-      0%, 100% { top: 20%; }
-      50%      { top: 78%; }
+
+      0%,
+      100% {
+        top: 20%;
+      }
+
+      50% {
+        top: 78%;
+      }
     }
 
     /* Live short status pill right under reticle */
@@ -314,8 +360,14 @@
       transition: transform 0.15s ease, filter 0.15s ease, opacity 0.2s ease;
     }
 
-    .scan-btn-primary:active { transform: scale(0.97); }
-    .scan-btn-primary:disabled { opacity: 0.6; cursor: default; }
+    .scan-btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .scan-btn-primary:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
 
     .scan-btn-primary.is-stop {
       background: rgba(255, 255, 255, 0.14);
@@ -339,7 +391,9 @@
       transition: color 0.15s ease;
     }
 
-    .scan-photo-link:hover { color: var(--gold); }
+    .scan-photo-link:hover {
+      color: var(--gold);
+    }
 
     .scan-photo-link input {
       position: absolute;
@@ -401,6 +455,7 @@
     }
   </style>
 </head>
+
 <body>
   <main class="scan-shell" id="scanShell">
     <video class="scan-video" id="scanVideo" muted playsinline></video>
@@ -409,7 +464,7 @@
     <header class="scan-head">
       <div class="scan-star" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.3l7.1-.7z"/>
+          <path d="M12 2l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.3l7.1-.7z" />
         </svg>
       </div>
       <h1 class="scan-title">Dernek Ritmini Okut</h1>
@@ -441,9 +496,10 @@
 
     <footer class="scan-foot">
       <button type="button" class="scan-btn-primary" id="scanCamBtn">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-          <circle cx="12" cy="13" r="4"/>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+          <circle cx="12" cy="13" r="4" />
         </svg>
         <span id="scanCamBtnLabel">Kamerayı Aç</span>
       </button>
@@ -462,7 +518,7 @@
   </main>
 
   <!-- Volunteer dictionary + proven optical codec & computer-vision scanner (untouched) -->
-  <script src="../js/wrapped-2026/volunteers-2026.js?v=5"></script>
+  <script src="../js/wrapped-2026/volunteers-2026.js?v=6"></script>
   <script src="../js/wrapped-2026/10-rhythm-codec.js?v=1"></script>
   <script src="../js/wrapped-2026/12-rhythm-scanner.js?v=1"></script>
   <script>
@@ -472,15 +528,15 @@
       // Personal Wrapped destination page
       var DEFAULT_WRAPPED_PAGE = "./wrapped-2026.html";
 
-      var shellEl      = document.getElementById("scanShell");
-      var videoEl      = document.getElementById("scanVideo");
-      var reticleEl    = document.getElementById("scanReticle");
-      var statusEl     = document.getElementById("scanStatus");
-      var camBtn       = document.getElementById("scanCamBtn");
-      var camBtnLabel  = document.getElementById("scanCamBtnLabel");
-      var photoInput   = document.getElementById("scanPhotoInput");
-      var successEl    = document.getElementById("scanSuccess");
-      var successName  = document.getElementById("scanSuccessName");
+      var shellEl = document.getElementById("scanShell");
+      var videoEl = document.getElementById("scanVideo");
+      var reticleEl = document.getElementById("scanReticle");
+      var statusEl = document.getElementById("scanStatus");
+      var camBtn = document.getElementById("scanCamBtn");
+      var camBtnLabel = document.getElementById("scanCamBtnLabel");
+      var photoInput = document.getElementById("scanPhotoInput");
+      var successEl = document.getElementById("scanSuccess");
+      var successName = document.getElementById("scanSuccessName");
 
       var isLive = false;
       var isNavigating = false;
@@ -518,7 +574,7 @@
               }
             }
           }
-        } catch (_) {}
+        } catch (_) { }
         return null;
       }
 
@@ -547,7 +603,7 @@
         isNavigating = true;
 
         if (navigator.vibrate) {
-          try { navigator.vibrate(55); } catch (_) {}
+          try { navigator.vibrate(55); } catch (_) { }
         }
 
         stopCamera();
@@ -656,4 +712,5 @@
     })(window);
   </script>
 </body>
+
 </html>

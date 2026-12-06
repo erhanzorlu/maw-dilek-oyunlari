@@ -581,6 +581,124 @@
       transform: scale(0.96);
     }
 
+    /* ---------- Award Reveal & Video Slides ---------- */
+    .wp-award-slide {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 26px;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(180deg, #061336 0%, #0d235c 52%, #050f2b 100%);
+    }
+
+    .wp-award-content {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-width: 340px;
+    }
+
+    .wp-award-kicker {
+      margin: 0;
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: clamp(22px, 5.8vw, 28px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #fff9e8;
+      opacity: 0.9;
+      animation: wpSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .wp-award-hero {
+      margin: 0;
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(34px, 9.6vw, 48px);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: #FFE055;
+      text-shadow:
+        0 10px 34px rgba(255, 214, 68, 0.42),
+        0 4px 16px rgba(3, 10, 32, 0.72);
+      animation: wpPop 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+    }
+
+    .wp-award-tail {
+      margin: 0;
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(24px, 6.4vw, 32px);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: #fffaf0;
+      animation: wpSlideUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+    }
+
+    .wp-video-slide {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #040712;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .wp-video-el {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #040712;
+    }
+
+    .wp-video-el.is-landscape {
+      object-fit: contain;
+    }
+
+    .wp-sound-btn {
+      position: absolute;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+      right: 16px;
+      z-index: 20;
+      appearance: none;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(8, 16, 40, 0.78);
+      border: 1px solid rgba(255, 224, 118, 0.42);
+      color: #fff8e2;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      backdrop-filter: blur(10px);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .wp-sound-btn:active {
+      transform: scale(0.94);
+    }
+
+    .wp-sound-btn.is-hidden {
+      display: none;
+    }
+
+    .wp-sound-btn.is-muted {
+      background: rgba(255, 224, 85, 0.94);
+      color: #161432;
+      border-color: #fff3b0;
+    }
+
     /* ---------- Final Slide: Personalized Vinyl Record Playlist ---------- */
     .wp-final-slide {
       position: relative;
@@ -590,8 +708,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      padding: calc(env(safe-area-inset-top, 0px) + 56px) 16px calc(env(safe-area-inset-bottom, 0px) + 20px);
+      gap: 12px;
+      padding: calc(env(safe-area-inset-top, 0px) + 52px) 12px calc(env(safe-area-inset-bottom, 0px) + 16px);
       overflow: hidden;
       background: #111216;
     }
@@ -643,7 +761,7 @@
     .wp-vinyl-wrap {
       position: relative;
       z-index: 4;
-      width: min(88%, 356px);
+      width: min(94%, 396px);
       aspect-ratio: 1 / 1;
       display: grid;
       place-items: center;
@@ -671,9 +789,9 @@
       appearance: none;
       border: none;
       border-radius: 999px;
-      padding: 14px 20px;
+      padding: 12px 18px;
       font: inherit;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -835,6 +953,9 @@
       }
 
       .wp-intro-text,
+      .wp-award-kicker,
+      .wp-award-hero,
+      .wp-award-tail,
       .wp-vinyl-heading,
       .wp-vinyl-wrap,
       .wp-stat-num {
@@ -869,10 +990,11 @@
     </div>
 
     <div class="wp-paused-pill" aria-live="polite">❚❚ Duraklatıldı</div>
+    <button type="button" class="wp-sound-btn is-hidden" id="wpSoundBtn" aria-label="Sesi Aç / Kapat">🔊</button>
   </section>
 
   <!-- Volunteer dictionary + all 10 animation modules + 2027 Surprise Door -->
-  <script src="../js/wrapped-2026/volunteers-2026.js?v=5"></script>
+  <script src="../js/wrapped-2026/volunteers-2026.js?v=6"></script>
   <script src="../js/wrapped-2026/14-dilek-kasifi.js?v=1"></script>
   <script src="../js/wrapped-2026/15-super-yildiz.js?v=1"></script>
   <script src="../js/wrapped-2026/16-aracli-gonullu.js?v=1"></script>
@@ -910,6 +1032,7 @@
           hasToys: Boolean(raw.hasToys),
           hasSiteGame: Boolean(raw.hasSiteGame),
           awardTitle: String(raw.awardTitle || "").trim(),
+          video: String(raw.video || "").trim(),
           specialScene: String(raw.specialScene || "").trim()
         };
       }
@@ -1620,18 +1743,123 @@
         return given + "'" + suffix + " Playlist'i";
       }
 
+      function formatAwardCopy(awardTitle) {
+        var title = String(awardTitle || "").trim();
+        if (!title) return null;
+        var upper = toTrUpper(title);
+        if (upper === "YILDIZI PARLAYANLAR") {
+          return { kicker: "Bu yılın", hero: "Yıldızı Parlayanı", tail: "sen oldun" };
+        }
+        if (upper === "DİLEK KAŞİFİ") {
+          return { kicker: "Bu yılın", hero: "Dilek Kaşifi", tail: "sen oldun" };
+        }
+        if (upper === "DİLEK PERİSİ") {
+          return { kicker: "Bu yılın", hero: "Dilek Perisi", tail: "sen oldun" };
+        }
+        return { kicker: "", hero: title, tail: "oldun" };
+      }
+
+      function mountVideoSlide(el, videoFile, helpers, soundBtn) {
+        var src = /^(https?:|\/|\.\.)/.test(videoFile) ? videoFile : ("../assets/videos/" + videoFile);
+        el.innerHTML =
+          '<div class="wp-video-slide">' +
+            '<video class="wp-video-el" playsinline webkit-playsinline preload="auto"></video>' +
+          "</div>";
+
+        var video = el.querySelector(".wp-video-el");
+        var destroyed = false;
+
+        function updateSoundUI() {
+          if (!soundBtn) return;
+          soundBtn.classList.remove("is-hidden");
+          if (video.muted) {
+            soundBtn.classList.add("is-muted");
+            soundBtn.textContent = "🔇 Sesi Aç";
+          } else {
+            soundBtn.classList.remove("is-muted");
+            soundBtn.textContent = "🔊";
+          }
+        }
+
+        function onToggleSound(e) {
+          e.stopPropagation();
+          video.muted = !video.muted;
+          updateSoundUI();
+          video.play().catch(function () {});
+        }
+
+        function onLoadedMetadata() {
+          if (video.videoWidth > video.videoHeight) {
+            video.classList.add("is-landscape");
+          } else {
+            video.classList.remove("is-landscape");
+          }
+        }
+
+        function onEnded() {
+          if (!destroyed && helpers && typeof helpers.next === "function") {
+            helpers.next();
+          }
+        }
+
+        video.addEventListener("loadedmetadata", onLoadedMetadata);
+        video.addEventListener("ended", onEnded);
+        if (soundBtn) {
+          soundBtn.addEventListener("click", onToggleSound);
+        }
+
+        video.src = src;
+        video.playsInline = true;
+        video.muted = false;
+        updateSoundUI();
+
+        var playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {
+            if (destroyed) return;
+            video.muted = true;
+            updateSoundUI();
+            video.play().catch(function () {});
+          });
+        }
+
+        return {
+          pause: function () { video.pause(); },
+          play: function () { if (!destroyed) video.play().catch(function () {}); },
+          getProgress: function () {
+            return (video.duration && isFinite(video.duration) && video.duration > 0)
+              ? (video.currentTime / video.duration)
+              : 0;
+          },
+          restart: function () { video.currentTime = 0; },
+          destroy: function () {
+            destroyed = true;
+            video.pause();
+            video.removeEventListener("loadedmetadata", onLoadedMetadata);
+            video.removeEventListener("ended", onEnded);
+            if (soundBtn) {
+              soundBtn.removeEventListener("click", onToggleSound);
+              soundBtn.classList.add("is-hidden");
+              soundBtn.classList.remove("is-muted");
+            }
+            video.removeAttribute("src");
+            video.load();
+          }
+        };
+      }
+
       function buildVinylTracks(v) {
         var items = [];
         if (v.taken > 0) items.push("DİLEK ALIMI - " + v.taken);
         if (v.fulfilled > 0) items.push("DİLEK GERÇEKLEŞTİRME - " + v.fulfilled);
         if (v.familyCalls > 0) items.push("ARAMA EKİBİ - ARA BENİ LÜTFEN");
-        if (v.hasEvent) items.push("ETKİNLİK");
+        if (v.hasEvent) items.push("ETKİNLİK - ADIMI ETKİNLİĞE YAZ");
         if (v.hasHospital) items.push(toTrUpper(v.hospitalLabel || "Hastane Ziyareti") + " - HOŞ GELDİNİİZ, NEREDEN ÇIKTINIZ!");
         if (v.hasEducation) items.push(toTrUpper(v.educationLabel || "Eğitim Koordinasyon") + " - BİZE NELER NELER ÖĞRETTİLER");
-        if (v.hasCar) items.push("ARAÇLI GÖNÜLLÜ");
+        if (v.hasCar) items.push("ARAÇLI GÖNÜLLÜ - ONUN ARABASI VAR");
         if (v.hasOffice) items.push(toTrUpper(v.officeLabel || "Ofis Destek") + " - MAZERETİM VAR OFİSTEYİM BEN");
         if (v.hasToys) items.push("OYUNCAK MUCİTLERİ - BENİMLE OYNAR MISIN?");
-        if (v.hasSiteGame) items.push("SİTE OYUN EKİBİ");
+        if (v.hasSiteGame) items.push("SİTE OYUN EKİBİ - DABULU DABULU DABULU");
         return items.map(function (label, idx) {
           return (idx + 1) + ". " + toTrUpper(label);
         });
@@ -1643,11 +1871,12 @@
             isSingle45: true,
             topSlots: 1,
             botSlots: 1,
-            topStart: 146,
+            topStart: 142,
             botStart: 342,
-            rowH: 52,
-            fontSize: 18.2,
-            baseOff: 34,
+            rowH: 56,
+            fontSize: 19.5,
+            baseOff: 36,
+            twoLineFs: 16.2,
             stampLeft: "45 RPM",
             stampRight: "SINGLE"
           };
@@ -1655,34 +1884,45 @@
         var topSlots = Math.ceil(trackCount / 2);
         var botSlots = Math.floor(trackCount / 2);
         var maxSide = Math.max(topSlots, botSlots);
-        var rowH = 25, fontSize = 12.2, baseOff = 18;
+        var rowH = 30, fontSize = 13.0, baseOff = 20.5, twoLineFs = 10.6;
         if (maxSide <= 2) {
-          rowH = 44; fontSize = 16.6; baseOff = 29;
+          rowH = 56; fontSize = 17.5; baseOff = 35; twoLineFs = 15.6;
         } else if (maxSide === 3) {
-          rowH = 38; fontSize = 15.8; baseOff = 26;
+          rowH = 48; fontSize = 16.5; baseOff = 31; twoLineFs = 14.4;
         } else if (maxSide === 4) {
-          rowH = 30; fontSize = 14.0; baseOff = 21;
+          rowH = 37; fontSize = 14.8; baseOff = 24.5; twoLineFs = 12.2;
         }
         return {
           isSingle45: false,
           topSlots: topSlots,
           botSlots: botSlots,
-          topStart: Math.round(179 - (topSlots * rowH) / 2),
-          botStart: Math.round(361 - (botSlots * rowH) / 2),
+          topStart: Math.round(173 - (topSlots * rowH) / 2),
+          botStart: Math.round(367 - (botSlots * rowH) / 2),
           rowH: rowH,
           fontSize: fontSize,
           baseOff: baseOff,
+          twoLineFs: twoLineFs,
           stampLeft: "SIDE A",
           stampRight: "2026"
         };
       }
 
+      function splitVinylTrack(label, availW, baseFs) {
+        var estW = label.length * (baseFs * 0.62 + 0.3);
+        var sepIdx = label.indexOf(" - ");
+        if (estW > availW * 1.12 && sepIdx !== -1) {
+          return [label.slice(0, sepIdx + 2), label.slice(sepIdx + 3)];
+        }
+        return [label];
+      }
+
       function buildVinylSvg(v, tracks) {
         var uid = ++vinylSvgUid;
-        var cx = 270, cy = 270, labelR = 236, lineR = 212, innerR = 208;
+        var cx = 270, cy = 270, labelR = 252, lineR = 232, innerR = 228;
         var layout = getVinylTrackLayout(tracks.length);
-        var lineStrokeW = layout.isSingle45 ? "1.6" : "1.35";
-        var lineStrokeOp = layout.isSingle45 ? "0.8" : "0.72";
+        var lineStrokeW = layout.isSingle45 ? "1.65" : "1.4";
+        var lineStrokeOp = layout.isSingle45 ? "0.82" : "0.75";
+        var ink = "#15465B";
 
         var linesHtml = "";
         var textHtml = "";
@@ -1695,29 +1935,56 @@
             linesHtml +=
               '<line x1="' + (cx - hw).toFixed(1) + '" y1="' + y.toFixed(1) +
               '" x2="' + (cx + hw).toFixed(1) + '" y2="' + y.toFixed(1) +
-              '" stroke="#1F5B73" stroke-width="' + lineStrokeW + '" stroke-opacity="' + lineStrokeOp + '"/>';
+              '" stroke="' + ink + '" stroke-width="' + lineStrokeW + '" stroke-opacity="' + lineStrokeOp + '"/>';
           }
           for (var i = 0; i < slots; i++) {
             var trIdx = trackStartIdx + i;
             if (trIdx >= tracks.length) continue;
             var label = tracks[trIdx];
-            var ty = startY + i * layout.rowH + layout.baseOff;
-            var dyT = ty - cy;
-            var rowHW = Math.sqrt(Math.max(0, innerR * innerR - dyT * dyT));
-            var availW = rowHW * 2 - 20;
-            var ls = 0.4;
-            var estW = label.length * (layout.fontSize * 0.64 + ls);
-            var fs = layout.fontSize;
-            if (estW > availW) {
-              ls = 0.15;
-              fs = Math.max(7.2, (availW - label.length * ls) / (label.length * 0.64));
+            var rowTop = startY + i * layout.rowH;
+            var tyMid = rowTop + layout.baseOff;
+            var rowHWMid = Math.sqrt(Math.max(0, innerR * innerR - (tyMid - cy) * (tyMid - cy)));
+            var availWMid = rowHWMid * 2 - 20;
+            var parts = splitVinylTrack(label, availWMid, layout.fontSize);
+
+            if (parts.length === 1) {
+              var ls = 0.35;
+              var estW = label.length * (layout.fontSize * 0.64 + ls);
+              var fs = layout.fontSize;
+              if (estW > availWMid) {
+                ls = 0.15;
+                fs = Math.max(9.0, (availWMid - label.length * ls) / (label.length * 0.64));
+              }
+              var tx = cx - rowHWMid + 10;
+              textHtml +=
+                '<text x="' + tx.toFixed(1) + '" y="' + tyMid.toFixed(1) +
+                '" font-family="\'IBM Plex Mono\', monospace" font-size="' + fs.toFixed(2) +
+                '" font-weight="700" fill="' + ink + '" letter-spacing="' + ls + '">' +
+                escapeXml(label) + "</text>";
+            } else {
+              var ty1 = rowTop + layout.rowH * 0.42;
+              var ty2 = rowTop + layout.rowH * 0.80;
+              var hw1 = Math.sqrt(Math.max(0, innerR * innerR - (ty1 - cy) * (ty1 - cy)));
+              var hw2 = Math.sqrt(Math.max(0, innerR * innerR - (ty2 - cy) * (ty2 - cy)));
+              var avail1 = hw1 * 2 - 20;
+              var indent = layout.twoLineFs * 1.85;
+              var avail2 = hw2 * 2 - 20 - indent;
+              var ls2 = 0.2;
+              var fit1 = (avail1 - parts[0].length * ls2) / (parts[0].length * 0.64);
+              var fit2 = (avail2 - parts[1].length * ls2) / (parts[1].length * 0.64);
+              var fs2 = Math.max(8.8, Math.min(layout.twoLineFs, fit1, fit2));
+              var tx1 = cx - hw1 + 10;
+              var tx2 = cx - hw2 + 10 + fs2 * 1.85;
+              textHtml +=
+                '<text x="' + tx1.toFixed(1) + '" y="' + ty1.toFixed(1) +
+                '" font-family="\'IBM Plex Mono\', monospace" font-size="' + fs2.toFixed(2) +
+                '" font-weight="700" fill="' + ink + '" letter-spacing="' + ls2 + '">' +
+                escapeXml(parts[0]) + "</text>" +
+                '<text x="' + tx2.toFixed(1) + '" y="' + ty2.toFixed(1) +
+                '" font-family="\'IBM Plex Mono\', monospace" font-size="' + fs2.toFixed(2) +
+                '" font-weight="700" fill="' + ink + '" letter-spacing="' + ls2 + '">' +
+                escapeXml(parts[1]) + "</text>";
             }
-            var tx = cx - rowHW + 10;
-            textHtml +=
-              '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) +
-              '" font-family="\'IBM Plex Mono\', monospace" font-size="' + fs.toFixed(2) +
-              '" font-weight="700" fill="#1F5B73" letter-spacing="' + ls + '">' +
-              escapeXml(label) + "</text>";
           }
         }
 
@@ -1746,27 +2013,27 @@
               '<clipPath id="wpVinylClip-' + uid + '">' +
                 '<circle cx="270" cy="270" r="' + labelR + '"/>' +
               "</clipPath>" +
-              '<path id="wpVinylTopArc-' + uid + '" d="M 74,270 A 196,196 0 0,1 466,270"/>' +
-              '<path id="wpVinylBotArc-' + uid + '" d="M 62,270 A 208,208 0 0,0 478,270"/>' +
+              '<path id="wpVinylTopArc-' + uid + '" d="M 48,270 A 222,222 0 0,1 492,270"/>' +
+              '<path id="wpVinylBotArc-' + uid + '" d="M 42,270 A 228,228 0 0,0 498,270"/>' +
             "</defs>" +
-            '<circle cx="270" cy="270" r="244" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1.5"/>' +
+            '<circle cx="270" cy="270" r="260" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1.5"/>' +
             '<circle cx="270" cy="270" r="' + labelR + '" fill="url(#wpVinylBg-' + uid + ')" stroke="#171B22" stroke-width="2.5"/>' +
             '<g clip-path="url(#wpVinylClip-' + uid + ')">' +
               '<circle cx="270" cy="270" r="' + labelR + '" fill="url(#wpVinylRib-' + uid + ')"/>' +
-              '<circle cx="270" cy="270" r="230" fill="none" stroke="rgba(140, 114, 16, 0.16)" stroke-width="1.2"/>' +
+              '<circle cx="270" cy="270" r="246" fill="none" stroke="rgba(140, 114, 16, 0.16)" stroke-width="1.2"/>' +
               linesHtml +
               textHtml +
-              '<text font-family="\'IBM Plex Mono\', monospace" font-size="15.5" font-weight="700" fill="#1F5B73" letter-spacing="2.2">' +
+              '<text font-family="\'IBM Plex Mono\', monospace" font-size="16.5" font-weight="700" fill="' + ink + '" letter-spacing="2.4">' +
                 '<textPath href="#wpVinylTopArc-' + uid + '" startOffset="50%" text-anchor="middle">DİLEK  ★  UMUT  ★  HAYAL</textPath>' +
               "</text>" +
-              '<text font-family="\'IBM Plex Mono\', monospace" font-size="14" font-weight="700" fill="#1F5B73" letter-spacing="2.2">' +
+              '<text font-family="\'IBM Plex Mono\', monospace" font-size="15.5" font-weight="700" fill="' + ink + '" letter-spacing="2.2">' +
                 '<textPath href="#wpVinylBotArc-' + uid + '" startOffset="50%" text-anchor="middle">' + escapeXml(bottomArcText) + "</textPath>" +
               "</text>" +
-              '<text x="136" y="274" text-anchor="middle" font-family="\'IBM Plex Mono\', monospace" font-size="9.5" font-weight="700" fill="#1F5B73" opacity="0.52" letter-spacing="1.4">' + escapeXml(layout.stampLeft) + "</text>" +
-              '<text x="404" y="274" text-anchor="middle" font-family="\'IBM Plex Mono\', monospace" font-size="9.5" font-weight="700" fill="#1F5B73" opacity="0.52" letter-spacing="1.4">' + escapeXml(layout.stampRight) + "</text>" +
+              '<text x="128" y="274" text-anchor="middle" font-family="\'IBM Plex Mono\', monospace" font-size="11" font-weight="700" fill="' + ink + '" opacity="0.64" letter-spacing="1.4">' + escapeXml(layout.stampLeft) + "</text>" +
+              '<text x="412" y="274" text-anchor="middle" font-family="\'IBM Plex Mono\', monospace" font-size="11" font-weight="700" fill="' + ink + '" opacity="0.64" letter-spacing="1.4">' + escapeXml(layout.stampRight) + "</text>" +
             "</g>" +
-            '<circle cx="270" cy="270" r="21" fill="none" stroke="rgba(130, 106, 18, 0.34)" stroke-width="2"/>' +
-            '<circle cx="270" cy="270" r="18" fill="url(#wpVinylHole-' + uid + ')" stroke="#1F5B73" stroke-width="1.6"/>' +
+            '<circle cx="270" cy="270" r="19" fill="none" stroke="rgba(130, 106, 18, 0.34)" stroke-width="2"/>' +
+            '<circle cx="270" cy="270" r="16" fill="url(#wpVinylHole-' + uid + ')" stroke="' + ink + '" stroke-width="1.6"/>' +
           "</svg>"
         );
       }
@@ -1816,14 +2083,15 @@
         var ctx = c.getContext("2d");
 
         var cx = 540, cy = 960;
-        var scale = 452 / 236;
-        var labelR = 452;
+        var scale = 472 / 252;
+        var labelR = 472;
+        var ink = "#15465B";
 
         // 1. Full-bleed dark vinyl record surface with concentric micro-grooves
         ctx.fillStyle = "#111216";
         ctx.fillRect(0, 0, 1080, 1920);
 
-        for (var gr = 468; gr <= 1140; gr += 6.5) {
+        for (var gr = 488; gr <= 1140; gr += 6.5) {
           ctx.beginPath();
           ctx.arc(cx, cy, gr, 0, Math.PI * 2);
           ctx.strokeStyle = (Math.round(gr) % 2 === 0)
@@ -1897,12 +2165,12 @@
         ctx.strokeStyle = "rgba(140, 114, 16, 0.18)";
         ctx.lineWidth = 2.4;
         ctx.beginPath();
-        ctx.arc(cx, cy, 230 * scale, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 246 * scale, 0, Math.PI * 2);
         ctx.stroke();
 
         var layout = getVinylTrackLayout(tracks.length);
-        var lineR = 212 * scale;
-        var innerR = 208 * scale;
+        var lineR = 232 * scale;
+        var innerR = 228 * scale;
 
         function drawPngBlock(svgStartY, slots, trackStartIdx) {
           var rowH = layout.rowH * scale;
@@ -1910,8 +2178,8 @@
           var baseOff = layout.baseOff * scale;
           var baseFs = layout.fontSize * scale;
 
-          ctx.strokeStyle = layout.isSingle45 ? "rgba(31, 91, 115, 0.8)" : "rgba(31, 91, 115, 0.72)";
-          ctx.lineWidth = layout.isSingle45 ? 3.0 : 2.6;
+          ctx.strokeStyle = layout.isSingle45 ? "rgba(21, 70, 91, 0.82)" : "rgba(21, 70, 91, 0.75)";
+          ctx.lineWidth = layout.isSingle45 ? 3.1 : 2.6;
           for (var r = 0; r <= slots; r++) {
             var y = startY + r * rowH;
             var dy = y - cy;
@@ -1922,25 +2190,46 @@
             ctx.stroke();
           }
 
-          ctx.fillStyle = "#1F5B73";
+          ctx.fillStyle = ink;
           ctx.textAlign = "left";
           ctx.textBaseline = "alphabetic";
           for (var i = 0; i < slots; i++) {
             var trIdx = trackStartIdx + i;
             if (trIdx >= tracks.length) continue;
             var label = tracks[trIdx];
-            var ty = startY + i * rowH + baseOff;
-            var dyT = ty - cy;
-            var rowHW = Math.sqrt(Math.max(0, innerR * innerR - dyT * dyT));
-            var availW = rowHW * 2 - 20 * scale;
-            var fs = baseFs;
-            ctx.font = '700 ' + fs.toFixed(1) + 'px "IBM Plex Mono", monospace';
-            var measured = ctx.measureText(label).width;
-            if (measured > availW) {
-              fs = Math.max(13, fs * (availW / measured));
+            var rowTop = startY + i * rowH;
+            var tyMid = rowTop + baseOff;
+            var rowHWMid = Math.sqrt(Math.max(0, innerR * innerR - (tyMid - cy) * (tyMid - cy)));
+            var availWMid = rowHWMid * 2 - 20 * scale;
+            var parts = splitVinylTrack(label, availWMid, baseFs);
+
+            if (parts.length === 1) {
+              var fs = baseFs;
               ctx.font = '700 ' + fs.toFixed(1) + 'px "IBM Plex Mono", monospace';
+              var measured = ctx.measureText(label).width;
+              if (measured > availWMid) {
+                fs = Math.max(16, fs * (availWMid / measured));
+                ctx.font = '700 ' + fs.toFixed(1) + 'px "IBM Plex Mono", monospace';
+              }
+              ctx.fillText(label, cx - rowHWMid + 10 * scale, tyMid);
+            } else {
+              var ty1 = rowTop + rowH * 0.42;
+              var ty2 = rowTop + rowH * 0.80;
+              var hw1 = Math.sqrt(Math.max(0, innerR * innerR - (ty1 - cy) * (ty1 - cy)));
+              var hw2 = Math.sqrt(Math.max(0, innerR * innerR - (ty2 - cy) * (ty2 - cy)));
+              var fs2 = layout.twoLineFs * scale;
+              var indent = fs2 * 1.85;
+              ctx.font = '700 ' + fs2.toFixed(1) + 'px "IBM Plex Mono", monospace';
+              var w1 = ctx.measureText(parts[0]).width;
+              var w2 = ctx.measureText(parts[1]).width;
+              var fitRatio = Math.min(1, (hw1 * 2 - 20 * scale) / w1, (hw2 * 2 - 20 * scale - indent) / w2);
+              if (fitRatio < 1) {
+                fs2 = Math.max(15.5, fs2 * fitRatio);
+                ctx.font = '700 ' + fs2.toFixed(1) + 'px "IBM Plex Mono", monospace';
+              }
+              ctx.fillText(parts[0], cx - hw1 + 10 * scale, ty1);
+              ctx.fillText(parts[1], cx - hw2 + 10 * scale + fs2 * 1.85, ty2);
             }
-            ctx.fillText(label, cx - rowHW + 10 * scale, ty);
           }
         }
 
@@ -1951,9 +2240,9 @@
         drawCanvasArcText(
           ctx,
           "DİLEK  ★  UMUT  ★  HAYAL",
-          cx, cy, 196 * scale, true,
-          '700 ' + Math.round(15.5 * scale) + 'px "IBM Plex Mono", monospace',
-          "#1F5B73", 4.2
+          cx, cy, 222 * scale, true,
+          '700 ' + Math.round(16.5 * scale) + 'px "IBM Plex Mono", monospace',
+          ink, 4.4
         );
         var bottomArcText = v.awardTitle
           ? "★  " + toTrUpper(v.awardTitle) + "  ★"
@@ -1961,20 +2250,20 @@
         drawCanvasArcText(
           ctx,
           bottomArcText,
-          cx, cy, 208 * scale, false,
-          '700 ' + Math.round(14 * scale) + 'px "IBM Plex Mono", monospace',
-          "#1F5B73", 4.2
+          cx, cy, 228 * scale, false,
+          '700 ' + Math.round(15.5 * scale) + 'px "IBM Plex Mono", monospace',
+          ink, 4.2
         );
 
         // Subtle spindle flank stamps
         ctx.save();
-        ctx.globalAlpha = 0.52;
-        ctx.fillStyle = "#1F5B73";
+        ctx.globalAlpha = 0.64;
+        ctx.fillStyle = ink;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.font = '700 ' + Math.round(9.5 * scale) + 'px "IBM Plex Mono", monospace';
-        ctx.fillText(layout.stampLeft, cx - 134 * scale, cy);
-        ctx.fillText(layout.stampRight, cx + 134 * scale, cy);
+        ctx.font = '700 ' + Math.round(11 * scale) + 'px "IBM Plex Mono", monospace';
+        ctx.fillText(layout.stampLeft, cx - 142 * scale, cy);
+        ctx.fillText(layout.stampRight, cx + 142 * scale, cy);
         ctx.restore();
 
         ctx.restore(); // end label clip
@@ -1983,14 +2272,14 @@
         ctx.strokeStyle = "rgba(130, 106, 18, 0.34)";
         ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.arc(cx, cy, 40, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 36, 0, Math.PI * 2);
         ctx.stroke();
 
         ctx.fillStyle = "#E8ECF0";
         ctx.beginPath();
-        ctx.arc(cx, cy, 35, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 31, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = "#1F5B73";
+        ctx.strokeStyle = ink;
         ctx.lineWidth = 3;
         ctx.stroke();
 
@@ -2173,6 +2462,14 @@
         }
 
         var hasVinylSlide = doneCats.length >= 2;
+        var awardCopy = formatAwardCopy(v.awardTitle);
+        var hasVideoSlide = Boolean(v.video);
+        var hasNextAfterDoor = Boolean(
+          awardCopy ||
+          hasVideoSlide ||
+          hasVinylSlide ||
+          (v.specialScene === "erhan-satranc" && global.ErhanSatrancAnimasyon)
+        );
 
         // 5) Automatic 2027 Surprise Door ONLY for <= 2 category volunteers (Nilsu, Cansu, Ela, etc.)
         if (doneCats.length <= 2) {
@@ -2192,10 +2489,12 @@
               var nextBtn = document.createElement("button");
               nextBtn.type = "button";
               nextBtn.className = "wp-door-next";
-              nextBtn.textContent = hasVinylSlide ? "Özete Geç →" : "↻ Baştan İzle";
+              nextBtn.textContent = hasNextAfterDoor
+                ? (awardCopy || hasVideoSlide ? "Devam Et →" : "Özete Geç →")
+                : "↻ Baştan İzle";
               nextBtn.addEventListener("click", function (e) {
                 e.stopPropagation();
-                if (hasVinylSlide) helpers.next();
+                if (hasNextAfterDoor) helpers.next();
                 else helpers.goTo(0);
               });
               var insideFoot = box.querySelector(".k27-inside-foot");
@@ -2214,6 +2513,47 @@
             duration: 6200,
             titleOnly: "İlk oyundan bugüne.",
             mount: function (el) { return ErhanSatrancAnimasyon.mount(el, { speed: 1 }); }
+          });
+        }
+
+        // 5c) Award Reveal Slide (before Video & Vinyl)
+        if (awardCopy) {
+          slides.push({
+            slug: "unvan",
+            tone: "dark",
+            duration: 4200,
+            mount: function (el) {
+              el.innerHTML =
+                '<div class="wp-award-slide">' +
+                  '<div class="wp-mesh-layer" aria-hidden="true">' +
+                    '<div class="wp-mesh-orb wp-mesh-orb--1"></div>' +
+                    '<div class="wp-mesh-orb wp-mesh-orb--2"></div>' +
+                    '<div class="wp-mesh-orb wp-mesh-orb--3"></div>' +
+                    '<div class="wp-mesh-orb wp-mesh-orb--4"></div>' +
+                    '<div class="wp-mesh-orb wp-mesh-orb--5"></div>' +
+                  "</div>" +
+                  '<canvas class="wp-canvas" aria-hidden="true"></canvas>' +
+                  '<div class="wp-halftone" aria-hidden="true"></div>' +
+                  '<div class="wp-award-content">' +
+                    (awardCopy.kicker ? '<p class="wp-award-kicker">' + escapeXml(awardCopy.kicker) + "</p>" : "") +
+                    '<h1 class="wp-award-hero">' + escapeXml(awardCopy.hero) + "</h1>" +
+                    '<p class="wp-award-tail">' + escapeXml(awardCopy.tail) + "</p>" +
+                  "</div>" +
+                "</div>";
+              return mountQuietStars(el.querySelector("canvas"));
+            }
+          });
+        }
+
+        // 5d) Personal Video Slide (if volunteer has a video)
+        if (hasVideoSlide) {
+          slides.push({
+            slug: "video",
+            tone: "dark",
+            duration: 0,
+            mount: function (el, helpers) {
+              return mountVideoSlide(el, v.video, helpers, soundBtn);
+            }
           });
         }
 
@@ -2273,6 +2613,7 @@
       var deskPrev = document.getElementById("wpDeskPrev");
       var deskNext = document.getElementById("wpDeskNext");
       var pauseBtn = document.getElementById("wpPauseBtn");
+      var soundBtn = document.getElementById("wpSoundBtn");
       var overlayEl = document.getElementById("wpOverlay");
       var statLblEl = document.getElementById("wpStatLabel");
 
@@ -2314,7 +2655,12 @@
           if (i < currentIdx) barFills[i].style.width = "100%";
           else if (i > currentIdx) barFills[i].style.width = "0%";
           else {
-            var pct = s && s.duration > 0 ? Math.min(100, (elapsedMs / s.duration) * 100) : 100;
+            var pct = 100;
+            if (activeApi && typeof activeApi.getProgress === "function") {
+              pct = Math.max(0, Math.min(100, activeApi.getProgress() * 100));
+            } else if (s && s.duration > 0) {
+              pct = Math.min(100, (elapsedMs / s.duration) * 100);
+            }
             barFills[i].style.width = pct.toFixed(2) + "%";
           }
         }
@@ -2348,6 +2694,8 @@
           // Keep animation slides purely visual (no bottom text overlay)
           overlayEl.classList.add("is-hidden");
           statLblEl.textContent = "";
+          soundBtn.classList.add("is-hidden");
+          soundBtn.classList.remove("is-muted");
 
           activeApi = slide.mount(hostEl, {
             goTo: goTo,
@@ -2367,7 +2715,10 @@
       }
 
       function prevSlide() {
-        if (elapsedMs > 1200 && currentIdx > 0 && currentIdx < SLIDES.length - 1) {
+        if (activeApi && typeof activeApi.restart === "function" && typeof activeApi.getProgress === "function" && activeApi.getProgress() > 0.12) {
+          activeApi.restart();
+          updateBars();
+        } else if (elapsedMs > 1200 && currentIdx > 0 && currentIdx < SLIDES.length - 1) {
           elapsedMs = 0;
           updateBars();
         } else if (currentIdx > 0) {
@@ -2389,6 +2740,8 @@
             } else {
               updateBars();
             }
+          } else if (activeApi && typeof activeApi.getProgress === "function") {
+            updateBars();
           }
         }
         global.requestAnimationFrame(storyLoop);

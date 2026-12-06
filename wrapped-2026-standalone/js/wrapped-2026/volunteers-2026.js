@@ -40,7 +40,8 @@
       educationLabel: "Eğitim Koordinasyon",
       hasToys: false,
       hasSiteGame: false,
-      awardTitle: "Yıldızı Parlayanlar"
+      awardTitle: "Yıldızı Parlayanlar",
+      video: "isra.mp4"
     },
     "2003": {
       id: 2003,
