@@ -1366,7 +1366,7 @@
   </div>
 
   <!-- Volunteer dictionary + all 10 animation modules + 2027 Surprise Door -->
-  <script src="../js/wrapped-2026/volunteers-2026.js?v=6"></script>
+  <script src="../js/wrapped-2026/volunteers-2026.js?v=10"></script>
   <script src="../js/wrapped-2026/14-dilek-kasifi.js?v=2"></script>
   <script src="../js/wrapped-2026/15-super-yildiz.js?v=1"></script>
   <script src="../js/wrapped-2026/16-aracli-gonullu.js?v=1"></script>
@@ -1401,6 +1401,7 @@
           taken: Math.max(0, parseInt(raw.taken != null ? raw.taken : raw.wishTakenCount, 10) || 0),
           fulfilled: Math.max(0, parseInt(raw.fulfilled != null ? raw.fulfilled : raw.wishFulfilledCount, 10) || 0),
           familyCalls: Math.max(0, parseInt(raw.familyCalls != null ? raw.familyCalls : raw.familyCallsCount, 10) || 0),
+          hasFamilyCalls: Boolean(raw.hasFamilyCalls || (parseInt(raw.familyCalls != null ? raw.familyCalls : raw.familyCallsCount, 10) || 0) > 0),
           hasCar: Boolean(raw.hasCar),
           hasEvent: Boolean(raw.hasEvent || (parseInt(raw.events || raw.eventCount, 10) || 0) > 0),
           hasHospital: Boolean(raw.hasHospital || (parseInt(raw.hospitalVisits || raw.hospitalVisitCount, 10) || 0) > 0),
@@ -2451,6 +2452,9 @@
         if (upper === "DİLEK PERİSİ") {
           return { kicker: "Bu yılın", hero: "Dilek Perisi", tail: "sen oldun" };
         }
+        if (upper === "SİTE MİMARI") {
+          return { kicker: "Bu yılın", hero: "Site Mimarı", tail: "sen oldun" };
+        }
         return { kicker: "", hero: title, tail: "oldun" };
       }
 
@@ -2763,7 +2767,7 @@
         var items = [];
         if (v.taken > 0) items.push("DİLEK ALIMI - " + v.taken);
         if (v.fulfilled > 0) items.push("DİLEK GERÇEKLEŞTİRME - " + v.fulfilled);
-        if (v.familyCalls > 0) items.push("ARAMA EKİBİ - ARA BENİ LÜTFEN");
+        if (v.hasFamilyCalls || v.familyCalls > 0) items.push("ARAMA EKİBİ - ARA BENİ LÜTFEN");
         if (v.hasEvent) items.push("ETKİNLİK - ADIMI ETKİNLİĞE YAZ");
         if (v.hasHospital) items.push(toTrUpper(v.hospitalLabel || "Hastane Ziyareti") + " - HOŞ GELDİNİİZ, NEREDEN ÇIKTINIZ!");
         if (v.hasEducation) items.push(toTrUpper(v.educationLabel || "Eğitim Koordinasyon") + " - BİZE NELER NELER ÖĞRETTİLER");
@@ -3327,11 +3331,15 @@
           });
         }
 
-        // 3) Aile Araması -> Warm Rose-Gold Soft Fluid Mesh Number Slide, then Arama Perisi!
-        if (v.familyCalls > 0) {
+        // 3) Aile Araması -> Warm Rose-Gold Soft Fluid Mesh Number Slide (only if numeric), then Arama Perisi!
+        if (v.hasFamilyCalls || v.familyCalls > 0) {
           doneCats.push("aile_aramasi");
-          summaryStats.push({ value: v.familyCalls, label: "Aile Araması" });
-          slides.push(makeNumberSlide("aile-aramasi-sayi", v.familyCalls, "aile araması", "mesh-rose"));
+          if (v.familyCalls > 0) {
+            summaryStats.push({ value: v.familyCalls, label: "Aile Araması" });
+            slides.push(makeNumberSlide("aile-aramasi-sayi", v.familyCalls, "aile araması", "mesh-rose"));
+          } else {
+            summaryTags.push("Arama Ekibi");
+          }
           slides.push({
             slug: "arama-perisi",
             tone: "dark",
@@ -3513,7 +3521,22 @@
           });
         }
 
-        // 5c) Award Reveal Slide (before Video & Vinyl)
+        // 5c) Award Reveal & Personal Video (video is always second-to-last: before Vinyl if present, otherwise before Award)
+        var videoSlideObj = hasVideoSlide
+          ? {
+            slug: "video",
+            tone: "dark",
+            duration: 0,
+            mount: function (el, helpers) {
+              return mountVideoSlide(el, v.video, helpers, soundBtn);
+            }
+          }
+          : null;
+
+        if (videoSlideObj && !hasVinylSlide) {
+          slides.push(videoSlideObj);
+        }
+
         if (awardCopy) {
           slides.push({
             slug: "unvan",
@@ -3542,16 +3565,9 @@
           });
         }
 
-        // 5d) Personal Video Slide (if volunteer has a video)
-        if (hasVideoSlide) {
-          slides.push({
-            slug: "video",
-            tone: "dark",
-            duration: 0,
-            mount: function (el, helpers) {
-              return mountVideoSlide(el, v.video, helpers, soundBtn);
-            }
-          });
+        // 5d) Personal Video Slide (before Vinyl when Vinyl is present)
+        if (videoSlideObj && hasVinylSlide) {
+          slides.push(videoSlideObj);
         }
 
         // 6) Final Slide: Personalized Vinyl Record Playlist (ONLY for 2+ category volunteers; NO Nurcan/Erhan/Fatma Nur!)

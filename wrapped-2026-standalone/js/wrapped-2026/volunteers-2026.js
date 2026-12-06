@@ -22,7 +22,8 @@
       hasEducation: false,
       hasToys: false,
       hasSiteGame: false,
-      awardTitle: "Yıldızı Parlayanlar"
+      awardTitle: "Yıldızı Parlayanlar",
+      video: "GurbetAtis.mp4"
     },
     "2002": {
       id: 2002,
@@ -56,22 +57,26 @@
       hasEducation: false,
       hasToys: false,
       hasSiteGame: false,
-      awardTitle: "Dilek Perisi"
+      awardTitle: "Dilek Perisi",
+      video: "AhmetTokyuz.mp4"
     },
     "1042": {
       id: 1042,
       fullName: "Erhan Zorlu",
-      taken: 31,
-      fulfilled: 4,
+      taken: 28,
+      fulfilled: 0,
       familyCalls: 0,
+      hasFamilyCalls: true,
       hasCar: false,
       hasEvent: true,
       hasHospital: true,
+      hospitalLabel: "Hastane & Konuk Evi",
       hasOffice: true,
+      officeLabel: "Ofis Destek",
       hasEducation: false,
       hasToys: false,
       hasSiteGame: true,
-      awardTitle: "",
+      awardTitle: "Site Mimarı",
       specialScene: "erhan-satranc"
     },
     "2004": {
@@ -87,7 +92,8 @@
       hasEducation: false,
       hasToys: false,
       hasSiteGame: false,
-      awardTitle: "Dilek Kaşifi"
+      awardTitle: "Dilek Kaşifi",
+      video: "BugraOrhan.mp4"
     },
     "2005": {
       id: 2005,

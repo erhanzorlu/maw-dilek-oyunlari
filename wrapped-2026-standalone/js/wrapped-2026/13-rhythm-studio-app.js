@@ -16,9 +16,10 @@
     {
       id: 1042,
       fullName: "Erhan Zorlu",
-      taken: 31,
-      fulfilled: 4,
+      taken: 28,
+      fulfilled: 0,
       familyCalls: 0,
+      hasFamilyCalls: true,
       events: 3,
       hospitalVisits: 2,
       officeSupport: 4,
@@ -26,7 +27,7 @@
       hasEducation: false,
       hasToys: false,
       hasSiteGame: true,
-      awardTitle: "",
+      awardTitle: "Site Mimarı",
       customUrl: ""
     },
     {
@@ -60,6 +61,7 @@
       taken: Math.max(0, parseInt(p.taken, 10) || 0),
       fulfilled: Math.max(0, parseInt(p.fulfilled, 10) || 0),
       familyCalls: Math.max(0, parseInt(p.familyCalls, 10) || 0),
+      hasFamilyCalls: Boolean(p.hasFamilyCalls || (parseInt(p.familyCalls, 10) || 0) > 0),
       events: Math.max(0, parseInt(p.events, 10) || (p.hasEvent ? 1 : 0)),
       hospitalVisits: Math.max(0, parseInt(p.hospitalVisits, 10) || (p.hasHospital ? 1 : 0)),
       officeSupport: Math.max(0, parseInt(p.officeSupport, 10) || (p.hasOffice ? 1 : 0)),
