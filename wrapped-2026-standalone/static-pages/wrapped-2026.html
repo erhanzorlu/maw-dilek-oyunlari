@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@600;700&family=Unbounded:wght@700;800;900&display=swap"
     rel="stylesheet" />
 
   <!-- All 10 animation stylesheets + 2027 Surprise Door -->
@@ -25,9 +25,9 @@
   <link rel="stylesheet" href="../css/wrapped-2026/17-oyuncak-mucitleri.css?v=1" />
   <link rel="stylesheet" href="../css/wrapped-2026/18-hastane.css?v=2" />
   <link rel="stylesheet" href="../css/wrapped-2026/19-site-oyun-ekibi.css?v=1" />
-  <link rel="stylesheet" href="../css/wrapped-2026/21-kapi-2027.css?v=3" />
+  <link rel="stylesheet" href="../css/wrapped-2026/21-kapi-2027.css?v=4" />
   <link rel="stylesheet" href="../css/wrapped-2026/22-erhan-satranc.css?v=1" />
-  <link rel="stylesheet" href="../css/wrapped-2026/24-sesli-karakter.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/24-sesli-karakter.css?v=2" />
 
   <style>
     *,
@@ -42,7 +42,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
         radial-gradient(circle at 22% 18%, rgba(45, 118, 224, 0.28), transparent 46%),
         radial-gradient(circle at 78% 82%, rgba(255, 207, 63, 0.2), transparent 46%),
@@ -263,11 +263,11 @@
 
     .wp-stat-label {
       margin: 0;
-      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-family: "Unbounded", "Archivo", sans-serif;
       font-weight: 800;
-      font-size: clamp(1.22rem, 0.92rem + 1.55vw, 1.52rem);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
+      font-size: clamp(0.96rem, 0.76rem + 1.05vw, 1.18rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
       text-wrap: balance;
     }
 
@@ -282,11 +282,11 @@
 
     .wp-stat-quote {
       margin: 0;
-      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
-      font-weight: 700;
-      font-size: clamp(0.92rem, 0.78rem + 0.78vw, 1.06rem);
-      line-height: 1.28;
-      letter-spacing: -0.02em;
+      font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 600;
+      font-size: clamp(0.86rem, 0.74rem + 0.62vw, 0.98rem);
+      line-height: 1.38;
+      letter-spacing: -0.01em;
       text-wrap: pretty;
       max-width: 34ch;
     }
@@ -344,15 +344,28 @@
 
     .wp-text-hero {
       margin: 0;
-      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-family: "Unbounded", "Archivo", sans-serif;
       font-weight: 800;
-      font-size: clamp(1.55rem, 1.05rem + 2.8vw, 2.05rem);
-      line-height: 1.18;
+      font-size: clamp(1.08rem, 0.84rem + 1.25vw, 1.38rem);
+      line-height: 1.26;
       letter-spacing: -0.03em;
       text-wrap: balance;
       color: #fffaf0;
       text-shadow: 0 6px 28px rgba(2, 8, 28, 0.65);
       animation: wpSlideUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+
+    .wp-text-sub {
+      margin: 0;
+      font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 500;
+      font-size: clamp(0.92rem, 0.8rem + 0.62vw, 1.04rem);
+      line-height: 1.46;
+      letter-spacing: -0.005em;
+      text-wrap: pretty;
+      max-width: 32ch;
+      color: rgba(255, 250, 240, 0.88);
+      animation: wpSlideUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
     }
 
     /* ---------- Dedicated Spotify-Wrapped Number Slides (Lava Lamp Editions!) ---------- */
@@ -638,11 +651,11 @@
     }
 
     .wp-num-big {
-      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
-      font-weight: 800;
-      font-size: clamp(98px, 27vw, 136px);
-      line-height: 0.88;
-      letter-spacing: -0.055em;
+      font-family: "Unbounded", "Archivo", sans-serif;
+      font-weight: 900;
+      font-size: clamp(4.1rem, 16.5vw, 5.7rem);
+      line-height: 0.94;
+      letter-spacing: -0.045em;
       font-variant-numeric: tabular-nums;
       color: #ffe055;
       text-shadow:
@@ -657,11 +670,11 @@
 
     .wp-num-caption {
       margin: 0;
-      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-family: "Unbounded", "Archivo", sans-serif;
       font-weight: 800;
-      font-size: clamp(23px, 6.2vw, 31px);
-      line-height: 1.12;
-      letter-spacing: -0.028em;
+      font-size: clamp(1.04rem, 0.8rem + 1.35vw, 1.42rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
       color: #fffbf0;
       text-shadow: 0 6px 22px rgba(4, 10, 32, 0.5);
       animation: wpSlideUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
@@ -750,22 +763,22 @@
 
     .wp-intro-name {
       margin: 0;
-      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
-      font-weight: 800;
-      font-size: clamp(30px, 8vw, 40px);
-      line-height: 1.06;
-      letter-spacing: -0.03em;
+      font-family: "Unbounded", "Archivo", sans-serif;
+      font-weight: 900;
+      font-size: clamp(25px, 6.8vw, 34px);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
       color: #ffe055;
       text-shadow: 0 6px 24px rgba(0, 8, 28, 0.6);
     }
 
     .wp-intro-sub {
       margin: 0;
-      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
-      font-weight: 700;
-      font-size: clamp(18px, 4.6vw, 22px);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+      font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 600;
+      font-size: clamp(17px, 4.4vw, 21px);
+      line-height: 1.26;
+      letter-spacing: -0.01em;
       color: #fff9e8;
       opacity: 0.92;
     }
@@ -821,11 +834,11 @@
 
     .wp-award-kicker {
       margin: 0;
-      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-weight: 700;
-      font-size: clamp(22px, 5.8vw, 28px);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      font-size: clamp(20px, 5.2vw, 25px);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
       color: #fff9e8;
       opacity: 0.9;
       animation: wpSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -833,10 +846,10 @@
 
     .wp-award-hero {
       margin: 0;
-      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
-      font-weight: 800;
-      font-size: clamp(34px, 9.6vw, 48px);
-      line-height: 1.04;
+      font-family: "Unbounded", "Archivo", sans-serif;
+      font-weight: 900;
+      font-size: clamp(28px, 7.8vw, 39px);
+      line-height: 1.1;
       letter-spacing: -0.035em;
       color: #FFE055;
       text-shadow:
@@ -847,11 +860,11 @@
 
     .wp-award-tail {
       margin: 0;
-      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-family: "Unbounded", "Archivo", sans-serif;
       font-weight: 800;
-      font-size: clamp(24px, 6.4vw, 32px);
-      line-height: 1.1;
-      letter-spacing: -0.025em;
+      font-size: clamp(20px, 5.4vw, 27px);
+      line-height: 1.16;
+      letter-spacing: -0.03em;
       color: #fffaf0;
       animation: wpSlideUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
     }
@@ -960,10 +973,10 @@
       z-index: 4;
       margin: 0;
       padding: 0 8px;
-      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-family: "Unbounded", "Archivo", sans-serif;
       font-weight: 800;
-      font-size: clamp(24px, 6.8vw, 34px);
-      line-height: 1.06;
+      font-size: clamp(20px, 5.6vw, 28px);
+      line-height: 1.14;
       letter-spacing: -0.03em;
       text-align: center;
       color: #EFE576;
@@ -1180,7 +1193,7 @@
 
     .wp-save-modal-hint {
       margin: 0;
-      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-weight: 700;
       font-size: 14.5px;
       line-height: 1.3;
@@ -1226,6 +1239,7 @@
       .wp-intro-text,
       .wp-text-spark,
       .wp-text-hero,
+      .wp-text-sub,
       .wp-award-kicker,
       .wp-award-hero,
       .wp-award-tail,
@@ -1279,7 +1293,7 @@
   </div>
 
   <!-- Volunteer dictionary + all 10 animation modules + 2027 Surprise Door -->
-  <script src="../js/wrapped-2026/volunteers-2026.js?v=14"></script>
+  <script src="../js/wrapped-2026/volunteers-2026.js?v=15"></script>
   <script src="../js/wrapped-2026/14-dilek-kasifi.js?v=2"></script>
   <script src="../js/wrapped-2026/15-super-yildiz.js?v=1"></script>
   <script src="../js/wrapped-2026/16-aracli-gonullu.js?v=1"></script>
@@ -1292,7 +1306,7 @@
   <script src="../js/wrapped-2026/23-site-oyun-ekibi.js?v=1"></script>
   <script src="../js/wrapped-2026/25-kapi-2027.js?v=5"></script>
   <script src="../js/wrapped-2026/26-erhan-satranc.js?v=1"></script>
-  <script src="../js/wrapped-2026/28-sesli-karakter.js?v=1"></script>
+  <script src="../js/wrapped-2026/28-sesli-karakter.js?v=2"></script>
 
   <script>
     (function (global) {
@@ -2015,6 +2029,7 @@
 
       function makeStoryIntroSlide(slug, text, variant, opts) {
         var cfg = opts || {};
+        var subText = cfg.sub ? '<p class="wp-text-sub">' + escapeXml(cfg.sub) + "</p>" : "";
 
         return {
           slug: slug,
@@ -2028,6 +2043,7 @@
                 '<div class="wp-text-content">' +
                   '<span class="wp-text-spark" aria-hidden="true">✦</span>' +
                   '<h1 class="wp-text-hero">' + escapeXml(text) + "</h1>" +
+                  subText +
                 "</div>" +
               "</div>";
             return mountQuietStars(el.querySelector("canvas"));
@@ -2685,12 +2701,12 @@
 
         // 2. Top playlist title in butter yellow
         var heading = formatPlaylistHeading(v.fullName);
-        var headFs = 78;
+        var headFs = 68;
         ctx.textAlign = "center";
         ctx.textBaseline = "alphabetic";
         ctx.fillStyle = "#EFE576";
-        while (headFs > 44) {
-          ctx.font = '800 ' + headFs + 'px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif';
+        while (headFs > 38) {
+          ctx.font = '800 ' + headFs + 'px "Unbounded", "Archivo", sans-serif';
           if (ctx.measureText(heading).width <= 940) break;
           headFs -= 2;
         }
@@ -2860,7 +2876,7 @@
         ctx.fillStyle = "rgba(239, 229, 118, 0.56)";
         ctx.textAlign = "center";
         ctx.textBaseline = "alphabetic";
-        ctx.font = '700 26px "IBM Plex Mono", "Plus Jakarta Sans", sans-serif';
+        ctx.font = '700 26px "IBM Plex Mono", "Archivo", sans-serif';
         ctx.fillText("MAKE-A-WISH TÜRKİYE · 2026", 540, 1660);
 
         var slug = v.fullName.toLowerCase()
@@ -2958,7 +2974,7 @@
         if (v.taken > 0) {
           doneCats.push("dilek_alimi");
           summaryStats.push({ value: v.taken, label: "Dilek Alımı" });
-          slides.push(makeNumberSlide("dilek-alimi-sayi", v.taken, "dilek alımı", "goo"));
+          slides.push(makeNumberSlide("dilek-alimi-sayi", v.taken, "dilek aldın", "goo"));
           slides.push({
             slug: "dilek-kasifi",
             tone: "light",
@@ -2974,7 +2990,7 @@
         if (v.fulfilled > 0) {
           doneCats.push("dilek_gerceklestirme");
           summaryStats.push({ value: v.fulfilled, label: "Gerçekleştirme" });
-          slides.push(makeNumberSlide("dilek-gerceklestirme-sayi", v.fulfilled, "dilek gerçekleştirme", "mesh", {
+          slides.push(makeNumberSlide("dilek-gerceklestirme-sayi", v.fulfilled, "dilek gerçekleştirdin", "mesh", {
             balloons: true,
             duration: 4400
           }));
@@ -2994,7 +3010,7 @@
           doneCats.push("aile_aramasi");
           if (v.familyCalls > 0) {
             summaryStats.push({ value: v.familyCalls, label: "Aile Araması" });
-            slides.push(makeNumberSlide("aile-aramasi-sayi", v.familyCalls, "aile araması", "mesh-rose"));
+            slides.push(makeNumberSlide("aile-aramasi-sayi", v.familyCalls, "aile aradın", "mesh-rose"));
           } else {
             summaryTags.push("Arama Ekibi");
           }
@@ -3013,9 +3029,12 @@
           summaryTags.push("Etkinlik");
           slides.push(makeStoryIntroSlide(
             "etkinlik-giris",
-            "Durgunluğa hiç gelemedin. Stantlardan çocuk etkinliklerine kadar her etkinlikte enerjinle ortamı canlandırdın.",
+            "Durgunluğa hiç gelemedin.",
             "event",
-            { duration: 4500 }
+            {
+              sub: "Stantlardan çocuk etkinliklerine kadar her etkinlikte enerjinle ortamı canlandırdın.",
+              duration: 4500
+            }
           ));
           slides.push({
             slug: "etkinlik",
@@ -3049,6 +3068,15 @@
         if (v.hasEducation) {
           doneCats.push("egitim_koordinasyon");
           summaryTags.push(v.educationLabel);
+          slides.push(makeStoryIntroSlide(
+            "egitim-koordinasyon-giris",
+            "İyi bir eğitim kusursuz bir hazırlıkla başlar.",
+            "education",
+            {
+              sub: "Eğitimlerde koordinasyonu sırtlandın, alanı kolaylaştırdın.",
+              duration: 4500
+            }
+          ));
           slides.push({
             slug: "egitim-koordinasyon",
             tone: "light",
@@ -3120,6 +3148,15 @@
         if (v.hasSiteGame) {
           doneCats.push("site_oyun_ekibi");
           summaryTags.push("Site Oyun Ekibi");
+          slides.push(makeStoryIntroSlide(
+            "site-oyun-ekibi-giris",
+            "Oyun kurucu dedikleri tam olarak sensin.",
+            "site-game",
+            {
+              sub: "Gönüllülerin çocuklarla bağ kurmasını sağlayan oyunları sen ürettin.",
+              duration: 4500
+            }
+          ));
           slides.push({
             slug: "site-oyun-ekibi",
             tone: "light",

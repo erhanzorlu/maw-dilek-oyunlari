@@ -231,6 +231,173 @@
     );
   }
 
+  function buildBoySvg(id) {
+    var ink = "#22183A";
+    var skin = "#FFDCC8";
+    var skinShade = "#F4BFA2";
+    var hair = "#4A2C1D";
+    var hairHi = "#734832";
+    var hairDark = "#301B11";
+    var hoodie = "#2E86E8";
+    var hoodieDark = "#1C5EB5";
+    var hoodieHi = "#75BCFF";
+    var collar = "#FF9E2C";
+    var collarDark = "#D97518";
+    var cheek = "#FF7896";
+    var star = "#FFCF3F";
+    var starHi = "#FFF4B8";
+    var starInk = "#D97518";
+
+    return (
+      '<svg class="sk-svg" viewBox="0 0 540 960" preserveAspectRatio="xMidYMid meet" role="img" ' +
+        'aria-label="Sesli mesajı okuyan sevimli erkek karakter ve Make-A-Wish yıldızı">' +
+        "<defs>" +
+          '<radialGradient id="skAura-' + id + '" cx="0.5" cy="0.46" r="0.5">' +
+            '<stop offset="0" stop-color="#FFE680" stop-opacity="0.42"/>' +
+            '<stop offset="0.48" stop-color="#58D6F8" stop-opacity="0.18"/>' +
+            '<stop offset="1" stop-color="#58D6F8" stop-opacity="0"/>' +
+          "</radialGradient>" +
+          '<radialGradient id="skStarFill-' + id + '" cx="0.42" cy="0.36" r="0.62">' +
+            '<stop offset="0" stop-color="#FFF078"/>' +
+            '<stop offset="0.65" stop-color="#FFCF3F"/>' +
+            '<stop offset="1" stop-color="#F29E22"/>' +
+          "</radialGradient>" +
+          '<linearGradient id="skHoodie-' + id + '" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0" stop-color="#4AA0FF"/>' +
+            '<stop offset="0.55" stop-color="' + hoodie + '"/>' +
+            '<stop offset="1" stop-color="' + hoodieDark + '"/>' +
+          "</linearGradient>" +
+          '<linearGradient id="skCollar-' + id + '" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0" stop-color="#FFB84D"/>' +
+            '<stop offset="1" stop-color="' + collar + '"/>' +
+          "</linearGradient>" +
+        "</defs>" +
+
+        // 1. Warm storybook halo behind the character
+        '<circle class="sk-aura" cx="270" cy="462" r="245" fill="url(#skAura-' + id + ')"/>' +
+
+        // 2. Pulsing voice-wave rings expanding outward while speaking!
+        '<g class="sk-waves" transform="translate(270 436)" fill="none" stroke-linecap="round">' +
+          '<circle class="sk-wave sk-wave-1" cx="0" cy="0" r="142" stroke="#FFE066" stroke-width="3.2" stroke-dasharray="14 14" opacity="0.24"/>' +
+          '<circle class="sk-wave sk-wave-2" cx="0" cy="0" r="176" stroke="#66EED8" stroke-width="2.6" stroke-dasharray="10 18" opacity="0.18"/>' +
+          '<circle class="sk-wave sk-wave-3" cx="0" cy="0" r="210" stroke="#78C2FF" stroke-width="2.2" stroke-dasharray="8 20" opacity="0.14"/>' +
+        "</g>" +
+
+        // 3. Little Floating Make-A-Wish Companion Star listening happily on upper right!
+        '<g class="sk-companion" transform="translate(428 292)">' +
+          '<path d="' + starPath(0, 0, 44, 21, -8, 5) + '" fill="url(#skStarFill-' + id + ')" stroke="' + starInk + '" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"/>' +
+          '<path d="M -10 -18 Q -4 -26 4 -18" fill="none" stroke="' + starHi + '" stroke-width="4" stroke-linecap="round" opacity="0.8"/>' +
+          '<g class="sk-star-eyes">' +
+            '<ellipse cx="-10" cy="-2" rx="3.4" ry="4.8" fill="#2A1B14"/>' +
+            '<ellipse cx="10" cy="-2" rx="3.4" ry="4.8" fill="#2A1B14"/>' +
+            '<circle cx="-8.8" cy="-3.8" r="1.3" fill="#FFFFFF"/>' +
+            '<circle cx="11.2" cy="-3.8" r="1.3" fill="#FFFFFF"/>' +
+          "</g>" +
+          '<ellipse cx="-17" cy="6" rx="4.6" ry="2.8" fill="' + cheek + '" opacity="0.62"/>' +
+          '<ellipse cx="17" cy="6" rx="4.6" ry="2.8" fill="' + cheek + '" opacity="0.62"/>' +
+          '<path d="M -6 6 Q 0 13 6 6" fill="none" stroke="#C93B2B" stroke-width="2.5" stroke-linecap="round"/>' +
+        "</g>" +
+
+        // 4. Main Storybook Talking Boy Character (centered nicely above bottom HUD!)
+        '<g class="sk-hero" transform="translate(270 506)">' +
+
+          // Soft shadow cushion beneath torso
+          '<ellipse cx="0" cy="242" rx="136" ry="22" fill="#040B24" opacity="0.42"/>' +
+
+          // Cozy Make-A-Wish Royal-Blue Hoodie & Shoulders
+          '<g class="sk-body">' +
+            '<path d="M -102 118 C -118 152, -124 206, -118 236 Q 0 258 118 236 C 124 206, 118 152, 102 118 ' +
+              'C 74 82, 34 74, 0 74 C -34 74, -74 82, -102 118 Z" fill="url(#skHoodie-' + id + ')" stroke="' + ink + '" stroke-width="4.2" stroke-linejoin="round"/>' +
+            // Hoodie risograph highlight & soft shading
+            '<path d="M -82 134 Q -92 182 -86 222" fill="none" stroke="' + hoodieHi + '" stroke-width="6.5" stroke-linecap="round" opacity="0.52"/>' +
+            '<path d="M 82 134 Q 92 182 86 222" fill="none" stroke="' + hoodieDark + '" stroke-width="7" stroke-linecap="round" opacity="0.38"/>' +
+            // Golden Make-A-Wish Star Patch on Hoodie Chest!
+            '<path d="' + starPath(0, 170, 26, 12, 0, 5) + '" fill="' + star + '" stroke="' + starInk + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+            '<path d="' + starPath(0, 170, 11, 5, 0, 5) + '" fill="' + starHi + '" opacity="0.72"/>' +
+
+            // Warm Amber-Gold Hoodie Neck Collar & Playful Drawstrings
+            '<path d="M -56 78 Q 0 114 56 78 C 64 94, 58 112, 44 118 Q 0 136 -44 118 C -58 112, -64 94, -56 78 Z" ' +
+              'fill="url(#skCollar-' + id + ')" stroke="' + ink + '" stroke-width="3.6" stroke-linejoin="round"/>' +
+            '<path d="M -22 118 L -26 148 M 22 118 L 26 148" stroke="#FFF4D0" stroke-width="4" stroke-linecap="round"/>' +
+            '<circle cx="-26" cy="150" r="4" fill="' + collarDark + '" stroke="' + ink + '" stroke-width="1.8"/>' +
+            '<circle cx="26" cy="150" r="4" fill="' + collarDark + '" stroke="' + ink + '" stroke-width="1.8"/>' +
+
+            // Left warm resting arm
+            '<path d="M -98 128 C -130 160, -134 202, -108 226 C -90 238, -72 222, -78 198 C -82 176, -78 152, -72 136 Z" ' +
+              'fill="' + hoodie + '" stroke="' + ink + '" stroke-width="3.8" stroke-linejoin="round"/>' +
+
+            // Right expressive speaking hand (waves joyfully while talking!)
+            '<g class="sk-hand-r" transform="translate(86 146)">' +
+              '<path d="M -12 -14 C 22 4, 48 16, 60 -16 C 68 -36, 46 -44, 34 -26 C 24 -12, 10 -6, -8 -20 Z" ' +
+                'fill="' + hoodie + '" stroke="' + ink + '" stroke-width="3.8" stroke-linejoin="round"/>' +
+              '<g transform="translate(52 -32) rotate(12)">' +
+                '<ellipse cx="0" cy="0" rx="16" ry="15" fill="' + skin + '" stroke="' + ink + '" stroke-width="3.2"/>' +
+                '<ellipse cx="-14" cy="-2" rx="6" ry="8" transform="rotate(-24 -14 -2)" fill="' + skin + '" stroke="' + ink + '" stroke-width="2.6"/>' +
+                '<path d="' + starPath(12, -22, 12, 5.2, 10, 5) + '" fill="' + star + '" stroke="' + starInk + '" stroke-width="1.8" stroke-linejoin="round"/>' +
+              "</g>" +
+            "</g>" +
+          "</g>" +
+
+          // Neck
+          '<path d="M -21 46 L 21 46 L 23 88 Q 0 98 -23 88 Z" fill="' + skinShade + '" stroke="' + ink + '" stroke-width="3.4"/>' +
+
+          // --- EXPRESSIVE ANIMATED HEAD (nods & tilts gently with voice!) ---
+          '<g class="sk-head" transform="translate(0 -44)">' +
+
+            // Cute ears
+            '<circle cx="-88" cy="10" r="18" fill="' + skin + '" stroke="' + ink + '" stroke-width="3.6"/>' +
+            '<path d="M -92 6 Q -84 10 -89 16" fill="none" stroke="' + skinShade + '" stroke-width="3" stroke-linecap="round"/>' +
+            '<circle cx="88" cy="10" r="18" fill="' + skin + '" stroke="' + ink + '" stroke-width="3.6"/>' +
+            '<path d="M 92 6 Q 84 10 89 16" fill="none" stroke="' + skinShade + '" stroke-width="3" stroke-linecap="round"/>' +
+
+            // Warm round storybook face
+            '<ellipse cx="0" cy="4" rx="88" ry="94" fill="' + skin + '" stroke="' + ink + '" stroke-width="4.2"/>' +
+            '<path d="M -38 -56 Q 0 -68 38 -56" fill="none" stroke="#FFF4EB" stroke-width="7" stroke-linecap="round" opacity="0.65"/>' +
+
+            // Rosy cheeks + cute nose
+            '<ellipse cx="-52" cy="26" rx="17" ry="10.5" fill="' + cheek + '" opacity="0.48"/>' +
+            '<ellipse cx="52" cy="26" rx="17" ry="10.5" fill="' + cheek + '" opacity="0.48"/>' +
+            '<path d="M -4 14 Q 0 21 5 14" fill="none" stroke="#D98B6C" stroke-width="3.2" stroke-linecap="round"/>' +
+
+            // Expressive slightly fuller boy eyebrows
+            '<g class="sk-brows">' +
+              '<path d="M -54 -25 Q -36 -34 -18 -25" fill="none" stroke="' + hairDark + '" stroke-width="5.2" stroke-linecap="round"/>' +
+              '<path d="M 18 -25 Q 36 -34 54 -25" fill="none" stroke="' + hairDark + '" stroke-width="5.2" stroke-linecap="round"/>' +
+            "</g>" +
+
+            // Big warm sparkling storybook eyes (blinking!)
+            '<g class="sk-eyes">' +
+              '<ellipse cx="-36" cy="-2" rx="11.5" ry="14" fill="#2A1B14"/>' +
+              '<ellipse cx="36" cy="-2" rx="11.5" ry="14" fill="#2A1B14"/>' +
+              '<circle cx="-31.5" cy="-7.2" r="4.3" fill="#FFFFFF"/>' +
+              '<circle cx="40.5" cy="-7.2" r="4.3" fill="#FFFFFF"/>' +
+              '<circle cx="-39.5" cy="4.2" r="2.0" fill="#FFFFFF" opacity="0.84"/>' +
+              '<circle cx="32.5" cy="4.2" r="2.0" fill="#FFFFFF" opacity="0.84"/>' +
+            "</g>" +
+
+            // --- REAL-TIME LIP-SYNC MOUTH RIG ---
+            '<g transform="translate(0 44)">' +
+              '<path class="sk-mouth-idle" d="M -22 -2 Q 0 16 22 -2" fill="none" stroke="#B82B36" stroke-width="4.2" stroke-linecap="round"/>' +
+              '<g class="sk-mouth-open" transform="scale(1 0.05)" opacity="0">' +
+                '<path d="M -24 -6 Q 0 -10 24 -6 C 24 18, 13 28, 0 28 C -13 28, -24 18, -24 -6 Z" fill="#C42838" stroke="' + ink + '" stroke-width="3" stroke-linejoin="round"/>' +
+                '<path d="M -16 -5 Q 0 -2 16 -5 L 14 2 Q 0 4 -14 2 Z" fill="#FFFFFF"/>' +
+                '<ellipse cx="0" cy="18" rx="12" ry="7.5" fill="#FF8C9A"/>' +
+              "</g>" +
+            "</g>" +
+
+            // Playful Tousled Short Boy Hair with Fluffy Top Quiff Tufts!
+            '<path d="M -92 -4 C -98 -56, -72 -102, -28 -116 C -14 -132, 16 -130, 32 -114 ' +
+              'C 62 -116, 98 -82, 92 -4 C 82 -26, 76 -42, 62 -52 ' +
+              'C 42 -62, 16 -64, -4 -48 C -24 -60, -52 -58, -72 -44 C -82 -34, -86 -20, -92 -4 Z" ' +
+              'fill="' + hair + '" stroke="' + ink + '" stroke-width="4.2" stroke-linejoin="round"/>' +
+            // Energetic hair quiff highlight waves
+            '<path d="M -56 -82 Q -12 -104 36 -86 M -26 -104 Q 4 -116 26 -102" fill="none" stroke="' + hairHi + '" stroke-width="6" stroke-linecap="round" opacity="0.65"/>' +
+          "</g>" +
+        "</g>" +
+      "</svg>"
+    );
+  }
+
   function mount(container, options) {
     if (!container) return null;
     var opts = options || {};
@@ -243,12 +410,15 @@
     var audioFile = String(opts.src || "").trim();
     var src = /^(https?:|\/|\.\.)/.test(audioFile) ? audioFile : ("../assets/videos/" + audioFile);
 
+    var charType = String(opts.character || "girl").toLowerCase();
+    var charSvg = charType === "boy" ? buildBoySvg(id) : buildGirlSvg(id);
+
     var stage = document.createElement("div");
     stage.className = "sk-stage";
     stage.innerHTML =
       '<canvas class="sk-canvas" aria-hidden="true"></canvas>' +
       '<div class="sk-halftone" aria-hidden="true"></div>' +
-      buildGirlSvg(id) +
+      charSvg +
       '<div class="sk-hud">' +
         '<div class="sk-eq" aria-hidden="true">' +
           '<span class="sk-eq-bar"></span>' +
