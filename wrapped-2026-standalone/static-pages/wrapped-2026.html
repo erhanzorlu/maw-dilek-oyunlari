@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -9,7 +10,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
 
   <!-- All 10 animation stylesheets + 2027 Surprise Door -->
   <link rel="stylesheet" href="../css/wrapped-2026/10-dilek-kasifi.css?v=1" />
@@ -26,9 +29,14 @@
   <link rel="stylesheet" href="../css/wrapped-2026/22-erhan-satranc.css?v=1" />
 
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       width: 100%;
       height: 100%;
@@ -41,8 +49,19 @@
       display: grid;
       place-items: center;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
+    }
+
+    .wp-phone,
+    .wp-phone * {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* ---------- 9:16 Mobile Story Viewport Shell ---------- */
@@ -82,17 +101,21 @@
       transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .wp-stage-host.is-fading { opacity: 0; }
+    .wp-stage-host.is-fading {
+      opacity: 0;
+    }
 
     /* Clean vertical framing for landscape-viewBox animations */
     .wp-stage-host[data-frame="wide-dk"] .dk-svg {
       transform: scale(1.25) translateY(-2%);
       transform-origin: center center;
     }
+
     .wp-stage-host[data-frame="wide-sy"] .sy-svg {
       transform: scale(1.22) translate(-3%, -2%);
       transform-origin: center center;
     }
+
     .wp-stage-host[data-frame="wide-ag"] .ag-svg {
       transform: scale(1.20) translate(-2%, -2%);
       transform-origin: center center;
@@ -160,7 +183,9 @@
       transition: transform 0.14s ease, background 0.3s ease, color 0.3s ease;
     }
 
-    .wp-icon-btn:active { transform: scale(0.92); }
+    .wp-icon-btn:active {
+      transform: scale(0.92);
+    }
 
     .wp-phone[data-tone="dark"] .wp-icon-btn {
       background: rgba(8, 22, 56, 0.56);
@@ -289,36 +314,46 @@
     }
 
     .wp-mesh-orb--1 {
-      width: 68%; height: 42%;
-      left: -8%; top: 8%;
+      width: 68%;
+      height: 42%;
+      left: -8%;
+      top: 8%;
       background: radial-gradient(circle, #ffd54f 0%, rgba(255, 190, 60, 0) 72%);
       animation: wpOrbA 9.5s ease-in-out infinite;
     }
 
     .wp-mesh-orb--2 {
-      width: 74%; height: 46%;
-      right: -14%; top: 34%;
+      width: 74%;
+      height: 46%;
+      right: -14%;
+      top: 34%;
       background: radial-gradient(circle, #3be0c4 0%, rgba(59, 224, 196, 0) 72%);
       animation: wpOrbB 11.5s ease-in-out infinite;
     }
 
     .wp-mesh-orb--3 {
-      width: 78%; height: 44%;
-      left: 8%; bottom: 4%;
+      width: 78%;
+      height: 44%;
+      left: 8%;
+      bottom: 4%;
       background: radial-gradient(circle, #ff9638 0%, rgba(255, 150, 56, 0) 72%);
       animation: wpOrbC 10.5s ease-in-out infinite;
     }
 
     .wp-mesh-orb--4 {
-      width: 62%; height: 38%;
-      left: 24%; top: 24%;
+      width: 62%;
+      height: 38%;
+      left: 24%;
+      top: 24%;
       background: radial-gradient(circle, #3a82ff 0%, rgba(58, 130, 255, 0) 72%);
       animation: wpOrbD 8.8s ease-in-out infinite;
     }
 
     .wp-mesh-orb--5 {
-      width: 56%; height: 34%;
-      right: 10%; bottom: 16%;
+      width: 56%;
+      height: 34%;
+      right: 10%;
+      bottom: 16%;
       background: radial-gradient(circle, #ffe885 0%, rgba(255, 232, 133, 0) 72%);
       animation: wpOrbA 12.2s ease-in-out infinite reverse;
     }
@@ -327,6 +362,7 @@
     .wp-num-slide--mesh-rose .wp-mesh-orb--2 {
       background: radial-gradient(circle, #ff6e9c 0%, rgba(255, 110, 156, 0) 72%);
     }
+
     .wp-num-slide--mesh-rose .wp-mesh-orb--4 {
       background: radial-gradient(circle, #9a86ff 0%, rgba(154, 134, 255, 0) 72%);
     }
@@ -336,23 +372,51 @@
     }
 
     @keyframes wpOrbA {
-      0%, 100% { transform: translate3d(0%, 0%, 0) scale(1); }
-      50%      { transform: translate3d(24%, 18%, 0) scale(1.18); }
+
+      0%,
+      100% {
+        transform: translate3d(0%, 0%, 0) scale(1);
+      }
+
+      50% {
+        transform: translate3d(24%, 18%, 0) scale(1.18);
+      }
     }
 
     @keyframes wpOrbB {
-      0%, 100% { transform: translate3d(0%, 0%, 0) scale(1.06); }
-      50%      { transform: translate3d(-26%, -16%, 0) scale(0.92); }
+
+      0%,
+      100% {
+        transform: translate3d(0%, 0%, 0) scale(1.06);
+      }
+
+      50% {
+        transform: translate3d(-26%, -16%, 0) scale(0.92);
+      }
     }
 
     @keyframes wpOrbC {
-      0%, 100% { transform: translate3d(0%, 0%, 0) scale(1); }
-      50%      { transform: translate3d(18%, -22%, 0) scale(1.15); }
+
+      0%,
+      100% {
+        transform: translate3d(0%, 0%, 0) scale(1);
+      }
+
+      50% {
+        transform: translate3d(18%, -22%, 0) scale(1.15);
+      }
     }
 
     @keyframes wpOrbD {
-      0%, 100% { transform: translate3d(0%, 0%, 0) scale(0.96); }
-      50%      { transform: translate3d(-18%, 20%, 0) scale(1.14); }
+
+      0%,
+      100% {
+        transform: translate3d(0%, 0%, 0) scale(0.96);
+      }
+
+      50% {
+        transform: translate3d(-18%, 20%, 0) scale(1.14);
+      }
     }
 
     .wp-num-content {
@@ -395,12 +459,20 @@
     }
 
     @keyframes wpNumLand {
-      0%   { transform: scale(1); }
-      45%  { transform: scale(1.08); }
-      100% { transform: scale(1); }
+      0% {
+        transform: scale(1);
+      }
+
+      45% {
+        transform: scale(1.08);
+      }
+
+      100% {
+        transform: scale(1);
+      }
     }
 
-    /* ---------- Opening Slide (Pouch Star + Clean Personal Greeting) ---------- */
+    /* ---------- Opening Slide (Clean Centered Personal Greeting) ---------- */
     .wp-intro-slide {
       position: relative;
       width: 100%;
@@ -408,8 +480,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-end;
-      padding: 84px 28px clamp(52px, 12%, 96px);
+      justify-content: center;
+      padding: 80px 28px;
       text-align: center;
       overflow: hidden;
       background:
@@ -458,10 +530,12 @@
     .wp-intro-text {
       position: relative;
       z-index: 4;
+      width: 100%;
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       animation: wpSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
@@ -469,7 +543,7 @@
       margin: 0;
       font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
       font-weight: 800;
-      font-size: clamp(26px, 6.8vw, 34px);
+      font-size: clamp(30px, 8vw, 40px);
       line-height: 1.06;
       letter-spacing: -0.03em;
       color: #ffe055;
@@ -503,7 +577,9 @@
       transition: transform 0.15s ease;
     }
 
-    .wp-door-next:active { transform: scale(0.96); }
+    .wp-door-next:active {
+      transform: scale(0.96);
+    }
 
     /* ---------- Final Slide: Minimalist Award + Shareable 1080x1920 Summary Card ---------- */
     .wp-final-slide {
@@ -659,7 +735,9 @@
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    .wp-cta:active { transform: scale(0.97); }
+    .wp-cta:active {
+      transform: scale(0.97);
+    }
 
     .wp-cta--gold {
       background: linear-gradient(135deg, #ffe56b 0%, #f5bc24 100%);
@@ -681,15 +759,19 @@
       z-index: 12;
       display: grid;
       grid-template-columns: 34% 66%;
+      touch-action: none;
     }
 
-    .wp-tap-zones.is-disabled { pointer-events: none; }
+    .wp-tap-zones.is-disabled {
+      pointer-events: none;
+    }
 
     .wp-zone {
       background: transparent;
       border: none;
       padding: 0;
       cursor: pointer;
+      touch-action: none;
     }
 
     .wp-paused-pill {
@@ -736,31 +818,71 @@
       z-index: 30;
     }
 
-    .wp-desk-nav--prev { left: max(16px, calc(50% - 310px)); }
-    .wp-desk-nav--next { right: max(16px, calc(50% - 310px)); }
-    @media (max-width: 680px) { .wp-desk-nav { display: none; } }
+    .wp-desk-nav--prev {
+      left: max(16px, calc(50% - 310px));
+    }
+
+    .wp-desk-nav--next {
+      right: max(16px, calc(50% - 310px));
+    }
+
+    @media (max-width: 680px) {
+      .wp-desk-nav {
+        display: none;
+      }
+    }
 
     @keyframes wpSlideUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @keyframes wpPop {
-      from { opacity: 0; transform: scale(0.84) translateY(10px); }
-      to   { opacity: 1; transform: scale(1) translateY(0); }
+      from {
+        opacity: 0;
+        transform: scale(0.84) translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
 
     @keyframes wpBlink {
-      0%, 91%, 100% { transform: scaleY(1); }
-      94.5% { transform: scaleY(0.12); }
+
+      0%,
+      91%,
+      100% {
+        transform: scaleY(1);
+      }
+
+      94.5% {
+        transform: scaleY(0.12);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .wp-stage-host { transition: none; }
-      .wp-intro-text, .wp-summary-card, .wp-stat-num { animation: none; }
+      .wp-stage-host {
+        transition: none;
+      }
+
+      .wp-intro-text,
+      .wp-summary-card,
+      .wp-stat-num {
+        animation: none;
+      }
     }
   </style>
 </head>
+
 <body>
   <button type="button" class="wp-desk-nav wp-desk-nav--prev" id="wpDeskPrev" aria-label="Önceki sahne">‹</button>
   <button type="button" class="wp-desk-nav wp-desk-nav--next" id="wpDeskNext" aria-label="Sonraki sahne">›</button>
@@ -776,7 +898,8 @@
     <header class="wp-top">
       <div class="wp-bars" id="wpBars" aria-hidden="true"></div>
       <div class="wp-top-row">
-        <button type="button" class="wp-icon-btn" id="wpPauseBtn" aria-label="Duraklat / Oynat" title="Duraklat / Oynat">❚❚</button>
+        <button type="button" class="wp-icon-btn" id="wpPauseBtn" aria-label="Duraklat / Oynat"
+          title="Duraklat / Oynat">❚❚</button>
       </div>
     </header>
 
@@ -848,7 +971,7 @@
                 }
               }
             }
-          } catch (_) {}
+          } catch (_) { }
         }
 
         // Default preview: Gurbet Atış (#2001)
@@ -870,35 +993,35 @@
       function buildPouchStarSVG() {
         return (
           '<svg width="144" height="132" viewBox="0 0 180 165" aria-hidden="true">' +
-            "<defs>" +
-              '<filter id="wpCrayonStar" x="-12%" y="-12%" width="124%" height="124%">' +
-                '<feTurbulence class="wp-star-boil" type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="2" result="n"/>' +
-                '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>' +
-              "</filter>" +
-              '<radialGradient id="wpStarFill" cx="44%" cy="38%" r="62%">' +
-                '<stop offset="0%" stop-color="#FFE42E"/>' +
-                '<stop offset="68%" stop-color="#FFD00B"/>' +
-                '<stop offset="100%" stop-color="#F5B800"/>' +
-              "</radialGradient>" +
-            "</defs>" +
-            '<g filter="url(#wpCrayonStar)">' +
-              '<path d="M84 14 C89 14 97 44 106 54 C118 60 156 54 162 60 C166 66 138 89 135 103 C135 117 159 136 156 142 C151 149 112 142 94 134 C76 136 37 154 30 148 C25 142 46 113 44 98 C39 84 12 62 15 53 C19 45 55 58 67 52 C74 44 79 14 84 14 Z" fill="url(#wpStarFill)"/>' +
-              '<path d="M82 28 C78 44 72 56 60 62" fill="none" stroke="#FFF494" stroke-width="5" stroke-linecap="round" opacity="0.65"/>' +
-              '<path d="M46 53 C57 78 81 98 112 106 L139 109 L137 116 L108 114 C74 105 49 84 39 56 Z" fill="#D94912"/>' +
-              '<path d="M98 99 C104 94 126 95 133 102 C137 116 131 134 116 136 C101 137 93 118 98 99 Z" fill="#C93D0D"/>' +
-              '<path d="M97 99 C106 94 126 96 133 103 C128 114 106 115 97 104 Z" fill="#E6571C"/>' +
-              '<circle cx="115" cy="111" r="2.2" fill="#9E2706"/>' +
-              '<path d="M122 117 L124 121 L128 123 L124 125 L122 129 L120 125 L116 123 L120 121 Z" fill="#FFE03A"/>' +
-              '<circle cx="113" cy="121" r="2" fill="#5BC8FF"/>' +
-              '<g class="wp-intro-star-eyes">' +
-                '<circle cx="67" cy="74" r="5.6" fill="#17120E"/>' +
-                '<circle cx="105" cy="80" r="5.6" fill="#17120E"/>' +
-                '<circle cx="65.4" cy="72" r="1.4" fill="#FFFFFF" opacity="0.82"/>' +
-                '<circle cx="103.4" cy="78" r="1.4" fill="#FFFFFF" opacity="0.82"/>' +
-              "</g>" +
-              '<circle cx="86" cy="76" r="5.2" fill="none" stroke="#E56312" stroke-width="2.5"/>' +
-              '<path d="M75 84 Q84 93 94 86" fill="none" stroke="#E05710" stroke-width="2.6" stroke-linecap="round"/>' +
-            "</g>" +
+          "<defs>" +
+          '<filter id="wpCrayonStar" x="-12%" y="-12%" width="124%" height="124%">' +
+          '<feTurbulence class="wp-star-boil" type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="2" result="n"/>' +
+          '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>' +
+          "</filter>" +
+          '<radialGradient id="wpStarFill" cx="44%" cy="38%" r="62%">' +
+          '<stop offset="0%" stop-color="#FFE42E"/>' +
+          '<stop offset="68%" stop-color="#FFD00B"/>' +
+          '<stop offset="100%" stop-color="#F5B800"/>' +
+          "</radialGradient>" +
+          "</defs>" +
+          '<g filter="url(#wpCrayonStar)">' +
+          '<path d="M84 14 C89 14 97 44 106 54 C118 60 156 54 162 60 C166 66 138 89 135 103 C135 117 159 136 156 142 C151 149 112 142 94 134 C76 136 37 154 30 148 C25 142 46 113 44 98 C39 84 12 62 15 53 C19 45 55 58 67 52 C74 44 79 14 84 14 Z" fill="url(#wpStarFill)"/>' +
+          '<path d="M82 28 C78 44 72 56 60 62" fill="none" stroke="#FFF494" stroke-width="5" stroke-linecap="round" opacity="0.65"/>' +
+          '<path d="M46 53 C57 78 81 98 112 106 L139 109 L137 116 L108 114 C74 105 49 84 39 56 Z" fill="#D94912"/>' +
+          '<path d="M98 99 C104 94 126 95 133 102 C137 116 131 134 116 136 C101 137 93 118 98 99 Z" fill="#C93D0D"/>' +
+          '<path d="M97 99 C106 94 126 96 133 103 C128 114 106 115 97 104 Z" fill="#E6571C"/>' +
+          '<circle cx="115" cy="111" r="2.2" fill="#9E2706"/>' +
+          '<path d="M122 117 L124 121 L128 123 L124 125 L122 129 L120 125 L116 123 L120 121 Z" fill="#FFE03A"/>' +
+          '<circle cx="113" cy="121" r="2" fill="#5BC8FF"/>' +
+          '<g class="wp-intro-star-eyes">' +
+          '<circle cx="67" cy="74" r="5.6" fill="#17120E"/>' +
+          '<circle cx="105" cy="80" r="5.6" fill="#17120E"/>' +
+          '<circle cx="65.4" cy="72" r="1.4" fill="#FFFFFF" opacity="0.82"/>' +
+          '<circle cx="103.4" cy="78" r="1.4" fill="#FFFFFF" opacity="0.82"/>' +
+          "</g>" +
+          '<circle cx="86" cy="76" r="5.2" fill="none" stroke="#E56312" stroke-width="2.5"/>' +
+          '<path d="M75 84 Q84 93 94 86" fill="none" stroke="#E05710" stroke-width="2.6" stroke-linecap="round"/>' +
+          "</g>" +
           "</svg>"
         );
       }
@@ -935,10 +1058,10 @@
 
         var TRAIL_PALETTE = [
           { kind: "diamond", col: "#FF681A" }, { kind: "diamond", col: "#2EA4F2" },
-          { kind: "star5",   col: "#FFE224" }, { kind: "star5",   col: "#B2EA32" },
-          { kind: "asterisk",col: "#AEE62E" }, { kind: "asterisk",col: "#F7A6CB" },
-          { kind: "ring",    col: "#FFE224" }, { kind: "ring",    col: "#48C6F0" },
-          { kind: "plus",    col: "#F7A6CB" }, { kind: "dot",     col: "#FF7824" }
+          { kind: "star5", col: "#FFE224" }, { kind: "star5", col: "#B2EA32" },
+          { kind: "asterisk", col: "#AEE62E" }, { kind: "asterisk", col: "#F7A6CB" },
+          { kind: "ring", col: "#FFE224" }, { kind: "ring", col: "#48C6F0" },
+          { kind: "plus", col: "#F7A6CB" }, { kind: "dot", col: "#FF7824" }
         ];
         var trail = [];
         var emitAcc = 0;
@@ -1156,39 +1279,39 @@
       function buildGooLavaSVG(uid) {
         return (
           '<svg class="wp-goo-svg" viewBox="0 0 540 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-            "<defs>" +
-              '<filter id="wpGoo-' + uid + '" x="-20%" y="-20%" width="140%" height="140%">' +
-                '<feGaussianBlur in="SourceGraphic" stdDeviation="20" result="blur"/>' +
-                '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="goo"/>' +
-                '<feComposite in="SourceGraphic" in2="goo" operator="atop"/>' +
-              "</filter>" +
-              '<linearGradient id="wpLavaWarm-' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
-                '<stop offset="0%" stop-color="#FF9C38"/>' +
-                '<stop offset="52%" stop-color="#FF6F7D"/>' +
-                '<stop offset="100%" stop-color="#FFBA26"/>' +
-              "</linearGradient>" +
-              '<linearGradient id="wpLavaMint-' + uid + '" x1="0" y1="1" x2="1" y2="0">' +
-                '<stop offset="0%" stop-color="#2FC6AF"/>' +
-                '<stop offset="100%" stop-color="#69E6C8"/>' +
-              "</linearGradient>" +
-            "</defs>" +
-            // Group 1: Warm tangerine-coral merging lava wax drops + top/bottom wax pools!
-            '<g filter="url(#wpGoo-' + uid + ')" fill="url(#wpLavaWarm-' + uid + ')" opacity="0.88">' +
-              '<ellipse cx="270" cy="952" rx="310" ry="76"/>' +
-              '<ellipse cx="270" cy="8" rx="250" ry="52"/>' +
-              '<circle class="wp-blob" data-idx="0" cx="150" cy="780" r="82"/>' +
-              '<circle class="wp-blob" data-idx="1" cx="380" cy="640" r="96"/>' +
-              '<circle class="wp-blob" data-idx="2" cx="250" cy="460" r="72"/>' +
-              '<circle class="wp-blob" data-idx="3" cx="140" cy="240" r="88"/>' +
-              '<circle class="wp-blob" data-idx="4" cx="395" cy="180" r="66"/>' +
-              '<circle class="wp-blob" data-idx="5" cx="290" cy="830" r="64"/>' +
-            "</g>" +
-            // Group 2: Playful mint-teal secondary liquid droplets (Dilek Kaşifi shirt accent!)
-            '<g filter="url(#wpGoo-' + uid + ')" fill="url(#wpLavaMint-' + uid + ')" opacity="0.56">' +
-              '<circle class="wp-blob" data-idx="6" cx="420" cy="760" r="68"/>' +
-              '<circle class="wp-blob" data-idx="7" cx="120" cy="510" r="62"/>' +
-              '<circle class="wp-blob" data-idx="8" cx="330" cy="260" r="54"/>' +
-            "</g>" +
+          "<defs>" +
+          '<filter id="wpGoo-' + uid + '" x="-20%" y="-20%" width="140%" height="140%">' +
+          '<feGaussianBlur in="SourceGraphic" stdDeviation="20" result="blur"/>' +
+          '<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="goo"/>' +
+          '<feComposite in="SourceGraphic" in2="goo" operator="atop"/>' +
+          "</filter>" +
+          '<linearGradient id="wpLavaWarm-' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="#FF9C38"/>' +
+          '<stop offset="52%" stop-color="#FF6F7D"/>' +
+          '<stop offset="100%" stop-color="#FFBA26"/>' +
+          "</linearGradient>" +
+          '<linearGradient id="wpLavaMint-' + uid + '" x1="0" y1="1" x2="1" y2="0">' +
+          '<stop offset="0%" stop-color="#2FC6AF"/>' +
+          '<stop offset="100%" stop-color="#69E6C8"/>' +
+          "</linearGradient>" +
+          "</defs>" +
+          // Group 1: Warm tangerine-coral merging lava wax drops + top/bottom wax pools!
+          '<g filter="url(#wpGoo-' + uid + ')" fill="url(#wpLavaWarm-' + uid + ')" opacity="0.88">' +
+          '<ellipse cx="270" cy="952" rx="310" ry="76"/>' +
+          '<ellipse cx="270" cy="8" rx="250" ry="52"/>' +
+          '<circle class="wp-blob" data-idx="0" cx="150" cy="780" r="82"/>' +
+          '<circle class="wp-blob" data-idx="1" cx="380" cy="640" r="96"/>' +
+          '<circle class="wp-blob" data-idx="2" cx="250" cy="460" r="72"/>' +
+          '<circle class="wp-blob" data-idx="3" cx="140" cy="240" r="88"/>' +
+          '<circle class="wp-blob" data-idx="4" cx="395" cy="180" r="66"/>' +
+          '<circle class="wp-blob" data-idx="5" cx="290" cy="830" r="64"/>' +
+          "</g>" +
+          // Group 2: Playful mint-teal secondary liquid droplets (Dilek Kaşifi shirt accent!)
+          '<g filter="url(#wpGoo-' + uid + ')" fill="url(#wpLavaMint-' + uid + ')" opacity="0.56">' +
+          '<circle class="wp-blob" data-idx="6" cx="420" cy="760" r="68"/>' +
+          '<circle class="wp-blob" data-idx="7" cx="120" cy="510" r="62"/>' +
+          '<circle class="wp-blob" data-idx="8" cx="330" cy="260" r="54"/>' +
+          "</g>" +
           "</svg>"
         );
       }
@@ -1472,23 +1595,23 @@
               ? buildGooLavaSVG(++gooInstanceCount)
               : (
                 '<div class="wp-mesh-layer" aria-hidden="true">' +
-                  '<div class="wp-mesh-orb wp-mesh-orb--1"></div>' +
-                  '<div class="wp-mesh-orb wp-mesh-orb--2"></div>' +
-                  '<div class="wp-mesh-orb wp-mesh-orb--3"></div>' +
-                  '<div class="wp-mesh-orb wp-mesh-orb--4"></div>' +
-                  '<div class="wp-mesh-orb wp-mesh-orb--5"></div>' +
+                '<div class="wp-mesh-orb wp-mesh-orb--1"></div>' +
+                '<div class="wp-mesh-orb wp-mesh-orb--2"></div>' +
+                '<div class="wp-mesh-orb wp-mesh-orb--3"></div>' +
+                '<div class="wp-mesh-orb wp-mesh-orb--4"></div>' +
+                '<div class="wp-mesh-orb wp-mesh-orb--5"></div>' +
                 "</div>"
               );
 
             el.innerHTML =
               '<div class="' + slideCls + '">' +
-                bgHtml +
-                '<canvas class="wp-canvas" aria-hidden="true"></canvas>' +
-                '<div class="wp-halftone" aria-hidden="true"></div>' +
-                '<div class="wp-num-content">' +
-                  '<div class="wp-num-big">0</div>' +
-                  '<h1 class="wp-num-caption">' + caption + "</h1>" +
-                "</div>" +
+              bgHtml +
+              '<canvas class="wp-canvas" aria-hidden="true"></canvas>' +
+              '<div class="wp-halftone" aria-hidden="true"></div>' +
+              '<div class="wp-num-content">' +
+              '<div class="wp-num-big">0</div>' +
+              '<h1 class="wp-num-caption">' + caption + "</h1>" +
+              "</div>" +
               "</div>";
             return mountNumberSlide(el.querySelector(".wp-num-slide"), value, kind, cfg);
           }
@@ -1634,7 +1757,7 @@
         var summaryStats = [];
         var summaryTags = [];
 
-        // Slide 1: Personal Opening with animated pouch star
+        // Slide 1: Personal Opening with quiet twinkling night sky & centered greeting
         slides.push({
           slug: "acilis",
           tone: "dark",
@@ -1642,15 +1765,14 @@
           mount: function (el) {
             el.innerHTML =
               '<div class="wp-intro-slide">' +
-                '<canvas class="wp-canvas" aria-hidden="true"></canvas>' +
-                '<div class="wp-halftone" aria-hidden="true"></div>' +
-                '<div class="wp-intro-star">' + buildPouchStarSVG() + "</div>" +
-                '<div class="wp-intro-text">' +
-                  '<h1 class="wp-intro-name">' + v.fullName + "</h1>" +
-                  '<p class="wp-intro-sub">2026 Yılı Dernek Serüvenin</p>' +
-                "</div>" +
+              '<canvas class="wp-canvas" aria-hidden="true"></canvas>' +
+              '<div class="wp-halftone" aria-hidden="true"></div>' +
+              '<div class="wp-intro-text">' +
+              '<h1 class="wp-intro-name">' + v.fullName + "</h1>" +
+              '<p class="wp-intro-sub">2026 Yılı Dernek Serüvenin</p>' +
+              "</div>" +
               "</div>";
-            return mountIntroScene(el.querySelector(".wp-intro-slide"));
+            return mountQuietStars(el.querySelector("canvas"));
           }
         });
 
@@ -1846,19 +1968,19 @@
 
             el.innerHTML =
               '<div class="wp-final-slide">' +
-                '<canvas class="wp-canvas" aria-hidden="true"></canvas>' +
-                '<div class="wp-halftone" aria-hidden="true"></div>' +
-                '<article class="wp-summary-card">' +
-                  '<div class="wp-sum-year">★ MAKE-A-WISH · 2026 ★</div>' +
-                  '<h1 class="wp-sum-name">' + v.fullName + "</h1>" +
-                  (v.awardTitle ? '<div class="wp-sum-award">★ ' + v.awardTitle + "</div>" : "") +
-                  (statsHtml ? '<div class="wp-sum-stats">' + statsHtml + "</div>" : "") +
-                  (tagsHtml ? '<div class="wp-sum-tags">' + tagsHtml + "</div>" : "") +
-                "</article>" +
-                '<div class="wp-final-actions">' +
-                  '<button type="button" class="wp-cta wp-cta--gold" id="wpDownloadBtn">↓ Story Kartını İndir</button>' +
-                  '<button type="button" class="wp-cta wp-cta--ghost" id="wpReplayBtn">↻ Baştan İzle</button>' +
-                "</div>" +
+              '<canvas class="wp-canvas" aria-hidden="true"></canvas>' +
+              '<div class="wp-halftone" aria-hidden="true"></div>' +
+              '<article class="wp-summary-card">' +
+              '<div class="wp-sum-year">★ MAKE-A-WISH · 2026 ★</div>' +
+              '<h1 class="wp-sum-name">' + v.fullName + "</h1>" +
+              (v.awardTitle ? '<div class="wp-sum-award">★ ' + v.awardTitle + "</div>" : "") +
+              (statsHtml ? '<div class="wp-sum-stats">' + statsHtml + "</div>" : "") +
+              (tagsHtml ? '<div class="wp-sum-tags">' + tagsHtml + "</div>" : "") +
+              "</article>" +
+              '<div class="wp-final-actions">' +
+              '<button type="button" class="wp-cta wp-cta--gold" id="wpDownloadBtn">↓ Story Kartını İndir</button>' +
+              '<button type="button" class="wp-cta wp-cta--ghost" id="wpReplayBtn">↻ Baştan İzle</button>' +
+              "</div>" +
               "</div>";
 
             el.querySelector("#wpDownloadBtn").addEventListener("click", function (e) {
@@ -1880,17 +2002,17 @@
       var SLIDES = buildSlidesForVolunteer(volunteer);
 
       /* ---------- 6. Story Player Engine ---------- */
-      var phoneEl    = document.getElementById("wpPhone");
-      var hostEl     = document.getElementById("wpStageHost");
-      var barsEl     = document.getElementById("wpBars");
+      var phoneEl = document.getElementById("wpPhone");
+      var hostEl = document.getElementById("wpStageHost");
+      var barsEl = document.getElementById("wpBars");
       var tapZonesEl = document.getElementById("wpTapZones");
-      var prevZone   = document.getElementById("wpPrevZone");
-      var nextZone   = document.getElementById("wpNextZone");
-      var deskPrev   = document.getElementById("wpDeskPrev");
-      var deskNext   = document.getElementById("wpDeskNext");
-      var pauseBtn   = document.getElementById("wpPauseBtn");
-      var overlayEl  = document.getElementById("wpOverlay");
-      var statLblEl  = document.getElementById("wpStatLabel");
+      var prevZone = document.getElementById("wpPrevZone");
+      var nextZone = document.getElementById("wpNextZone");
+      var deskPrev = document.getElementById("wpDeskPrev");
+      var deskNext = document.getElementById("wpDeskNext");
+      var pauseBtn = document.getElementById("wpPauseBtn");
+      var overlayEl = document.getElementById("wpOverlay");
+      var statLblEl = document.getElementById("wpStatLabel");
 
       var barFills = [];
       SLIDES.forEach(function () {
@@ -1945,7 +2067,7 @@
         global.setTimeout(function () {
           if (token !== switchToken) return;
           if (activeApi && typeof activeApi.destroy === "function") {
-            try { activeApi.destroy(); } catch (_) {}
+            try { activeApi.destroy(); } catch (_) { }
           }
           activeApi = null;
           hostEl.innerHTML = "";
@@ -2015,37 +2137,67 @@
       }
       global.requestAnimationFrame(storyLoop);
 
+      // Prevent iOS Safari long-press text selection / copy callout menu
+      function blockNativeCallout(e) { e.preventDefault(); }
+      phoneEl.addEventListener("contextmenu", blockNativeCallout);
+      phoneEl.addEventListener("selectstart", blockNativeCallout);
+      phoneEl.addEventListener("dragstart", blockNativeCallout);
+
       // Tap, hold, swipe & keyboard controls
-      var pressTimer = null, didHold = false, didSwipe = false, sx = 0, sy = 0;
+      var pressTimer = null, didHold = false, pointerActive = false, sx = 0, sy = 0;
+
+      tapZonesEl.addEventListener("touchstart", function (e) {
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+
       tapZonesEl.addEventListener("pointerdown", function (e) {
-        sx = e.clientX; sy = e.clientY; didHold = false; didSwipe = false;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        pointerActive = true;
+        sx = e.clientX; sy = e.clientY; didHold = false;
         clearTimeout(pressTimer);
         pressTimer = global.setTimeout(function () {
           didHold = true; holdPaused = true; syncPause();
         }, 220);
+      });
+      tapZonesEl.addEventListener("pointermove", function (e) {
+        if (!pointerActive) return;
+        if (Math.hypot(e.clientX - sx, e.clientY - sy) > 12) {
+          clearTimeout(pressTimer);
+        }
       });
       function endHold() {
         clearTimeout(pressTimer);
         if (holdPaused) { holdPaused = false; syncPause(); }
       }
       tapZonesEl.addEventListener("pointerup", function (e) {
+        if (!pointerActive) return;
+        pointerActive = false;
         var wasHold = didHold; endHold();
         if (wasHold) return;
         var dx = e.clientX - sx, dy = e.clientY - sy;
         if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
-          didSwipe = true;
           if (dx < 0) nextSlide(); else prevSlide();
+          return;
         }
+        var targetEl = e.target;
+        if (targetEl && targetEl.closest && targetEl.closest("#wpPrevZone")) prevSlide();
+        else if (targetEl && targetEl.closest && targetEl.closest("#wpNextZone")) nextSlide();
       });
-      tapZonesEl.addEventListener("pointercancel", endHold);
-      tapZonesEl.addEventListener("pointerleave", endHold);
+      tapZonesEl.addEventListener("pointercancel", function () {
+        pointerActive = false;
+        endHold();
+      });
+      tapZonesEl.addEventListener("pointerleave", function () {
+        pointerActive = false;
+        endHold();
+      });
 
-      prevZone.addEventListener("click", function () {
-        if (didHold || didSwipe) { didHold = false; didSwipe = false; return; }
+      prevZone.addEventListener("click", function (e) {
+        if (e.detail !== 0) return;
         prevSlide();
       });
-      nextZone.addEventListener("click", function () {
-        if (didHold || didSwipe) { didHold = false; didSwipe = false; return; }
+      nextZone.addEventListener("click", function (e) {
+        if (e.detail !== 0) return;
         nextSlide();
       });
       deskPrev.addEventListener("click", prevSlide);
@@ -2066,4 +2218,5 @@
     })(window);
   </script>
 </body>
+
 </html>

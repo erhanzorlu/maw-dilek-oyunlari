@@ -48,8 +48,19 @@
       display: grid;
       place-items: center;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
+    }
+
+    .aw-phone,
+    .aw-phone * {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* ---------- 9:16 Mobile Story Viewport Shell ---------- */
@@ -516,6 +527,7 @@
       z-index: 12;
       display: grid;
       grid-template-columns: 34% 66%;
+      touch-action: none;
     }
 
     .aw-tap-zones.is-disabled {
@@ -527,6 +539,7 @@
       border: none;
       padding: 0;
       cursor: pointer;
+      touch-action: none;
     }
 
     /* ---------- Quick Pause Indicator Pill ---------- */
@@ -1488,15 +1501,21 @@
       window.requestAnimationFrame(storyLoop);
 
       /* ---------- Controls, Touch Swipe & Press-and-Hold ---------- */
+      function blockNativeCallout(e) {
+        e.preventDefault();
+      }
+      phoneEl.addEventListener("contextmenu", blockNativeCallout);
+      phoneEl.addEventListener("selectstart", blockNativeCallout);
+      phoneEl.addEventListener("dragstart", blockNativeCallout);
+
       var pressTimer = null;
       var didLongPress = false;
-      var didSwipe = false;
+      var pointerActive = false;
       var touchStartX = 0;
       var touchStartY = 0;
 
       function startHold() {
         didLongPress = false;
-        didSwipe = false;
         clearTimeout(pressTimer);
         pressTimer = window.setTimeout(function () {
           didLongPress = true;
@@ -1513,35 +1532,59 @@
         }
       }
 
+      tapZonesEl.addEventListener("touchstart", function (e) {
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+
       tapZonesEl.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        pointerActive = true;
         touchStartX = e.clientX;
         touchStartY = e.clientY;
         startHold();
       });
 
+      tapZonesEl.addEventListener("pointermove", function (e) {
+        if (!pointerActive) return;
+        if (Math.hypot(e.clientX - touchStartX, e.clientY - touchStartY) > 12) {
+          clearTimeout(pressTimer);
+        }
+      });
+
       tapZonesEl.addEventListener("pointerup", function (e) {
+        if (!pointerActive) return;
+        pointerActive = false;
         var wasHold = didLongPress;
         endHold();
         if (wasHold) return;
         var dx = e.clientX - touchStartX;
         var dy = e.clientY - touchStartY;
         if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
-          didSwipe = true;
           if (dx < 0) nextSlide();
           else prevSlide();
+          return;
         }
+        var targetEl = e.target;
+        if (targetEl && targetEl.closest && targetEl.closest("#awPrevZone")) prevSlide();
+        else if (targetEl && targetEl.closest && targetEl.closest("#awNextZone")) nextSlide();
       });
 
-      tapZonesEl.addEventListener("pointercancel", endHold);
-      tapZonesEl.addEventListener("pointerleave", endHold);
+      tapZonesEl.addEventListener("pointercancel", function () {
+        pointerActive = false;
+        endHold();
+      });
+      tapZonesEl.addEventListener("pointerleave", function () {
+        pointerActive = false;
+        endHold();
+      });
 
-      prevZone.addEventListener("click", function () {
-        if (didLongPress || didSwipe) { didLongPress = false; didSwipe = false; return; }
+      prevZone.addEventListener("click", function (e) {
+        if (e.detail !== 0) return;
         prevSlide();
       });
 
-      nextZone.addEventListener("click", function () {
-        if (didLongPress || didSwipe) { didLongPress = false; didSwipe = false; return; }
+      nextZone.addEventListener("click", function (e) {
+        if (e.detail !== 0) return;
         nextSlide();
       });
 
