@@ -484,6 +484,56 @@
       hasSiteGame: false,
       awardTitle: "Dilek Perisi",
       video: "ArdaBarlik.mp4"
+    },
+    "2028": {
+      id: 2028,
+      fullName: "Alper Göksel Yılmaz",
+      taken: 10,
+      fulfilled: 9,
+      familyCalls: 0,
+      hasCar: true,
+      hasEvent: true,
+      hasHospital: true,
+      hospitalLabel: "Hastane Ziyareti",
+      hasOffice: false,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Dilek Perisi",
+      video: "AlperGokselYilmaz.mp4"
+    },
+    "2029": {
+      id: 2029,
+      fullName: "Esma Ete",
+      taken: 15,
+      fulfilled: 7,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: false,
+      hasHospital: true,
+      hospitalLabel: "Hastane Ziyareti",
+      hasOffice: false,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Dilek Perisi",
+      video: "EsmaEte.mp4"
+    },
+    "2030": {
+      id: 2030,
+      fullName: "Muhsin Çetinkaya",
+      taken: 15,
+      fulfilled: 7,
+      familyCalls: 0,
+      hasCar: false,
+      hasEvent: false,
+      hasHospital: false,
+      hasOffice: false,
+      hasEducation: false,
+      hasToys: false,
+      hasSiteGame: false,
+      awardTitle: "Dilek Perisi",
+      video: "Muhsinetinkaya.mp4"
     }
   };
 })(window);
