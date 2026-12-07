@@ -644,7 +644,7 @@
       educationLabel: "Eğitim Koordinasyon",
       hasToys: false,
       hasSiteGame: false,
-      awardTitle: ""
+      awardTitle: "Yıldızı Parlayanlar"
     },
     "2038": {
       id: 2038,

@@ -283,6 +283,51 @@
       text-shadow: 0 2px 14px rgba(255, 251, 238, 0.92), 0 1px 2px rgba(255, 251, 238, 0.96);
     }
 
+    .wp-phone[data-slug="etkinlik"] .wp-overlay {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(34px, 5.2vh, 54px));
+    }
+
+    .wp-phone[data-slug="ofis-destek"] .wp-overlay {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(24px, 3.8vh, 42px));
+    }
+
+    .wp-phone[data-slug="ofis-destek"] .wp-stat-quote {
+      font-size: clamp(1.18rem, 0.98rem + 1.1vw, 1.48rem);
+      line-height: 1.24;
+      max-width: 24ch;
+    }
+
+    .wp-phone[data-slug="hastane"] .wp-overlay {
+      padding-top: calc(env(safe-area-inset-top, 0px) + clamp(40px, 5.4vh, 54px));
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(30px, 4.6vh, 48px));
+    }
+
+    .wp-phone[data-slug="hastane"] .wp-stat-label {
+      font-size: clamp(1.18rem, 0.96rem + 1.15vw, 1.48rem);
+    }
+
+    .wp-phone[data-slug="site-oyun-ekibi"] .wp-overlay {
+      justify-content: flex-start;
+    }
+
+    .wp-phone[data-slug="site-oyun-ekibi"] .wp-stat-quote {
+      margin: clamp(72px, 11vh, 110px) 0 0 0;
+      font-size: clamp(1.22rem, 1rem + 1.25vw, 1.56rem);
+      line-height: 1.24;
+      max-width: 22ch;
+    }
+
+    .wp-phone[data-slug="oyuncak-mucitleri"] .wp-overlay {
+      justify-content: flex-start;
+    }
+
+    .wp-phone[data-slug="oyuncak-mucitleri"] .wp-stat-quote {
+      margin: clamp(120px, 17vh, 165px) 0 0 0;
+      font-size: clamp(1.06rem, 0.9rem + 0.95vw, 1.32rem);
+      line-height: 1.26;
+      max-width: 26ch;
+    }
+
     /* ---------- Pre-Animation Story Intro Text Slides ---------- */
     .wp-text-slide {
       position: relative;
@@ -1338,7 +1383,7 @@
   </div>
 
   <!-- Volunteer dictionary + all 10 animation modules + 2027 Surprise Door -->
-  <script src="../js/wrapped-2026/volunteers-2026.js?v=25"></script>
+  <script src="../js/wrapped-2026/volunteers-2026.js?v=26"></script>
   <script src="../js/wrapped-2026/14-dilek-kasifi.js?v=2"></script>
   <script src="../js/wrapped-2026/15-super-yildiz.js?v=1"></script>
   <script src="../js/wrapped-2026/16-aracli-gonullu.js?v=1"></script>
@@ -3609,6 +3654,7 @@
           var slide = SLIDES[currentIdx];
 
           phoneEl.setAttribute("data-tone", slide.tone || "dark");
+          phoneEl.setAttribute("data-slug", slide.slug || "");
           if (slide.frame) hostEl.setAttribute("data-frame", slide.frame);
           else hostEl.removeAttribute("data-frame");
 

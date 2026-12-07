@@ -161,8 +161,6 @@
     .aw-book-content {
       position: relative;
       z-index: 4;
-      margin-top: auto;
-      margin-bottom: clamp(44px, 11%, 92px);
       max-width: 340px;
       display: flex;
       flex-direction: column;
@@ -481,43 +479,116 @@
       box-shadow: 0 4px 12px rgba(42, 31, 92, 0.1);
     }
 
-    /* ---------- Bottom Minimalist Title Only (for the 10 animation slides) ---------- */
+    /* ---------- Split Top Title & Bottom Quote Overlay (10 animation slides) ---------- */
     .aw-caption-wrap {
       position: absolute;
-      left: 20px;
-      right: 20px;
-      bottom: calc(env(safe-area-inset-bottom, 0px) + 26px);
+      inset: 0;
       z-index: 14;
-      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(env(safe-area-inset-top, 0px) + clamp(68px, 9.5vh, 92px)) 22px calc(env(safe-area-inset-bottom, 0px) + clamp(115px, 17vh, 170px));
       text-align: center;
-      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      transition: opacity 0.3s ease;
     }
 
     .aw-caption-wrap.is-hidden {
       opacity: 0;
-      transform: translateY(10px);
+    }
+
+    .aw-caption-wrap [hidden] {
+      display: none !important;
     }
 
     .aw-slide-title {
       margin: 0;
       font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
       font-weight: 800;
-      font-size: clamp(28px, 7.6vw, 40px);
-      line-height: 1.04;
-      letter-spacing: -0.035em;
+      font-size: clamp(1.38rem, 1.1rem + 1.4vw, 1.78rem);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+      text-wrap: balance;
       transition: color 0.35s ease, text-shadow 0.35s ease;
     }
 
     .aw-phone[data-tone="dark"] .aw-slide-title {
-      color: #fff9e6;
-      text-shadow: 0 4px 22px rgba(2, 8, 28, 0.78);
+      color: #ffe055;
+      text-shadow: 0 3px 18px rgba(2, 8, 28, 0.78), 0 1px 3px rgba(2, 8, 28, 0.9);
     }
 
     .aw-phone[data-tone="light"] .aw-slide-title {
-      color: #2a1f5c;
-      text-shadow:
-        0 2px 0 rgba(255, 248, 212, 0.85),
-        0 6px 18px rgba(255, 248, 212, 0.55);
+      color: #1c1a4d;
+      text-shadow: 0 2px 14px rgba(255, 251, 238, 0.9), 0 1px 2px rgba(255, 251, 238, 0.95);
+    }
+
+    .aw-slide-quote {
+      margin: auto 0 0 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.58rem, 1.25rem + 1.85vw, 2.08rem);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      text-wrap: pretty;
+      max-width: 19ch;
+      transition: color 0.35s ease, text-shadow 0.35s ease;
+    }
+
+    .aw-phone[data-tone="dark"] .aw-slide-quote {
+      color: #fffaf0;
+      text-shadow: 0 2px 16px rgba(2, 8, 28, 0.85), 0 1px 3px rgba(2, 8, 28, 0.92);
+    }
+
+    .aw-phone[data-tone="light"] .aw-slide-quote {
+      color: #1c1a4d;
+      text-shadow: 0 2px 14px rgba(255, 251, 238, 0.92), 0 1px 2px rgba(255, 251, 238, 0.96);
+    }
+
+    .aw-phone[data-slug="etkinlik"] .aw-caption-wrap {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(34px, 5.2vh, 54px));
+    }
+
+    .aw-phone[data-slug="ofis-destek"] .aw-caption-wrap {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(24px, 3.8vh, 42px));
+    }
+
+    .aw-phone[data-slug="ofis-destek"] .aw-slide-quote {
+      font-size: clamp(1.18rem, 0.98rem + 1.1vw, 1.48rem);
+      line-height: 1.24;
+      max-width: 24ch;
+    }
+
+    .aw-phone[data-slug="hastane"] .aw-caption-wrap {
+      padding-top: calc(env(safe-area-inset-top, 0px) + clamp(40px, 5.4vh, 54px));
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(30px, 4.6vh, 48px));
+    }
+
+    .aw-phone[data-slug="hastane"] .aw-slide-title {
+      font-size: clamp(1.18rem, 0.96rem + 1.15vw, 1.48rem);
+    }
+
+    .aw-phone[data-slug="site-oyun-ekibi"] .aw-caption-wrap {
+      justify-content: flex-start;
+    }
+
+    .aw-phone[data-slug="site-oyun-ekibi"] .aw-slide-quote {
+      margin: clamp(72px, 11vh, 110px) 0 0 0;
+      font-size: clamp(1.22rem, 1rem + 1.25vw, 1.56rem);
+      line-height: 1.24;
+      max-width: 22ch;
+    }
+
+    .aw-phone[data-slug="oyuncak-mucitleri"] .aw-caption-wrap {
+      justify-content: flex-start;
+    }
+
+    .aw-phone[data-slug="oyuncak-mucitleri"] .aw-slide-quote {
+      margin: clamp(120px, 17vh, 165px) 0 0 0;
+      font-size: clamp(1.06rem, 0.9rem + 0.95vw, 1.32rem);
+      line-height: 1.26;
+      max-width: 26ch;
     }
 
     /* ---------- Invisible Story Tap Zones (Left = Prev, Right = Next) ---------- */
@@ -798,9 +869,10 @@
       </div>
     </header>
 
-    <!-- Minimalist bottom title only (shown on the 10 animation slides) -->
+    <!-- Split top title & bottom quote overlay (shown on the 10 animation slides) -->
     <div class="aw-caption-wrap is-hidden" id="awCaptionWrap">
       <h1 class="aw-slide-title" id="awSlideTitle"></h1>
+      <p class="aw-slide-quote" id="awSlideQuote" hidden></p>
     </div>
 
     <!-- Subtle pause badge -->
@@ -883,8 +955,6 @@
 
       function mountIntroScene(slideEl) {
         var canvas = slideEl.querySelector("canvas");
-        var starEl = slideEl.querySelector(".aw-intro-star");
-        var boilEl = slideEl.querySelector(".aw-star-boil");
         var ctx = canvas.getContext("2d");
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
         var w = 420, h = 746;
@@ -913,155 +983,16 @@
           });
         }
 
-        // Colorful crayon stardust particle pool (exact reference shapes & palette!)
-        var TRAIL_PALETTE = [
-          { kind: "diamond", col: "#FF681A" }, // tangerine 4-pt diamond
-          { kind: "diamond", col: "#2EA4F2" }, // sky blue 4-pt diamond
-          { kind: "star5", col: "#FFE224" }, // sunny yellow 5-pt star
-          { kind: "star5", col: "#B2EA32" }, // lime 5-pt star
-          { kind: "asterisk", col: "#AEE62E" }, // lime 8-ray asterisk
-          { kind: "asterisk", col: "#F7A6CB" }, // pastel pink 8-ray asterisk
-          { kind: "ring", col: "#FFE224" }, // yellow hollow ring
-          { kind: "ring", col: "#48C6F0" }, // blue hollow ring
-          { kind: "plus", col: "#F7A6CB" }, // pink tiny plus
-          { kind: "dot", col: "#FF7824" }, // orange dot
-          { kind: "dot", col: "#2EA4F2" }  // blue dot
-        ];
-        var trail = [];
-        var emitAcc = 0;
-
-        function spawnTrailDust(px, py, vx, vy) {
-          if (trail.length >= 64) trail.shift();
-          var spec = TRAIL_PALETTE[Math.floor(Math.random() * TRAIL_PALETTE.length)];
-          trail.push({
-            kind: spec.kind,
-            col: spec.col,
-            x: px + (Math.random() - 0.5) * 18,
-            y: py + (Math.random() - 0.5) * 18,
-            vx: -vx * 0.24 + (Math.random() - 0.5) * 34,
-            vy: -vy * 0.22 + (Math.random() - 0.5) * 28 - 10,
-            size: spec.kind === "dot" ? (2.4 + Math.random() * 2.4) : (5.5 + Math.random() * 5.8),
-            rot: Math.random() * Math.PI * 2,
-            vrot: (Math.random() - 0.5) * 2.8,
-            age: 0,
-            life: 1.05 + Math.random() * 0.75
-          });
-        }
-
-        function drawDustShape(p, alpha, sc) {
-          var s = p.size * sc;
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.col;
-          ctx.strokeStyle = p.col;
-          ctx.lineCap = "round";
-
-          if (p.kind === "diamond") {
-            ctx.beginPath();
-            ctx.moveTo(0, -s * 1.25);
-            ctx.quadraticCurveTo(s * 0.22, -s * 0.22, s * 1.05, 0);
-            ctx.quadraticCurveTo(s * 0.22, s * 0.22, 0, s * 1.25);
-            ctx.quadraticCurveTo(-s * 0.22, s * 0.22, -s * 1.05, 0);
-            ctx.quadraticCurveTo(-s * 0.22, -s * 0.22, 0, -s * 1.25);
-            ctx.fill();
-          } else if (p.kind === "star5") {
-            ctx.beginPath();
-            for (var k = 0; k < 10; k++) {
-              var a = -Math.PI / 2 + (k * Math.PI) / 5;
-              var rad = k % 2 === 0 ? s : s * 0.48;
-              if (k === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
-              else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
-            }
-            ctx.closePath();
-            ctx.fill();
-          } else if (p.kind === "asterisk") {
-            ctx.lineWidth = Math.max(1.5, s * 0.22);
-            for (var r = 0; r < 4; r++) {
-              var ang = (r * Math.PI) / 4;
-              ctx.beginPath();
-              ctx.moveTo(Math.cos(ang) * -s, Math.sin(ang) * -s);
-              ctx.lineTo(Math.cos(ang) * s, Math.sin(ang) * s);
-              ctx.stroke();
-            }
-          } else if (p.kind === "ring") {
-            ctx.lineWidth = Math.max(1.6, s * 0.24);
-            ctx.beginPath();
-            ctx.arc(0, 0, s * 0.56, 0, Math.PI * 2);
-            ctx.stroke();
-          } else if (p.kind === "plus") {
-            ctx.lineWidth = Math.max(1.5, s * 0.24);
-            ctx.beginPath();
-            ctx.moveTo(-s * 0.72, 0); ctx.lineTo(s * 0.72, 0);
-            ctx.moveTo(0, -s * 0.72); ctx.lineTo(0, s * 0.72);
-            ctx.stroke();
-          } else {
-            ctx.beginPath();
-            ctx.arc(0, 0, s, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-
-        function starPosAt(time) {
-          // Graceful sweeping figure-8 flight across upper-mid sky
-          var cx = w * (0.50 + 0.26 * Math.sin(time * 0.92));
-          var cy = h * (0.34 + 0.115 * Math.sin(time * 1.84 + 0.35));
-          return { x: cx, y: cy };
-        }
-
         var raf = null;
         var paused = false;
         var t = 0.6;
         var last = performance.now();
-        var prevPos = starPosAt(t);
-
-        // Pre-seed a gorgeous trail right from frame 0 so it looks alive immediately!
-        for (var pre = 0; pre < 18; pre++) {
-          var ptBack = starPosAt(t - pre * 0.045);
-          spawnTrailDust(ptBack.x + 28, ptBack.y + 18, -50, -10);
-          trail[trail.length - 1].age = pre * 0.065;
-        }
-
-        var boilSeed = 2;
-        var boilTimer = window.setInterval(function () {
-          if (paused || reduced || !boilEl) return;
-          boilSeed = (boilSeed % 7) + 1;
-          boilEl.setAttribute("seed", String(boilSeed));
-        }, 140);
 
         function draw(now) {
           var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
           last = now;
           if (!paused && !reduced) t += dt;
 
-          // 1. Update star position & banking tilt
-          var pos = starPosAt(t);
-          var vx = dt > 0.001 ? (pos.x - prevPos.x) / dt : 0;
-          var vy = dt > 0.001 ? (pos.y - prevPos.y) / dt : 0;
-          prevPos = pos;
-
-          var tilt = Math.max(-14, Math.min(14, vx * 0.065)) + Math.sin(t * 3.1) * 3.5;
-          var bobScale = 1 + Math.sin(t * 2.8) * 0.035;
-          starEl.style.transform =
-            "translate3d(" + (pos.x - 72).toFixed(1) + "px, " + (pos.y - 66).toFixed(1) + "px, 0) " +
-            "rotate(" + tilt.toFixed(1) + "deg) scale(" + bobScale.toFixed(3) + ")";
-
-          // Emit colorful crayon stardust right from the orange satchel pouch!
-          if (!paused && !reduced) {
-            emitAcc += dt;
-            while (emitAcc >= 0.052) {
-              emitAcc -= 0.052;
-              var rad = (tilt * Math.PI) / 180;
-              // Pouch mouth offset from star center (+34, +24) rotated by tilt
-              var pouchX = pos.x + Math.cos(rad) * 34 - Math.sin(rad) * 24;
-              var pouchY = pos.y + Math.sin(rad) * 34 + Math.cos(rad) * 24;
-              spawnTrailDust(pouchX, pouchY, vx, vy);
-            }
-          }
-
-          // 2. Render background twinkling stars + colorful crayon trail
           ctx.clearRect(0, 0, w, h);
           for (var i = 0; i < bgStars.length; i++) {
             var s = bgStars[i];
@@ -1074,24 +1005,6 @@
           }
           ctx.globalAlpha = 1;
 
-          for (var j = trail.length - 1; j >= 0; j--) {
-            var p = trail[j];
-            if (!paused && !reduced) {
-              p.age += dt;
-              p.x += p.vx * dt;
-              p.y += p.vy * dt;
-              p.rot += p.vrot * dt;
-            }
-            if (p.age >= p.life) {
-              trail.splice(j, 1);
-              continue;
-            }
-            var prog = p.age / p.life;
-            var alpha = prog < 0.14 ? prog / 0.14 : Math.max(0, 1 - Math.pow((prog - 0.14) / 0.86, 1.5));
-            var sc = 0.65 + Math.sin(prog * Math.PI) * 0.45;
-            drawDustShape(p, alpha, sc);
-          }
-
           raf = window.requestAnimationFrame(draw);
         }
 
@@ -1103,7 +1016,6 @@
           play: function () { paused = false; },
           destroy: function () {
             if (raf !== null) window.cancelAnimationFrame(raf);
-            window.clearInterval(boilTimer);
             window.removeEventListener("resize", resize);
           }
         };
@@ -1124,7 +1036,6 @@
               '<div class="aw-book-slide">' +
               '<canvas class="aw-book-canvas" aria-hidden="true"></canvas>' +
               '<div class="aw-book-halftone" aria-hidden="true"></div>' +
-              '<div class="aw-intro-star">' + buildPouchStarSVG() + "</div>" +
               '<div class="aw-book-content">' +
               '<h1 class="aw-book-title">2026 Yılı<span>Dernek Serüvenin</span></h1>' +
               "</div>" +
@@ -1137,6 +1048,7 @@
           shortLabel: "Dilek Kaşifi",
           eyebrow: "01 / 10 · DİLEK ALIMI",
           title: "Dilek Kaşifi",
+          quote: "Hocam biz de birileriyiz yani, biz de kendi çapımızda birileriyiz.",
           desc: "İzci gömleği, kırmızı fuları ve dilek sepetiyle yeni hayallerin izinde.",
           tone: "light",
           frame: "wide-dk",
@@ -1151,6 +1063,7 @@
           shortLabel: "Dilek Perisi",
           eyebrow: "02 / 10 · DİLEK GERÇEKLEŞTİRME",
           title: "Dilek Perisi",
+          quote: "İmkansızı başarırım mucize biraz zaman alır.",
           desc: "Pelerini rüzgârda dalgalanırken ardında yıldız tozları bırakarak dileklere kanat takar.",
           tone: "dark",
           frame: "wide-sy",
@@ -1165,6 +1078,7 @@
           shortLabel: "Etkinlik",
           eyebrow: "03 / 10 · ETKİNLİKLER",
           title: "Etkinlik",
+          quote: "Hadi be abla, kalk kız. Oynayalım azcık.",
           desc: "Fener ışığında, masal kahramanlarıyla el ele büyüyen kocaman bir şenlik.",
           tone: "light",
           duration: 6200,
@@ -1178,6 +1092,7 @@
           shortLabel: "Arama Perisi",
           eyebrow: "04 / 10 · AİLE ARAMASI",
           title: "Arama Perisi",
+          quote: "Telefonun başında dilek ailesi arıyorum.",
           desc: "Telefonun ucundan dökülen sıcacık bir ses ve ilk umut kıvılcımı.",
           tone: "dark",
           duration: 5800,
@@ -1190,7 +1105,8 @@
           slug: "hastane",
           shortLabel: "Hastane",
           eyebrow: "05 / 10 · HASTANE & KONUK EVİ",
-          title: "Hastane",
+          title: "Hastane ve Konuk Evi Ziyareti",
+          quote: "Hocam önemli. Notumu aldım.",
           desc: "Odalara neşe, boya kalemlerine hayal gücü, yüzlere kocaman gülümsemeler taşır.",
           tone: "light",
           duration: 5800,
@@ -1204,6 +1120,7 @@
           shortLabel: "Eğitim Koordinasyon",
           eyebrow: "06 / 10 · EĞİTİM KOORDİNASYON",
           title: "Eğitim Koordinasyon",
+          quote: "Bakın burası dilekte çıkar, mutlaka not alın.",
           desc: "Her yeni gönüllüye bilgiyi, heyecanı ve Make-A-Wish ruhunu aktaran rehberler.",
           tone: "light",
           duration: 5800,
@@ -1217,6 +1134,7 @@
           shortLabel: "Araçlı Gönüllü",
           eyebrow: "07 / 10 · ARAÇ DESTEĞİ",
           title: "Araçlı Gönüllü",
+          quote: "Huhuu açılın yoldan Ferhunde geliyor. Süper bi'şey bu ya!",
           desc: "Dilekleri şehrin bir ucundan diğerine ulaştıran uçan mavi Vosvos!",
           tone: "dark",
           frame: "wide-ag",
@@ -1231,6 +1149,7 @@
           shortLabel: "Ofis Destek",
           eyebrow: "08 / 10 · OFİS DESTEK",
           title: "Ofis Destek",
+          quote: "Çalışıyorum, işlerim çok yoğun. Paketlemeye devam, hayata devam.",
           desc: "Kucak dolusu sürpriz kolisiyle perde arkasındaki görünmez kahramanlar.",
           tone: "light",
           duration: 5800,
@@ -1244,6 +1163,7 @@
           shortLabel: "Oyuncak Mucitleri",
           eyebrow: "09 / 10 · OYUNCAK MUCİTLERİ",
           title: "Oyuncak Mucitleri",
+          quote: "Önemli olan benzemesi değil, önemli olan benim tasarımım. İlginç gibi gözükebilir, ama herkesin farklı bi tasarımı vardır.",
           desc: "İlmek ilmek sevgiyle dikilen, çocukların kalbine dokunan el yapımı dostlar.",
           tone: "light",
           duration: 5800,
@@ -1257,6 +1177,7 @@
           shortLabel: "Site Oyun Ekibi",
           eyebrow: "10 / 10 · SİTE OYUN EKİBİ",
           title: "Site Oyun Ekibi",
+          quote: "Bu gönüllü var ya bu alemin oyuncusu falan değil. Bu gönüllü oyunu icat eden gönüllü.",
           desc: "Dijital dünyada çocuklara oyun, neşe ve keşif dolu sahneler kuran ekip.",
           tone: "light",
           duration: 6800,
@@ -1318,6 +1239,7 @@
       var menuBtn = document.getElementById("awMenuBtn");
       var captionWrap = document.getElementById("awCaptionWrap");
       var slideTitle = document.getElementById("awSlideTitle");
+      var slideQuote = document.getElementById("awSlideQuote");
       var drawerBackdrop = document.getElementById("awDrawerBackdrop");
       var drawerClose = document.getElementById("awDrawerClose");
       var drawerList = document.getElementById("awDrawerList");
@@ -1418,15 +1340,27 @@
           var slide = SLIDES[currentIdx];
 
           phoneEl.setAttribute("data-tone", slide.tone || "dark");
+          phoneEl.setAttribute("data-slug", slide.slug || "");
           if (slide.frame) hostEl.setAttribute("data-frame", slide.frame);
           else hostEl.removeAttribute("data-frame");
 
           // Disable tap zones on Outro so CTA buttons are directly clickable
           tapZonesEl.classList.toggle("is-disabled", currentIdx === SLIDES.length - 1);
 
-          // Keep animation slides purely visual (no bottom text overlay)
-          captionWrap.classList.add("is-hidden");
-          slideTitle.textContent = "";
+          // Show split top title + bottom quote on animation slides when hasCaption is true
+          var showCaption = Boolean(slide.hasCaption && (slide.title || slide.quote));
+          if (showCaption) {
+            slideTitle.textContent = slide.title || "";
+            slideTitle.hidden = !slide.title;
+            slideQuote.textContent = slide.quote || "";
+            slideQuote.hidden = !slide.quote;
+          } else {
+            captionWrap.classList.add("is-hidden");
+            slideTitle.textContent = "";
+            slideTitle.hidden = true;
+            slideQuote.textContent = "";
+            slideQuote.hidden = true;
+          }
 
           // Mount active animation
           activeApi = slide.mount(hostEl, {
@@ -1440,7 +1374,10 @@
 
           // Reveal with smooth fade-in
           window.requestAnimationFrame(function () {
-            if (token === switchToken) hostEl.classList.remove("is-fading");
+            if (token === switchToken) {
+              hostEl.classList.remove("is-fading");
+              if (showCaption) captionWrap.classList.remove("is-hidden");
+            }
           });
         }, currentIdx === -1 ? 0 : 170);
       }
