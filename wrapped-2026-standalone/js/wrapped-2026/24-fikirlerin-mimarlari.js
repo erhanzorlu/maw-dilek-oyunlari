@@ -135,14 +135,14 @@
   function mount(container, options) {
     var opts = options || {};
     var speed = typeof opts.speed === "number" && opts.speed > 0 ? opts.speed : 1;
-    var artSrc = opts.artSrc || "../assets/team-ekip-scene.jpg";
+    var artSrc = opts.artSrc || "../assets/team-ekip-scene.jpg?v=2";
 
     var stage = document.createElement("div");
     stage.className = "fm-stage";
     stage.style.setProperty("--fm-speed", String(speed));
     stage.innerHTML =
       '<div class="fm-art-wrap">' +
-        '<img class="fm-art-img" src="' + artSrc + '" alt="Nurcan, Fatma Nur ve Erhan masal atölyesinde bilgisayar başında animasyonları hazırlarken" draggable="false" />' +
+        '<img class="fm-art-img" src="' + artSrc + '" alt="Nurcan, Erhan, Fatma Nur ve Özlem — Fikirlerin Mimarları" draggable="false" />' +
       "</div>" +
       '<div class="fm-glow-layer" aria-hidden="true">' +
         '<div class="fm-glow-book"></div>' +
