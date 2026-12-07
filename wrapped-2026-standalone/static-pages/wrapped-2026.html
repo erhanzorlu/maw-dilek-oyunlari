@@ -815,7 +815,70 @@
       padding: 80px 26px;
       text-align: center;
       overflow: hidden;
-      background: linear-gradient(180deg, #061336 0%, #0d235c 52%, #050f2b 100%);
+      background: linear-gradient(165deg, #0b66cc 0%, #0057b8 54%, #004294 100%);
+    }
+
+    .wp-award-ribbons {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .wp-award-ribbon-top {
+      transform-origin: 210px 120px;
+      animation: wpRibbonDriftA 11s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .wp-award-ribbon-bot {
+      transform-origin: 210px 620px;
+      animation: wpRibbonDriftB 12.5s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .wp-award-ribbon-ring {
+      transform-origin: 210px 373px;
+      animation: wpRibbonSpin 36s linear infinite;
+      will-change: transform;
+    }
+
+    .wp-phone.is-user-paused .wp-award-ribbon-top,
+    .wp-phone.is-user-paused .wp-award-ribbon-bot,
+    .wp-phone.is-user-paused .wp-award-ribbon-ring {
+      animation-play-state: paused;
+    }
+
+    @keyframes wpRibbonDriftA {
+      0% {
+        transform: translate3d(-10px, -6px, 0) rotate(-2.5deg);
+      }
+
+      100% {
+        transform: translate3d(12px, 8px, 0) rotate(2.5deg);
+      }
+    }
+
+    @keyframes wpRibbonDriftB {
+      0% {
+        transform: translate3d(11px, 7px, 0) rotate(2.4deg);
+      }
+
+      100% {
+        transform: translate3d(-11px, -7px, 0) rotate(-2.4deg);
+      }
+    }
+
+    @keyframes wpRibbonSpin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     .wp-award-content {
@@ -828,7 +891,11 @@
       max-width: 340px;
     }
 
-    .wp-award-slide .wp-canvas {
+    .wp-award-slide .wp-award-confetti-back {
+      z-index: 2;
+    }
+
+    .wp-award-slide .wp-award-confetti-front {
       z-index: 5;
     }
 
@@ -839,8 +906,9 @@
       font-size: clamp(20px, 5.2vw, 25px);
       line-height: 1.2;
       letter-spacing: -0.015em;
-      color: #fff9e8;
-      opacity: 0.9;
+      color: #ffffff;
+      opacity: 0.98;
+      text-shadow: 0 3px 14px rgba(0, 32, 86, 0.38);
       animation: wpSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
@@ -851,10 +919,10 @@
       font-size: clamp(28px, 7.8vw, 39px);
       line-height: 1.1;
       letter-spacing: -0.035em;
-      color: #FFE055;
+      color: #ffe042;
       text-shadow:
-        0 10px 34px rgba(255, 214, 68, 0.42),
-        0 4px 16px rgba(3, 10, 32, 0.72);
+        0 5px 0 rgba(0, 42, 108, 0.36),
+        0 12px 28px rgba(0, 26, 78, 0.42);
       animation: wpPop 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
     }
 
@@ -865,7 +933,8 @@
       font-size: clamp(20px, 5.4vw, 27px);
       line-height: 1.16;
       letter-spacing: -0.03em;
-      color: #fffaf0;
+      color: #ffffff;
+      text-shadow: 0 3px 16px rgba(0, 32, 86, 0.38);
       animation: wpSlideUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
     }
 
@@ -1243,6 +1312,9 @@
       .wp-award-kicker,
       .wp-award-hero,
       .wp-award-tail,
+      .wp-award-ribbon-top,
+      .wp-award-ribbon-bot,
+      .wp-award-ribbon-ring,
       .wp-vinyl-heading,
       .wp-vinyl-wrap,
       .wp-stat-num {
@@ -2132,122 +2204,211 @@
         return { kicker: "Bu yılın", hero: title, tail: "sen oldun" };
       }
 
-      function mountAwardCelebration(canvas) {
-        var ctx = canvas.getContext("2d");
+      function mountAwardCelebration(backCanvas, frontCanvas) {
+        var backCtx = backCanvas.getContext("2d");
+        var frontCtx = frontCanvas ? frontCanvas.getContext("2d") : null;
         var dpr = Math.min(global.devicePixelRatio || 1, 2);
         var w = 420, h = 746;
         var reduced = !!(global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-        function resize() {
-          var r = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : null;
-          w = Math.max(240, (r && r.width) || 420);
-          h = Math.max(400, (r && r.height) || 746);
+        function resizeCanvas(canvas, ctx) {
+          if (!canvas || !ctx) return;
           canvas.width = Math.round(w * dpr);
           canvas.height = Math.round(h * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
+
+        function resize() {
+          var r = backCanvas.getBoundingClientRect ? backCanvas.getBoundingClientRect() : null;
+          w = Math.max(240, (r && r.width) || 420);
+          h = Math.max(400, (r && r.height) || 746);
+          resizeCanvas(backCanvas, backCtx);
+          resizeCanvas(frontCanvas, frontCtx);
+        }
         resize();
 
-        var PALETTE = ["#FFE055", "#FFAD33", "#FF6B8E", "#44DEC4", "#68C8FF", "#FFF8D6", "#FF7C5C"];
-        var KINDS = ["confetti", "heart", "star5", "confetti", "star5", "heart", "spark"];
+        var PAPER_COLORS = [
+          { front: "#FFE042", back: "#C89B14" },
+          { front: "#FFFFFF", back: "#BCD7F5" },
+          { front: "#FF6B94", back: "#CC3D68" },
+          { front: "#7AD8FF", back: "#268BD8" }
+        ];
+        var HEART_COLORS = [
+          { front: "#FF5C8A", back: "#CC3564" },
+          { front: "#FF85A6", back: "#D4527A" },
+          { front: "#FFE042", back: "#C89B14" },
+          { front: "#FFFFFF", back: "#C4DDF7" }
+        ];
+        var STAR_COLORS = [
+          { front: "#FFE042", back: "#C89B14" },
+          { front: "#FFFFFF", back: "#C4DDF7" }
+        ];
 
-        var stars = [];
-        for (var i = 0; i < 56; i++) {
-          stars.push({
-            x: Math.random(),
-            y: Math.random(),
-            r: 0.9 + Math.random() * 2.0,
-            gold: Math.random() > 0.35,
-            ph: Math.random() * Math.PI * 2,
-            sp: 1.1 + Math.random() * 2.1
-          });
+        function pickPaperColor() {
+          var r = Math.random();
+          if (r < 0.40) return PAPER_COLORS[0];
+          if (r < 0.66) return PAPER_COLORS[1];
+          if (r < 0.86) return PAPER_COLORS[2];
+          return PAPER_COLORS[3];
+        }
+
+        function pickHeartColor() {
+          var r = Math.random();
+          if (r < 0.46) return HEART_COLORS[0];
+          if (r < 0.68) return HEART_COLORS[1];
+          if (r < 0.88) return HEART_COLORS[2];
+          return HEART_COLORS[3];
+        }
+
+        function pickKind() {
+          var r = Math.random();
+          if (r < 0.50) return "paper";
+          if (r < 0.80) return "heart";
+          return "star5";
         }
 
         var parts = [];
-        function addBurst(cxRatio, cyRatio, count, minSpd, maxSpd, minAng, maxAng, grav) {
-          var ox = cxRatio * w;
-          var oy = cyRatio * h;
-          for (var i = 0; i < count; i++) {
-            var kind = KINDS[(i + Math.floor(Math.random() * 3)) % KINDS.length];
-            var col = PALETTE[(i + Math.floor(Math.random() * PALETTE.length)) % PALETTE.length];
+        function createPiece(opts) {
+          var isFront = !!(opts.layer === "front" && frontCtx);
+          var kind = opts.kind || pickKind();
+          var col = kind === "heart"
+            ? pickHeartColor()
+            : (kind === "star5" ? (Math.random() < 0.62 ? STAR_COLORS[0] : STAR_COLORS[1]) : pickPaperColor());
+          var pw = (9 + Math.random() * 7) * (isFront ? 1.25 : 1);
+          var ph = (4.5 + Math.random() * 3) * (isFront ? 1.25 : 1);
+          var heartSize = (9 + Math.random() * 5.5) * (isFront ? 1.22 : 1);
+          var starSize = (6.5 + Math.random() * 4) * (isFront ? 1.2 : 1);
+          return {
+            layer: isFront ? "front" : "back",
+            kind: kind,
+            col: col,
+            x: opts.x,
+            y: opts.y,
+            vx: opts.vx,
+            vy: opts.vy,
+            grav: opts.grav != null ? opts.grav : 440,
+            drag: 0.946 + Math.random() * 0.014,
+            termVy: (78 + Math.random() * 67) * (isFront ? 1.08 : 1),
+            pw: pw,
+            ph: ph,
+            size: kind === "heart" ? heartSize : starSize,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 3.6,
+            tilt: Math.random() * Math.PI * 2,
+            vtilt: (Math.random() < 0.5 ? -1 : 1) * (3.2 + Math.random() * 4.4),
+            swayAmp: 22 + Math.random() * 34,
+            swayFreq: 2.2 + Math.random() * 2.3,
+            swayPhase: Math.random() * Math.PI * 2,
+            age: 0,
+            life: opts.life != null ? opts.life : (3.1 + Math.random() * 1.1)
+          };
+        }
+
+        function fireCannon(xMin, xMax, yRatio, minAng, maxAng, minSpd, maxSpd, backCount, frontCount) {
+          var scale = Math.max(0.78, h / 746);
+          for (var i = 0; i < backCount; i++) {
             var ang = minAng + Math.random() * (maxAng - minAng);
-            var spd = minSpd + Math.random() * (maxSpd - minSpd);
-            var baseSize = kind === "confetti"
-              ? (7.5 + Math.random() * 5.5)
-              : (kind === "spark" ? (2.6 + Math.random() * 2.4) : (6.5 + Math.random() * 6.0));
-            parts.push({
-              kind: kind,
-              col: col,
-              x: ox + (Math.random() - 0.5) * 14,
-              y: oy + (Math.random() - 0.5) * 14,
+            var spd = (minSpd + Math.random() * (maxSpd - minSpd)) * scale;
+            parts.push(createPiece({
+              layer: "back",
+              x: (xMin + Math.random() * (xMax - xMin)) * w,
+              y: yRatio * h,
               vx: Math.cos(ang) * spd,
-              vy: Math.sin(ang) * spd,
-              grav: grav != null ? grav : 230,
-              drag: 0.982,
-              size: baseSize,
-              rot: Math.random() * Math.PI * 2,
-              vrot: (Math.random() - 0.5) * 6.2,
-              flip: Math.random() * Math.PI * 2,
-              vflip: 4.5 + Math.random() * 5.5,
-              age: 0,
-              life: 1.9 + Math.random() * 1.1
-            });
+              vy: Math.sin(ang) * spd
+            }));
+          }
+          for (var j = 0; j < frontCount; j++) {
+            var fang = minAng + Math.random() * (maxAng - minAng);
+            var fspd = (minSpd + Math.random() * (maxSpd - minSpd)) * scale;
+            parts.push(createPiece({
+              layer: "front",
+              x: (xMin + Math.random() * (xMax - xMin)) * w,
+              y: yRatio * h,
+              vx: Math.cos(fang) * fspd,
+              vy: Math.sin(fang) * fspd
+            }));
           }
         }
 
-        function drawParticle(p, alpha) {
+        function drawPiece(ctx, p, alpha) {
           if (alpha <= 0.01) return;
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.col;
+          var flutterBlend = Math.min(1, Math.max(0, (p.vy + 160) / 240));
+          var rockRot = p.rot + Math.cos(p.age * p.swayFreq + p.swayPhase) * 0.42 * flutterBlend;
 
-          var s = p.size;
-          if (p.kind === "confetti") {
-            ctx.scale(1, Math.cos(p.flip));
-            ctx.fillRect(-s * 0.56, -s * 0.28, s * 1.12, s * 0.56);
+          ctx.save();
+          ctx.globalAlpha = p.layer === "front" ? alpha * 0.92 : alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(rockRot);
+
+          if (p.kind === "paper") {
+            var cosTilt = Math.cos(p.tilt);
+            var scaleY = Math.max(0.24, Math.abs(cosTilt));
+            ctx.fillStyle = cosTilt >= 0 ? p.col.front : p.col.back;
+            ctx.scale(1, scaleY);
+            ctx.fillRect(-p.pw * 0.5, -p.ph * 0.5, p.pw, p.ph);
           } else if (p.kind === "heart") {
+            var cosSpin = Math.cos(p.tilt * 0.72);
+            var sx = Math.max(0.36, Math.abs(cosSpin));
+            ctx.scale(sx, 1);
+            ctx.fillStyle = cosSpin >= 0 ? p.col.front : p.col.back;
+            var s = p.size;
             ctx.beginPath();
-            ctx.moveTo(0, s * 0.34);
-            ctx.bezierCurveTo(-s * 0.5, -s * 0.12, -s * 1.04, s * 0.42, 0, s * 1.05);
-            ctx.bezierCurveTo(s * 1.04, s * 0.42, s * 0.5, -s * 0.12, 0, s * 0.34);
+            ctx.moveTo(0, -s * 0.24);
+            ctx.bezierCurveTo(-s * 0.48, -s * 0.78, -s * 1.12, -s * 0.06, 0, s * 0.68);
+            ctx.bezierCurveTo(s * 1.12, -s * 0.06, s * 0.48, -s * 0.78, 0, -s * 0.24);
             ctx.closePath();
             ctx.fill();
-            ctx.fillStyle = "rgba(255, 255, 255, 0.38)";
-            ctx.beginPath();
-            ctx.arc(-s * 0.32, s * 0.28, s * 0.18, 0, Math.PI * 2);
-            ctx.fill();
-          } else if (p.kind === "star5") {
+          } else {
+            ctx.fillStyle = p.col.front;
+            var sr = p.size;
             ctx.beginPath();
             for (var k = 0; k < 10; k++) {
               var a = -Math.PI / 2 + (k * Math.PI) / 5;
-              var rad = k % 2 === 0 ? s : s * 0.46;
+              var rad = k % 2 === 0 ? sr : sr * 0.44;
               if (k === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
               else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
             }
             ctx.closePath();
-            ctx.fill();
-          } else {
-            ctx.beginPath();
-            ctx.arc(0, 0, s, 0, Math.PI * 2);
             ctx.fill();
           }
           ctx.restore();
         }
 
         if (reduced) {
-          addBurst(0.22, 0.28, 12, 35, 95, 0, Math.PI * 2, 0);
-          addBurst(0.78, 0.28, 12, 35, 95, 0, Math.PI * 2, 0);
-          for (var ri = 0; ri < parts.length; ri++) {
-            parts[ri].x += parts[ri].vx * 0.45;
-            parts[ri].y += parts[ri].vy * 0.45;
+          var corners = [
+            { x0: 0.06, x1: 0.34, y0: 0.08, y1: 0.30 },
+            { x0: 0.66, x1: 0.94, y0: 0.08, y1: 0.30 },
+            { x0: 0.06, x1: 0.32, y0: 0.68, y1: 0.90 },
+            { x0: 0.68, x1: 0.94, y0: 0.68, y1: 0.90 }
+          ];
+          var reducedKinds = ["heart", "paper", "star5", "heart", "paper"];
+          for (var ci = 0; ci < corners.length; ci++) {
+            var c = corners[ci];
+            for (var bi = 0; bi < 5; bi++) {
+              parts.push(createPiece({
+                layer: "back",
+                kind: reducedKinds[bi % reducedKinds.length],
+                x: (c.x0 + Math.random() * (c.x1 - c.x0)) * w,
+                y: (c.y0 + Math.random() * (c.y1 - c.y0)) * h,
+                vx: 0,
+                vy: 0
+              }));
+            }
+            for (var fi = 0; fi < 2; fi++) {
+              parts.push(createPiece({
+                layer: "front",
+                kind: fi === 0 ? "heart" : "paper",
+                x: (c.x0 + Math.random() * (c.x1 - c.x0)) * w,
+                y: (c.y0 + Math.random() * (c.y1 - c.y0)) * h,
+                vx: 0,
+                vy: 0
+              }));
+            }
           }
         }
 
         var wave1Done = reduced;
         var wave2Done = reduced;
-        var wave3Done = reduced;
         var raf = null, paused = false, destroyed = false, t = 0, last = performance.now();
 
         function draw(now) {
@@ -2256,53 +2417,35 @@
           last = now;
           if (!paused && !reduced) {
             t += dt;
-            if (!wave1Done && t >= 0.06) {
+            if (!wave1Done && t >= 0.04) {
               wave1Done = true;
-              addBurst(0.50, 0.46, 38, 130, 340, 0, Math.PI * 2, 220);
-              addBurst(0.14, 0.78, 18, 220, 420, -Math.PI * 0.62, -Math.PI * 0.16, 260);
-              addBurst(0.86, 0.78, 18, 220, 420, -Math.PI * 0.84, -Math.PI * 0.38, 260);
+              fireCannon(0.03, 0.15, 0.96, -1.32, -0.68, 620, 960, 38, 10);
+              fireCannon(0.85, 0.97, 0.96, -2.46, -1.82, 620, 960, 38, 10);
+              fireCannon(0.34, 0.66, 0.98, -1.88, -1.26, 560, 860, 20, 4);
               triggerSingleHaptic();
             }
-            if (!wave2Done && t >= 0.95) {
+            if (!wave2Done && t >= 0.55) {
               wave2Done = true;
-              addBurst(0.24, 0.26, 24, 100, 260, 0, Math.PI * 2, 200);
-              addBurst(0.76, 0.24, 24, 100, 260, 0, Math.PI * 2, 200);
-              triggerSingleHaptic();
-            }
-            if (!wave3Done && t >= 1.95) {
-              wave3Done = true;
-              for (var si = 0; si < 28; si++) {
-                parts.push({
-                  kind: KINDS[si % KINDS.length],
-                  col: PALETTE[si % PALETTE.length],
-                  x: (0.08 + Math.random() * 0.84) * w,
-                  y: -14 - Math.random() * 80,
-                  vx: (Math.random() - 0.5) * 44,
-                  vy: 85 + Math.random() * 110,
-                  grav: 65,
-                  drag: 0.995,
-                  size: 6.5 + Math.random() * 5.2,
-                  rot: Math.random() * Math.PI * 2,
-                  vrot: (Math.random() - 0.5) * 4.4,
-                  flip: Math.random() * Math.PI * 2,
-                  vflip: 3.5 + Math.random() * 4.5,
-                  age: 0,
-                  life: 2.3 + Math.random() * 0.8
-                });
+              fireCannon(0.00, 0.08, 0.64, -1.15, -0.38, 380, 640, 16, 4);
+              fireCannon(0.92, 1.00, 0.64, -2.76, -1.99, 380, 640, 16, 4);
+              for (var di = 0; di < 30; di++) {
+                var isFrontDrop = di < 6;
+                parts.push(createPiece({
+                  layer: isFrontDrop ? "front" : "back",
+                  x: (0.04 + Math.random() * 0.92) * w,
+                  y: -12 - Math.random() * 56,
+                  vx: (Math.random() - 0.5) * 32,
+                  vy: 55 + Math.random() * 60,
+                  grav: 240,
+                  life: 3.2 + Math.random() * 0.9
+                }));
               }
+              triggerSingleHaptic();
             }
           }
 
-          ctx.clearRect(0, 0, w, h);
-          for (var i = 0; i < stars.length; i++) {
-            var s = stars[i];
-            ctx.globalAlpha = 0.22 + 0.68 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph));
-            ctx.fillStyle = s.gold ? "#FFE066" : "#D6ECFF";
-            ctx.beginPath();
-            ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.globalAlpha = 1;
+          backCtx.clearRect(0, 0, w, h);
+          if (frontCtx) frontCtx.clearRect(0, 0, w, h);
 
           for (var j = parts.length - 1; j >= 0; j--) {
             var p = parts[j];
@@ -2310,19 +2453,27 @@
               p.age += dt;
               var damp = Math.pow(p.drag, dt * 60);
               p.vx *= damp;
-              p.vy = p.vy * damp + p.grav * dt;
-              p.x += p.vx * dt;
+              if (p.vy < 0) {
+                p.vy = p.vy * damp + p.grav * dt;
+              } else {
+                p.vy += (p.termVy - p.vy) * (1 - Math.exp(-3.2 * dt));
+              }
+              var flutterBlend = Math.min(1, Math.max(0, (p.vy + 160) / 240));
+              p.x += (p.vx + Math.sin(p.age * p.swayFreq + p.swayPhase) * p.swayAmp * flutterBlend) * dt;
               p.y += p.vy * dt;
               p.rot += p.vrot * dt;
-              p.flip += p.vflip * dt;
+              p.tilt += p.vtilt * dt;
             }
-            if (p.age >= p.life || p.y > h + 40) {
+            if (p.age >= p.life || p.y > h + 44) {
               parts.splice(j, 1);
               continue;
             }
             var prog = p.age / p.life;
-            var alpha = prog < 0.12 ? (prog / 0.12) : (prog > 0.7 ? Math.max(0, (1 - prog) / 0.3) : 1);
-            drawParticle(p, alpha);
+            var alpha = reduced
+              ? 0.9
+              : (prog < 0.08 ? (prog / 0.08) : (prog > 0.76 ? Math.max(0, (1 - prog) / 0.24) : 1));
+            var targetCtx = p.layer === "front" && frontCtx ? frontCtx : backCtx;
+            drawPiece(targetCtx, p, alpha);
           }
 
           if (!reduced) {
@@ -3258,22 +3409,36 @@
             mount: function (el) {
               el.innerHTML =
                 '<div class="wp-award-slide">' +
-                  '<div class="wp-mesh-layer" aria-hidden="true">' +
-                    '<div class="wp-mesh-orb wp-mesh-orb--1"></div>' +
-                    '<div class="wp-mesh-orb wp-mesh-orb--2"></div>' +
-                    '<div class="wp-mesh-orb wp-mesh-orb--3"></div>' +
-                    '<div class="wp-mesh-orb wp-mesh-orb--4"></div>' +
-                    '<div class="wp-mesh-orb wp-mesh-orb--5"></div>' +
-                  "</div>" +
-                  '<canvas class="wp-canvas" aria-hidden="true"></canvas>' +
-                  '<div class="wp-halftone" aria-hidden="true"></div>' +
+                  '<svg class="wp-award-ribbons" viewBox="0 0 420 746" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+                    '<g class="wp-award-ribbon-ring">' +
+                      '<circle cx="210" cy="373" r="196" fill="none" stroke="#38B6FF" stroke-width="20" stroke-opacity="0.14" stroke-dasharray="310 140"/>' +
+                      '<circle cx="210" cy="373" r="244" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-opacity="0.14" stroke-dasharray="190 210"/>' +
+                    '</g>' +
+                    '<g class="wp-award-ribbon-top">' +
+                      '<path d="M-40 -36 C78 16 146 196 322 146 C394 126 446 66 472 34 L472 -52 L-40 -52 Z" fill="#003B87"/>' +
+                      '<path d="M-36 108 C72 154 166 22 288 38 C366 48 416 98 468 74" fill="none" stroke="#38B6FF" stroke-width="34" stroke-linecap="round"/>' +
+                      '<path d="M-36 86 C72 132 166 0 288 16 C366 26 416 76 468 52" fill="none" stroke="#8CE0FF" stroke-width="5" stroke-linecap="round" stroke-opacity="0.85"/>' +
+                      '<path d="M188 -38 C224 44 272 150 374 166 C418 173 450 156 472 142 L472 -44 Z" fill="#FFD83D"/>' +
+                    '</g>' +
+                    '<g class="wp-award-ribbon-bot">' +
+                      '<path d="M462 562 C348 538 258 614 148 594 C64 579 4 622 -42 664 L-42 798 L462 798 Z" fill="#003B87"/>' +
+                      '<path d="M-44 592 C48 548 142 642 258 628 C346 618 408 564 468 590" fill="none" stroke="#38B6FF" stroke-width="32" stroke-linecap="round"/>' +
+                      '<path d="M-44 614 C48 570 142 664 258 650 C346 640 408 586 468 612" fill="none" stroke="#8CE0FF" stroke-width="5" stroke-linecap="round" stroke-opacity="0.85"/>' +
+                      '<path d="M-42 660 C56 626 168 656 268 722 C314 752 346 778 364 798 L-42 798 Z" fill="#FFD83D"/>' +
+                    '</g>' +
+                  '</svg>' +
+                  '<canvas class="wp-canvas wp-award-confetti-back" aria-hidden="true"></canvas>' +
                   '<div class="wp-award-content">' +
                     (awardCopy.kicker ? '<p class="wp-award-kicker">' + escapeXml(awardCopy.kicker) + "</p>" : "") +
                     '<h1 class="wp-award-hero">' + escapeXml(awardCopy.hero) + "</h1>" +
                     '<p class="wp-award-tail">' + escapeXml(awardCopy.tail) + "</p>" +
                   "</div>" +
+                  '<canvas class="wp-canvas wp-award-confetti-front" aria-hidden="true"></canvas>' +
                 "</div>";
-              return mountAwardCelebration(el.querySelector("canvas"));
+              return mountAwardCelebration(
+                el.querySelector(".wp-award-confetti-back"),
+                el.querySelector(".wp-award-confetti-front")
+              );
             }
           });
         }
