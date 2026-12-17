@@ -1,0 +1,194 @@
+/* ==========================================================================
+   @module 20-fikirlerin-mimarlari.css
+   @owns   "Fikirlerin Mimarları" — Nurcan & Fatma Nur teşekkür sahnesi.
+           Özel el çizimi risograf/kuru boya illüstrasyonu üzerinde canlı
+           masal defteri ışığı, S-kıvrımlı sihirli akış boyunca yükselen
+           60fps yıldız tozları, fener parıltısı ve pencerede parıldayan yıldızlar.
+   ========================================================================== */
+
+.fm-stage {
+  --fm-speed: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #141738;
+}
+
+/* Living illustrated canvas with subtle cinematic storybook breathing */
+.fm-art-wrap {
+  position: absolute;
+  inset: -2%;
+  z-index: 1;
+  transform-origin: 50% 56%;
+  animation: fmCameraBreath calc(14s / var(--fm-speed)) ease-in-out infinite;
+  will-change: transform;
+}
+
+.fm-art-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Warm pulsing magic glows aligned with the open sketchbook, swirl & lantern */
+.fm-glow-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.fm-glow-book {
+  position: absolute;
+  left: 50%;
+  top: 69%;
+  width: 74%;
+  height: 32%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 248, 194, 0.78) 0%,
+    rgba(255, 220, 108, 0.36) 44%,
+    rgba(255, 190, 86, 0) 74%
+  );
+  animation: fmBookGlow calc(3.0s / var(--fm-speed)) ease-in-out infinite;
+}
+
+.fm-glow-lantern {
+  position: absolute;
+  left: 63.5%;
+  top: 12.2%;
+  width: 34%;
+  height: 20%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 244, 178, 0.82) 0%,
+    rgba(255, 198, 76, 0.36) 46%,
+    rgba(255, 178, 60, 0) 76%
+  );
+  animation: fmLanternFlicker calc(2.4s / var(--fm-speed)) ease-in-out infinite;
+}
+
+.fm-glow-swirl {
+  position: absolute;
+  left: 52%;
+  top: 30%;
+  width: 86%;
+  height: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(110, 238, 224, 0.24) 0%,
+    rgba(255, 214, 128, 0.16) 44%,
+    rgba(255, 150, 200, 0) 74%
+  );
+  animation: fmSwirlPulse calc(4.6s / var(--fm-speed)) ease-in-out infinite;
+}
+
+/* Live SVG particle, starlight & shooting-star overlay */
+.fm-fx-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.fm-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fmTwinkle calc(var(--tw, 2.5s) / var(--fm-speed)) ease-in-out infinite;
+}
+
+.fm-pencil-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fmPencilSpark calc(2.1s / var(--fm-speed)) ease-in-out infinite;
+}
+
+.fm-star-aura {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fmStarAura calc(2.6s / var(--fm-speed)) ease-in-out infinite;
+}
+
+/* Subtle paper warmth & bottom readability gradient over dark wood margin */
+.fm-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(12, 16, 44, 0.24) 0%,
+      rgba(12, 16, 44, 0) 13%,
+      rgba(26, 16, 12, 0) 79%,
+      rgba(28, 16, 10, 0.74) 88%,
+      rgba(20, 11, 8, 0.94) 100%
+    );
+}
+
+/* Pause state */
+.fm-stage.is-paused *,
+.fm-stage.is-paused *::before,
+.fm-stage.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes fmCameraBreath {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.036) translate3d(0, -0.6%, 0); }
+}
+
+@keyframes fmBookGlow {
+  0%, 100% { opacity: 0.68; transform: translate(-50%, -50%) scale(0.95); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+@keyframes fmLanternFlicker {
+  0%, 100% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.94); }
+  35% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+  68% { opacity: 0.84; transform: translate(-50%, -50%) scale(1.01); }
+}
+
+@keyframes fmSwirlPulse {
+  0%, 100% { opacity: 0.52; transform: translate(-50%, -50%) scale(0.96); }
+  50% { opacity: 0.92; transform: translate(-50%, -50%) scale(1.06); }
+}
+
+@keyframes fmTwinkle {
+  0%, 100% { transform: scale(0.45) rotate(0deg); opacity: 0.35; }
+  50% { transform: scale(1.22) rotate(12deg); opacity: 1; }
+}
+
+@keyframes fmPencilSpark {
+  0%, 100% { transform: scale(0.55) rotate(-10deg); opacity: 0.35; }
+  50% { transform: scale(1.25) rotate(16deg); opacity: 0.95; }
+}
+
+@keyframes fmStarAura {
+  0%, 100% { opacity: 0.35; transform: scale(0.92); }
+  50% { opacity: 0.85; transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-stage * {
+    animation-play-state: paused !important;
+  }
+}

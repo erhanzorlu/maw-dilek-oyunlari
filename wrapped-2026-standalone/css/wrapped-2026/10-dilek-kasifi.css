@@ -55,6 +55,15 @@
   display: none;
 }
 
+/* iOS Safari fast-path: skip full-screen mix-blend-mode feTurbulence grain readback */
+.dk-stage--ios .dk-grain {
+  display: none;
+}
+
+.dk-stage--ios .dk-ground-scroll {
+  will-change: transform;
+}
+
 /* ---------- Walk cycle ---------- */
 .dk-bob {
   animation: dkBob calc(var(--dk-cycle) / 2) ease-in-out infinite;

@@ -82,9 +82,16 @@
   }
 
   /* ---------- defs ---------- */
-  function buildDefs(id) {
-    return (
-      "<defs>" +
+  function detectIOS() {
+    var nav = global.navigator || {};
+    return /iP(ad|hone|od)/.test(nav.userAgent || "") ||
+      (nav.platform === "MacIntel" && (nav.maxTouchPoints || 0) > 1);
+  }
+
+  function buildDefs(id, lite) {
+    var filters = lite
+      ? ""
+      : (
         // Hand-drawn ink: wobbly edges (line boil) + unified crayon outline
         '<filter id="dkInk-' + id + '" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">' +
           '<feTurbulence class="dk-boil" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="2" result="warp"/>' +
@@ -104,7 +111,11 @@
           '<feTurbulence class="dk-boil" type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="2" result="w"/>' +
           '<feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G"/>' +
         "</filter>" +
-        '<filter id="dkSoft-' + id + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>' +
+        '<filter id="dkSoft-' + id + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>'
+      );
+    return (
+      "<defs>" +
+        filters +
         '<linearGradient id="dkTail-' + id + '" gradientUnits="userSpaceOnUse" x1="560" y1="345" x2="40" y2="110">' +
           '<stop offset="0" stop-color="#3FE8CA" stop-opacity="0.95"/>' +
           '<stop offset="0.45" stop-color="#6FEFB8" stop-opacity="0.72"/>' +
@@ -133,13 +144,14 @@
   var LEG_PATH = "M-24 -14 C-25 20 -15 52 -11 66 Q0 82 11 66 C15 52 25 20 24 -14Z";
   var SLEEVE_PATH = "M-25 -12 C-27 4 -25 16 -23 26 Q0 33 23 26 C25 16 27 4 25 -12 Q0 -18 -25 -12Z";
 
-  function buildLeg(cls, x, y, far) {
+  function buildLeg(cls, x, y, far, lite) {
+    var inkAttr = lite ? ' stroke="' + C.ink + '" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke"' : "";
     return (
       '<g transform="translate(' + x + " " + y + ')"><g class="dk-leg ' + cls + '">' +
-        '<path d="' + LEG_PATH + '" fill="' + (far ? C.starFar : C.star) + '"/>' +
+        '<path d="' + LEG_PATH + '" fill="' + (far ? C.starFar : C.star) + '"' + inkAttr + "/>" +
         '<path d="M13 -8 Q15 18 9 44" fill="none" stroke="' + C.starShade + '" stroke-width="6" stroke-linecap="round" opacity="0.45"/>' +
         '<path d="M-19 42 Q0 49 19 42 L18 54 Q0 60 -18 54Z" fill="' + C.bootCuff + '"/>' +
-        '<path d="M-17 53 Q0 59 17 53 C16 64 16 72 19 80 Q36 84 40 93 Q28 99 6 97 Q-15 97 -15 85 C-16 73 -16 63 -17 53Z" fill="' + (far ? C.bootFar : C.boot) + '"/>' +
+        '<path d="M-17 53 Q0 59 17 53 C16 64 16 72 19 80 Q36 84 40 93 Q28 99 6 97 Q-15 97 -15 85 C-16 73 -16 63 -17 53Z" fill="' + (far ? C.bootFar : C.boot) + '"' + inkAttr + "/>" +
         '<path d="M-14 92 Q10 99 38 93" fill="none" stroke="#B9481A" stroke-width="2.4" stroke-linecap="round" opacity="0.6"/>' +
         roundStar(2, 75, 7.5, 3.3, 8, C.bootStar) +
         roundStar(27, 89, 3.2, 1.4, -10, "#FFD24A") +
@@ -175,33 +187,35 @@
     );
   }
 
-  function buildCharacter(id) {
+  function buildCharacter(id, lite) {
     var hatch = "";
     for (var i = 0; i < 6; i++) {
       hatch += '<path d="M' + (222 + i * 5) + " " + (232 - i * 3) + ' l9 -12" stroke="' + C.starShade + '" stroke-width="2.4" stroke-linecap="round" opacity="0.4"/>';
     }
+    var inkAttr = lite ? ' stroke="' + C.ink + '" stroke-width="3.6" stroke-linejoin="round" paint-order="stroke"' : "";
+    var inkGroupOpen = lite ? "<g>" : '<g filter="url(#dkInk-' + id + ')">';
 
     return (
       // Soft ground shadow (outside the ink filter)
       '<g transform="translate(205 352)"><ellipse class="dk-shadow" cx="0" cy="0" rx="64" ry="9" fill="#C98A00" opacity="0.22"/></g>' +
-      '<g filter="url(#dkInk-' + id + ')">' +
+      inkGroupOpen +
         '<g transform="rotate(3 200 350)">' +
           '<g class="dk-bob">' +
             '<g transform="translate(200 300)"><g class="dk-sway"><g transform="translate(-200 -300)">' +
 
               // 1. Far arm (free swinging)
               '<g transform="translate(152 198)"><g class="dk-arm-free">' +
-                '<path d="' + ARM_PATH + '" fill="' + C.starFar + '"/>' +
-                '<path d="' + SLEEVE_PATH + '" fill="' + C.shirtFar + '"/>' +
+                '<path d="' + ARM_PATH + '" fill="' + C.starFar + '"' + inkAttr + "/>" +
+                '<path d="' + SLEEVE_PATH + '" fill="' + C.shirtFar + '"' + inkAttr + "/>" +
                 '<path d="M-23 22 Q0 29 23 22" fill="none" stroke="' + C.shirtInk + '" stroke-width="2"/>' +
               "</g></g>" +
 
               // 2. Legs + star boots
-              buildLeg("dk-leg--a", 180, 256, true) +
-              buildLeg("dk-leg--b", 220, 256, false) +
+              buildLeg("dk-leg--a", 180, 256, true, lite) +
+              buildLeg("dk-leg--b", 220, 256, false, lite) +
 
               // 3. Star body + crayon texture
-              '<path d="' + BODY_PATH + '" fill="' + C.star + '"/>' +
+              '<path d="' + BODY_PATH + '" fill="' + C.star + '"' + inkAttr + "/>" +
               '<g clip-path="url(#dkBodyClip-' + id + ')">' +
                 '<path d="M214 92 Q238 140 254 196" fill="none" stroke="' + C.starShade + '" stroke-width="14" stroke-linecap="round" opacity="0.5"/>' +
                 '<path d="M242 150 Q260 200 250 252" fill="none" stroke="' + C.starShade + '" stroke-width="16" stroke-linecap="round" opacity="0.45"/>' +
@@ -212,7 +226,7 @@
               "</g>" +
 
               // 4. Scout shirt
-              '<path d="M149 212 Q200 226 251 212 Q258 232 255 246 Q240 284 200 287 Q160 284 145 246 Q142 232 149 212Z" fill="' + C.shirt + '"/>' +
+              '<path d="M149 212 Q200 226 251 212 Q258 232 255 246 Q240 284 200 287 Q160 284 145 246 Q142 232 149 212Z" fill="' + C.shirt + '"' + inkAttr + "/>" +
               '<path d="M236 222 Q252 240 246 262" fill="none" stroke="' + C.shirtInk + '" stroke-width="7" stroke-linecap="round" opacity="0.28"/>' +
               '<path d="M160 226 Q154 240 158 254" fill="none" stroke="' + C.shirtLight + '" stroke-width="4" stroke-linecap="round" opacity="0.8"/>' +
               '<path d="M152 268 Q200 293 248 268" fill="none" stroke="' + C.shirtInk + '" stroke-width="2.5" opacity="0.7"/>' +
@@ -262,9 +276,9 @@
                 '<g transform="translate(0 56)"><g transform="rotate(62)"><g class="dk-basket-swing">' +
                   buildBasket(id) +
                 "</g></g></g>" +
-                '<path d="' + ARM_PATH + '" fill="' + C.star + '"/>' +
+                '<path d="' + ARM_PATH + '" fill="' + C.star + '"' + inkAttr + "/>" +
                 '<path d="M12 4 Q14 30 8 58" fill="none" stroke="' + C.starShade + '" stroke-width="5" stroke-linecap="round" opacity="0.45"/>' +
-                '<path d="' + SLEEVE_PATH + '" fill="' + C.shirt + '"/>' +
+                '<path d="' + SLEEVE_PATH + '" fill="' + C.shirt + '"' + inkAttr + "/>" +
                 '<path d="M-23 22 Q0 29 23 22" fill="none" stroke="' + C.shirtInk + '" stroke-width="2"/>' +
                 '<circle cx="2" cy="8" r="7" fill="#FF8A2A" stroke="#FFF4D6" stroke-width="1.6"/>' +
                 '<path d="' + starPath(2, 8.5, 4.4, 1.9, 0) + '" fill="#FFF4D6"/>' +
@@ -286,11 +300,12 @@
     };
   }
 
-  function buildTail(id, rnd) {
+  function buildTail(id, rnd, lite) {
     var P0 = { x: 560, y: 338 }, P1 = { x: 470, y: 248 }, P2 = { x: 300, y: 165 }, P3 = { x: 50, y: 110 };
     var streaks = "";
     var cols = ["#FFFFFF", "#22C9AE", "#93F2C6", "#7FB8FF", "#C9A8FF", "#FFB0D0", "#B9F27A"];
-    for (var i = 0; i < 34; i++) {
+    var streakCount = lite ? 18 : 34;
+    for (var i = 0; i < streakCount; i++) {
       var t = 0.06 + rnd() * 0.86;
       var p = bezier(P0, P1, P2, P3, t);
       var q = bezier(P0, P1, P2, P3, Math.min(1, t + 0.02));
@@ -306,23 +321,25 @@
         '" stroke-linecap="round" opacity="' + f(0.45 + rnd() * 0.5) + '"/>';
     }
     var sparks = "";
-    for (var k = 0; k < 9; k++) {
+    var sparkCount = lite ? 5 : 9;
+    for (var k = 0; k < sparkCount; k++) {
       var pt = bezier(P0, P1, P2, P3, 0.1 + rnd() * 0.8);
       sparks += '<g class="dk-twinkle" style="animation-delay:-' + f(rnd() * 2.4) + 's">' +
         sparkle(f(pt.x + (rnd() - 0.5) * 120), f(pt.y + (rnd() - 0.5) * 90), f(4 + rnd() * 5), "#FFFFFF") + "</g>";
     }
     return (
       '<g class="dk-tail">' +
-        '<path filter="url(#dkGlow-' + id + ')" fill="url(#dkTail-' + id + ')" d="M572 318 C480 238 300 128 40 70 L22 250 C250 272 430 340 548 392Z"/>' +
-        '<g filter="url(#dkWobble-' + id + ')">' + streaks + "</g>" +
+        '<path' + (lite ? ' opacity="0.82"' : ' filter="url(#dkGlow-' + id + ')"') + ' fill="url(#dkTail-' + id + ')" d="M572 318 C480 238 300 128 40 70 L22 250 C250 272 430 340 548 392Z"/>' +
+        '<g' + (lite ? "" : ' filter="url(#dkWobble-' + id + ')"') + ">" + streaks + "</g>" +
         sparks +
       "</g>"
     );
   }
 
-  function buildParticles(rnd) {
+  function buildParticles(rnd, lite) {
     var out = '<g transform="translate(553 338)">';
-    for (var i = 0; i < 38; i++) {
+    var pCount = lite ? 16 : 38;
+    for (var i = 0; i < pCount; i++) {
       var dx = -(220 + rnd() * 320);
       var dy = dx * (0.22 + rnd() * 0.5) - rnd() * 40;
       var dur = 2.2 + rnd() * 1.8;
@@ -345,10 +362,11 @@
     return out + "</g>";
   }
 
-  function buildDriftStars(rnd) {
+  function buildDriftStars(rnd, lite) {
     var cols = ["#FF9EC4", "#FF9A3C", "#A68CFF", "#FFB347", "#6FE3CF", "#FF7FA8"];
     var out = '<g class="dk-scene">';
-    for (var i = 0; i < 9; i++) {
+    var starCount = lite ? 5 : 9;
+    for (var i = 0; i < starCount; i++) {
       var y = 30 + rnd() * 230;
       var R = 14 + rnd() * 26;
       var col = cols[i % cols.length];
@@ -364,7 +382,8 @@
           "</g>" +
         "</g>";
     }
-    for (var k = 0; k < 14; k++) {
+    var twinkleCount = lite ? 7 : 14;
+    for (var k = 0; k < twinkleCount; k++) {
       out += '<g class="dk-twinkle" style="animation-delay:-' + f(rnd() * 2.6) + 's">' +
         sparkle(f(-120 + rnd() * 1140), f(20 + rnd() * 300), f(3 + rnd() * 5), "#FFFFFF") + "</g>";
     }
@@ -404,17 +423,17 @@
     );
   }
 
-  function buildSvg(id) {
+  function buildSvg(id, lite) {
     var rnd = seeded(20260 + id);
     return (
       '<svg class="dk-svg" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Dilek Kaşifi: izci gömlekli, kırmızı fularlı Yıldız sepetiyle yürüyor">' +
-        buildDefs(id) +
+        buildDefs(id, lite) +
         '<rect class="dk-aura" x="-2400" y="-1400" width="5800" height="3400" fill="url(#dkAura-' + id + ')"/>' +
-        buildDriftStars(rnd) +
+        buildDriftStars(rnd, lite) +
         buildGround() +
-        buildTail(id, rnd) +
-        buildParticles(rnd) +
-        '<g transform="translate(250 90)">' + buildCharacter(id) + "</g>" +
+        buildTail(id, rnd, lite) +
+        buildParticles(rnd, lite) +
+        '<g transform="translate(250 90)">' + buildCharacter(id, lite) + "</g>" +
       "</svg>"
     );
   }
@@ -425,20 +444,21 @@
     var opts = options || {};
     var id = ++instanceCount;
     var reduced = Boolean(global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var lite = detectIOS();
 
     var stage = document.createElement("div");
-    stage.className = "dk-stage";
-    stage.innerHTML = buildSvg(id) + '<div class="dk-halftone" aria-hidden="true"></div><div class="dk-grain" aria-hidden="true"></div>';
+    stage.className = "dk-stage" + (lite ? " dk-stage--ios" : "");
+    stage.innerHTML = buildSvg(id, lite) + '<div class="dk-halftone" aria-hidden="true"></div>' + (lite ? "" : '<div class="dk-grain" aria-hidden="true"></div>');
     container.appendChild(stage);
 
-    var boilEls = Array.prototype.slice.call(stage.querySelectorAll(".dk-boil"));
+    var boilEls = lite ? [] : Array.prototype.slice.call(stage.querySelectorAll(".dk-boil"));
     var seeds = [2, 5, 9, 13];
     var seedIdx = 0;
     var boilTimer = null;
     var paused = false;
 
     function startBoil() {
-      if (boilTimer || reduced) return;
+      if (boilTimer || reduced || lite || !boilEls.length) return;
       boilTimer = setInterval(function () {
         seedIdx = (seedIdx + 1) % seeds.length;
         boilEls.forEach(function (el) { el.setAttribute("seed", seeds[seedIdx]); });

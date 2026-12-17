@@ -1,0 +1,146 @@
+/* ==========================================================================
+   @module 19-site-oyun-ekibi.css
+   @owns   "Site Oyun Ekibi" — 9:16 dikey mobil Story formatı.
+           "Oyunun İçindeki Yıldız": Dilek Kaşifi ile aynı risograf + kuru boya
+           el çizimi tekniğinde, masalsı tarayıcı penceresi içinde yaşayan
+           2D mini platform oyunu animasyonu.
+   @tune   --so-speed : oynatma hız çarpanı (varsayılan 1)
+   ========================================================================== */
+
+.so-stage {
+  --so-speed: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 80% 42% at 50% 88%, rgba(255, 240, 150, 0.78) 0%, rgba(255, 224, 92, 0) 70%),
+    linear-gradient(
+      180deg,
+      #ffe57f 0%,
+      #ffd954 64%,
+      #ffcb3d 100%
+    );
+}
+
+.so-svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Risograph halftone dot overlay matching Dilek Kaşifi print DNA */
+.so-halftone {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.56) 1.15px, transparent 1.75px);
+  background-size: 9px 9px;
+  opacity: 0.46;
+}
+
+/* Paper / crayon grain */
+.so-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.30;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.55'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* ---------- Ambient SVG animations ---------- */
+.so-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: soBlink 3.9s infinite;
+}
+
+.so-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: soSpin var(--spin, 18s) linear infinite;
+}
+
+.so-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: soTwinkle var(--tw, 2.2s) ease-in-out infinite;
+}
+
+.so-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: soHeartBeat 2.1s ease-in-out infinite;
+}
+
+.so-flag-wave {
+  transform-origin: 0 0;
+  animation: soFlagWave 1.15s ease-in-out infinite;
+}
+
+.so-coin-bob {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: soCoinBob 1.6s ease-in-out infinite;
+}
+
+.so-sun-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: soSpin 34s linear infinite;
+}
+
+/* Pause state (click / Space / reduced motion) */
+.so-stage.is-paused *,
+.so-stage.is-paused *::before,
+.so-stage.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes soBlink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94.5% { transform: scaleY(0.1); }
+}
+
+@keyframes soSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes soTwinkle {
+  0%, 100% { transform: scale(0.55); opacity: 0.45; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+@keyframes soHeartBeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.14); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.08); }
+  56% { transform: scale(1); }
+}
+
+@keyframes soFlagWave {
+  0%, 100% { transform: skewY(0deg) scaleX(1); }
+  50% { transform: skewY(-6deg) scaleX(0.93); }
+}
+
+@keyframes soCoinBob {
+  0%, 100% { transform: translateY(0px) rotate(-6deg); }
+  50% { transform: translateY(-7px) rotate(6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .so-stage * {
+    animation-play-state: paused !important;
+  }
+}

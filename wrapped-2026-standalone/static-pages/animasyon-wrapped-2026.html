@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Make-A-Wish Türkiye · 2026 Gönüllü Animasyonları</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- All 10 standalone animation stylesheets -->
+  <link rel="stylesheet" href="../css/wrapped-2026/10-dilek-kasifi.css?v=2" />
+  <link rel="stylesheet" href="../css/wrapped-2026/11-super-yildiz.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/12-aracli-gonullu.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/13-arama-perisi.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/14-ofis-destek.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/15-egitim-koordinasyon.css?v=2" />
+  <link rel="stylesheet" href="../css/wrapped-2026/16-etkinlik.css?v=3" />
+  <link rel="stylesheet" href="../css/wrapped-2026/17-oyuncak-mucitleri.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/18-hastane.css?v=2" />
+  <link rel="stylesheet" href="../css/wrapped-2026/19-site-oyun-ekibi.css?v=1" />
+  <link rel="stylesheet" href="../css/wrapped-2026/20-fikirlerin-mimarlari.css?v=3" />
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(45, 118, 224, 0.28), transparent 46%),
+        radial-gradient(circle at 78% 82%, rgba(255, 207, 63, 0.2), transparent 46%),
+        #071026;
+      display: grid;
+      place-items: center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .aw-phone,
+    .aw-phone * {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ---------- 9:16 Mobile Story Viewport Shell ---------- */
+    .aw-phone {
+      position: relative;
+      height: min(94vh, 860px);
+      aspect-ratio: 9 / 16;
+      max-width: min(94vw, 484px);
+      border-radius: 32px;
+      overflow: hidden;
+      background: #061436;
+      border: 1px solid rgba(255, 236, 174, 0.32);
+      box-shadow:
+        0 38px 100px rgba(2, 6, 20, 0.78),
+        0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+      isolation: isolate;
+    }
+
+    @media (max-width: 540px) {
+      .aw-phone {
+        width: 100vw;
+        height: 100dvh;
+        max-width: 100vw;
+        aspect-ratio: auto;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+
+    /* ---------- Active Animation Stage ---------- */
+    .aw-stage-host {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 1;
+      transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .aw-stage-host.is-fading {
+      opacity: 0;
+    }
+
+    /* Generous vertical framing for the 3 landscape-viewBox animations */
+    .aw-stage-host[data-frame="wide-dk"] .dk-svg {
+      transform: scale(1.26) translateY(-2%);
+      transform-origin: center center;
+    }
+
+    .aw-stage-host[data-frame="wide-sy"] .sy-svg {
+      transform: scale(1.22) translate(-3%, -2%);
+      transform-origin: center center;
+    }
+
+    .aw-stage-host[data-frame="wide-ag"] .ag-svg {
+      transform: scale(1.20) translate(-2%, -2%);
+      transform-origin: center center;
+    }
+
+    /* ---------- Intro & Outro Storybook Night Slides ---------- */
+    .aw-book-slide {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 88px 30px 92px;
+      text-align: center;
+      color: #fff9e8;
+      background:
+        radial-gradient(ellipse 84% 58% at 50% 34%, rgba(34, 98, 212, 0.52) 0%, transparent 64%),
+        radial-gradient(ellipse 72% 48% at 50% 78%, rgba(255, 207, 63, 0.16) 0%, transparent 62%),
+        linear-gradient(180deg, #061538 0%, #0a2052 52%, #05112c 100%);
+      overflow: hidden;
+    }
+
+    .aw-book-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .aw-book-halftone {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background-image: radial-gradient(circle, rgba(255, 245, 200, 0.22) 1px, transparent 1.6px);
+      background-size: 11px 11px;
+      opacity: 0.42;
+    }
+
+    .aw-book-content {
+      position: relative;
+      z-index: 4;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: awSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .aw-intro-star {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 144px;
+      height: 132px;
+      z-index: 3;
+      pointer-events: none;
+      will-change: transform;
+      filter: drop-shadow(0 12px 26px rgba(255, 208, 30, 0.34));
+    }
+
+    .aw-intro-star-eyes {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: awStarBlink 4.1s infinite;
+    }
+
+    @keyframes awStarBlink {
+
+      0%,
+      91%,
+      100% {
+        transform: scaleY(1);
+      }
+
+      94.5% {
+        transform: scaleY(0.12);
+      }
+    }
+
+    .aw-book-chip {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 216, 89, 0.16);
+      border: 1px solid rgba(255, 216, 89, 0.42);
+      color: #ffd859;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .aw-book-title {
+      margin: 0;
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(22px, 5.6vw, 28px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: #fffaf0;
+      text-shadow: 0 6px 24px rgba(0, 8, 28, 0.55);
+    }
+
+    .aw-book-title span {
+      display: block;
+      color: #ffd859;
+    }
+
+    .aw-book-desc {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: rgba(235, 243, 255, 0.9);
+    }
+
+    .aw-book-hint {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgba(255, 224, 130, 0.92);
+      animation: awPulse 2.1s ease-in-out infinite;
+    }
+
+    .aw-outro-actions {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 260px;
+      position: relative;
+      z-index: 20;
+    }
+
+    /* Final Thank-You Overlay docked over Fikirlerin Mimarları scene */
+    .aw-finale-overlay {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+      z-index: 20;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      animation: awSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .aw-finale-chip {
+      display: inline-block;
+      padding: 3.5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 216, 89, 0.18);
+      border: 1px solid rgba(255, 216, 89, 0.44);
+      color: #ffe066;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .aw-finale-title {
+      margin: 0;
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(21px, 5.8vw, 29px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #fffaf0;
+      text-shadow: 0 4px 20px rgba(8, 10, 32, 0.8);
+    }
+
+    .aw-finale-sub {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 242, 200, 0.92);
+    }
+
+    .aw-finale-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .aw-finale-row .aw-cta {
+      padding: 9px 15px;
+      font-size: 12px;
+    }
+
+    .aw-cta {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .aw-cta:active {
+      transform: scale(0.97);
+    }
+
+    .aw-cta--gold {
+      background: linear-gradient(135deg, #ffe066 0%, #f5b922 100%);
+      color: #1c1638;
+      box-shadow: 0 12px 28px rgba(245, 185, 34, 0.34);
+    }
+
+    .aw-cta--ghost {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 232, 160, 0.36);
+      color: #fff8e2;
+      backdrop-filter: blur(8px);
+    }
+
+    /* ---------- Top Story Progress Bars & Controls ---------- */
+    .aw-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 15;
+      padding: calc(env(safe-area-inset-top, 0px) + 12px) 14px 14px;
+      pointer-events: none;
+      transition: background 0.35s ease;
+    }
+
+    .aw-phone[data-tone="dark"] .aw-top {
+      background: linear-gradient(180deg, rgba(4, 12, 34, 0.62) 0%, rgba(4, 12, 34, 0) 100%);
+    }
+
+    .aw-phone[data-tone="light"] .aw-top {
+      background: linear-gradient(180deg, rgba(42, 31, 92, 0.22) 0%, rgba(42, 31, 92, 0) 100%);
+    }
+
+    .aw-bars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .aw-bar {
+      flex: 1;
+      height: 3.2px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .aw-phone[data-tone="light"] .aw-bar {
+      background: rgba(42, 31, 92, 0.24);
+    }
+
+    .aw-bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: #ffd859;
+      will-change: width;
+    }
+
+    .aw-phone[data-tone="light"] .aw-bar-fill {
+      background: #2a1f5c;
+    }
+
+    .aw-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .aw-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(10px);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .aw-phone[data-tone="dark"] .aw-brand {
+      background: rgba(8, 22, 56, 0.62);
+      color: #fff8e2;
+      border: 1px solid rgba(255, 226, 138, 0.26);
+    }
+
+    .aw-phone[data-tone="light"] .aw-brand {
+      background: rgba(255, 250, 232, 0.82);
+      color: #2a1f5c;
+      border: 1px solid rgba(42, 31, 92, 0.16);
+      box-shadow: 0 4px 12px rgba(42, 31, 92, 0.1);
+    }
+
+    .aw-brand-star {
+      color: #f5b618;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .aw-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .aw-icon-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      backdrop-filter: blur(10px);
+      transition: transform 0.14s ease, background 0.3s ease, color 0.3s ease;
+    }
+
+    .aw-icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .aw-phone[data-tone="dark"] .aw-icon-btn {
+      background: rgba(8, 22, 56, 0.64);
+      color: #fff8e2;
+      border: 1px solid rgba(255, 226, 138, 0.28);
+    }
+
+    .aw-phone[data-tone="light"] .aw-icon-btn {
+      background: rgba(255, 250, 232, 0.84);
+      color: #2a1f5c;
+      border: 1px solid rgba(42, 31, 92, 0.16);
+      box-shadow: 0 4px 12px rgba(42, 31, 92, 0.1);
+    }
+
+    /* ---------- Split Top Title & Bottom Quote Overlay (10 animation slides) ---------- */
+    .aw-caption-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 14;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(env(safe-area-inset-top, 0px) + clamp(68px, 9.5vh, 92px)) 22px calc(env(safe-area-inset-bottom, 0px) + clamp(115px, 17vh, 170px));
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .aw-caption-wrap.is-hidden {
+      opacity: 0;
+    }
+
+    .aw-caption-wrap [hidden] {
+      display: none !important;
+    }
+
+    .aw-slide-title {
+      margin: 0;
+      font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.38rem, 1.1rem + 1.4vw, 1.78rem);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+      text-wrap: balance;
+      transition: color 0.35s ease, text-shadow 0.35s ease;
+    }
+
+    .aw-phone[data-tone="dark"] .aw-slide-title {
+      color: #ffe055;
+      text-shadow: 0 3px 18px rgba(2, 8, 28, 0.78), 0 1px 3px rgba(2, 8, 28, 0.9);
+    }
+
+    .aw-phone[data-tone="light"] .aw-slide-title {
+      color: #1c1a4d;
+      text-shadow: 0 2px 14px rgba(255, 251, 238, 0.9), 0 1px 2px rgba(255, 251, 238, 0.95);
+    }
+
+    .aw-slide-quote {
+      margin: auto 0 0 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.58rem, 1.25rem + 1.85vw, 2.08rem);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      text-wrap: pretty;
+      max-width: 19ch;
+      transition: color 0.35s ease, text-shadow 0.35s ease;
+    }
+
+    .aw-phone[data-tone="dark"] .aw-slide-quote {
+      color: #fffaf0;
+      text-shadow: 0 2px 16px rgba(2, 8, 28, 0.85), 0 1px 3px rgba(2, 8, 28, 0.92);
+    }
+
+    .aw-phone[data-tone="light"] .aw-slide-quote {
+      color: #1c1a4d;
+      text-shadow: 0 2px 14px rgba(255, 251, 238, 0.92), 0 1px 2px rgba(255, 251, 238, 0.96);
+    }
+
+    .aw-phone[data-slug="etkinlik"] .aw-caption-wrap {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(34px, 5.2vh, 54px));
+    }
+
+    .aw-phone[data-slug="ofis-destek"] .aw-caption-wrap {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(24px, 3.8vh, 42px));
+    }
+
+    .aw-phone[data-slug="ofis-destek"] .aw-slide-quote {
+      font-size: clamp(1.18rem, 0.98rem + 1.1vw, 1.48rem);
+      line-height: 1.24;
+      max-width: 24ch;
+    }
+
+    .aw-phone[data-slug="hastane"] .aw-caption-wrap {
+      padding-top: calc(env(safe-area-inset-top, 0px) + clamp(40px, 5.4vh, 54px));
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(30px, 4.6vh, 48px));
+    }
+
+    .aw-phone[data-slug="hastane"] .aw-slide-title {
+      font-size: clamp(1.18rem, 0.96rem + 1.15vw, 1.48rem);
+    }
+
+    .aw-phone[data-slug="site-oyun-ekibi"] .aw-caption-wrap {
+      justify-content: flex-start;
+    }
+
+    .aw-phone[data-slug="site-oyun-ekibi"] .aw-slide-quote {
+      margin: clamp(72px, 11vh, 110px) 0 0 0;
+      font-size: clamp(1.22rem, 1rem + 1.25vw, 1.56rem);
+      line-height: 1.24;
+      max-width: 22ch;
+    }
+
+    .aw-phone[data-slug="oyuncak-mucitleri"] .aw-caption-wrap {
+      justify-content: flex-start;
+    }
+
+    .aw-phone[data-slug="oyuncak-mucitleri"] .aw-slide-quote {
+      margin: clamp(120px, 17vh, 165px) 0 0 0;
+      font-size: clamp(1.06rem, 0.9rem + 0.95vw, 1.32rem);
+      line-height: 1.26;
+      max-width: 26ch;
+    }
+
+    /* ---------- Invisible Story Tap Zones (Left = Prev, Right = Next) ---------- */
+    .aw-tap-zones {
+      position: absolute;
+      inset: 64px 0 0 0;
+      z-index: 12;
+      display: grid;
+      grid-template-columns: 34% 66%;
+      touch-action: none;
+    }
+
+    .aw-tap-zones.is-disabled {
+      pointer-events: none;
+    }
+
+    .aw-zone {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    /* ---------- Quick Pause Indicator Pill ---------- */
+    .aw-paused-pill {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      z-index: 18;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(12, 20, 48, 0.82);
+      border: 1px solid rgba(255, 224, 130, 0.35);
+      color: #fff8e2;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      pointer-events: none;
+      opacity: 0;
+      backdrop-filter: blur(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .aw-phone.is-user-paused .aw-paused-pill {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* ---------- Bottom Sheet Scene Picker Drawer ---------- */
+    .aw-drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background: rgba(4, 10, 28, 0.56);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .aw-drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .aw-drawer {
+      width: 100%;
+      max-height: 78%;
+      background: #0c1b42;
+      border-top: 1px solid rgba(255, 226, 138, 0.32);
+      border-radius: 26px 26px 0 0;
+      padding: 16px 18px calc(env(safe-area-inset-bottom, 0px) + 20px);
+      color: #fff9e8;
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .aw-drawer-backdrop.is-open .aw-drawer {
+      transform: translateY(0);
+    }
+
+    .aw-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .aw-drawer-head h2 {
+      margin: 0;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffd859;
+    }
+
+    .aw-drawer-close {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff8e2;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .aw-drawer-list {
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-bottom: 4px;
+    }
+
+    .aw-scene-pill {
+      appearance: none;
+      border: 1px solid rgba(255, 232, 160, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff8e4;
+      border-radius: 14px;
+      padding: 10px 11px;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .aw-scene-pill:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .aw-scene-pill.is-current {
+      background: rgba(255, 216, 89, 0.2);
+      border-color: #ffd859;
+    }
+
+    .aw-scene-pill small {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffd859;
+      opacity: 0.9;
+    }
+
+    .aw-scene-pill strong {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    /* ---------- Desktop Prev / Next Arrows Outside Phone ---------- */
+    .aw-desk-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 226, 138, 0.28);
+      background: rgba(10, 24, 58, 0.72);
+      color: #fff8e2;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(10px);
+      transition: transform 0.16s ease, background 0.16s ease;
+      z-index: 30;
+    }
+
+    .aw-desk-nav:hover {
+      background: rgba(255, 216, 89, 0.22);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .aw-desk-nav--prev {
+      left: max(16px, calc(50% - 310px));
+    }
+
+    .aw-desk-nav--next {
+      right: max(16px, calc(50% - 310px));
+    }
+
+    @media (max-width: 680px) {
+      .aw-desk-nav {
+        display: none;
+      }
+    }
+
+    @keyframes awSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes awFloat {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(-2deg);
+      }
+
+      50% {
+        transform: translateY(-8px) rotate(2deg);
+      }
+    }
+
+    @keyframes awPulse {
+
+      0%,
+      100% {
+        opacity: 0.65;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .aw-book-content,
+      .aw-emblem,
+      .aw-book-hint {
+        animation: none;
+      }
+
+      .aw-stage-host {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <button type="button" class="aw-desk-nav aw-desk-nav--prev" id="awDeskPrev" aria-label="Önceki sahne">‹</button>
+  <button type="button" class="aw-desk-nav aw-desk-nav--next" id="awDeskNext" aria-label="Sonraki sahne">›</button>
+
+  <section class="aw-phone" id="awPhone" data-tone="dark" aria-label="Make-A-Wish Türkiye 2026 Animasyon Wrapped">
+    <!-- Active slide mount container -->
+    <main class="aw-stage-host" id="awStageHost"></main>
+
+    <!-- Story tap navigation zones -->
+    <div class="aw-tap-zones" id="awTapZones">
+      <button type="button" class="aw-zone" id="awPrevZone" aria-label="Önceki sahne"></button>
+      <button type="button" class="aw-zone" id="awNextZone" aria-label="Sonraki sahne"></button>
+    </div>
+
+    <!-- Top Instagram Story progress bars & header -->
+    <header class="aw-top">
+      <div class="aw-bars" id="awBars" aria-hidden="true"></div>
+      <div class="aw-topbar">
+        <div></div>
+        <div class="aw-top-actions">
+          <button type="button" class="aw-icon-btn" id="awPauseBtn" aria-label="Duraklat / Oynat"
+            title="Duraklat / Oynat">❚❚</button>
+          <button type="button" class="aw-icon-btn" id="awMenuBtn" aria-label="Tüm sahneler"
+            title="Tüm sahneler">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Split top title & bottom quote overlay (shown on the 10 animation slides) -->
+    <div class="aw-caption-wrap is-hidden" id="awCaptionWrap">
+      <h1 class="aw-slide-title" id="awSlideTitle"></h1>
+      <p class="aw-slide-quote" id="awSlideQuote" hidden></p>
+    </div>
+
+    <!-- Subtle pause badge -->
+    <div class="aw-paused-pill" aria-live="polite">❚❚ Duraklatıldı</div>
+
+    <!-- Slide-up scene selector drawer -->
+    <div class="aw-drawer-backdrop" id="awDrawerBackdrop" aria-hidden="true">
+      <div class="aw-drawer" role="dialog" aria-label="Tüm animasyon sahneleri">
+        <div class="aw-drawer-head">
+          <h2>★ Tüm Animasyonlar</h2>
+          <button type="button" class="aw-drawer-close" id="awDrawerClose" aria-label="Kapat">✕</button>
+        </div>
+        <div class="aw-drawer-list" id="awDrawerList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- All 10 standalone animation modules -->
+  <script src="../js/wrapped-2026/14-dilek-kasifi.js?v=2"></script>
+  <script src="../js/wrapped-2026/15-super-yildiz.js?v=1"></script>
+  <script src="../js/wrapped-2026/16-aracli-gonullu.js?v=1"></script>
+  <script src="../js/wrapped-2026/17-arama-perisi.js?v=1"></script>
+  <script src="../js/wrapped-2026/18-ofis-destek.js?v=1"></script>
+  <script src="../js/wrapped-2026/19-egitim-koordinasyon.js?v=2"></script>
+  <script src="../js/wrapped-2026/20-etkinlik.js?v=4"></script>
+  <script src="../js/wrapped-2026/21-oyuncak-mucitleri.js?v=1"></script>
+  <script src="../js/wrapped-2026/22-hastane.js?v=3"></script>
+  <script src="../js/wrapped-2026/23-site-oyun-ekibi.js?v=1"></script>
+  <script src="../js/wrapped-2026/24-fikirlerin-mimarlari.js?v=4"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------- Intro Storybook Star Flight + Colorful Crayon Stardust Trail ---------- */
+      function buildPouchStarSVG() {
+        return (
+          '<svg width="144" height="132" viewBox="0 0 180 165" aria-hidden="true">' +
+          "<defs>" +
+          '<filter id="awCrayonStar" x="-12%" y="-12%" width="124%" height="124%">' +
+          '<feTurbulence class="aw-star-boil" type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="2" result="n"/>' +
+          '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>' +
+          "</filter>" +
+          '<radialGradient id="awStarFill" cx="44%" cy="38%" r="62%">' +
+          '<stop offset="0%" stop-color="#FFE42E"/>' +
+          '<stop offset="68%" stop-color="#FFD00B"/>' +
+          '<stop offset="100%" stop-color="#F5B800"/>' +
+          "</radialGradient>" +
+          "</defs>" +
+          '<g filter="url(#awCrayonStar)">' +
+          // Plump, organic, curved 5-arm storybook star silhouette (matching reference!)
+          '<path d="M84 14 C89 14 97 44 106 54 C118 60 156 54 162 60 C166 66 138 89 135 103 C135 117 159 136 156 142 C151 149 112 142 94 134 C76 136 37 154 30 148 C25 142 46 113 44 98 C39 84 12 62 15 53 C19 45 55 58 67 52 C74 44 79 14 84 14 Z" fill="url(#awStarFill)"/>' +
+          // Soft sunny inner highlight & warm shading
+          '<path d="M82 28 C78 44 72 56 60 62" fill="none" stroke="#FFF494" stroke-width="5" stroke-linecap="round" opacity="0.65"/>' +
+          '<path d="M104 126 C120 132 138 138 148 138" fill="none" stroke="#EDA400" stroke-width="6" stroke-linecap="round" opacity="0.38"/>' +
+          // Terracotta-orange crossbody messenger strap
+          '<path d="M46 53 C57 78 81 98 112 106 L139 109 L137 116 L108 114 C74 105 49 84 39 56 Z" fill="#D94912"/>' +
+          // Rounded satchel pouch on hip + flap + button + tiny sparkles on pouch
+          '<path d="M98 99 C104 94 126 95 133 102 C137 116 131 134 116 136 C101 137 93 118 98 99 Z" fill="#C93D0D"/>' +
+          '<path d="M97 99 C106 94 126 96 133 103 C128 114 106 115 97 104 Z" fill="#E6571C"/>' +
+          '<path d="M99 104 C109 112 125 112 131 104" fill="none" stroke="#A62D08" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>' +
+          '<circle cx="115" cy="111" r="2.2" fill="#9E2706"/>' +
+          // Cute tiny colorful sparkles peeking out of the pouch
+          '<path d="M122 117 L124 121 L128 123 L124 125 L122 129 L120 125 L116 123 L120 121 Z" fill="#FFE03A"/>' +
+          '<circle cx="113" cy="121" r="2" fill="#5BC8FF"/>' +
+          '<path d="M134 104 L135.5 107 L138.5 108.5 L135.5 110 L134 113 L132.5 110 L129.5 108.5 L132.5 107 Z" fill="#46B8FF"/>' +
+          // Adorable wide-set round dark eyes, cute orange ring nose & sweet smile!
+          '<g class="aw-intro-star-eyes">' +
+          '<circle cx="67" cy="74" r="5.6" fill="#17120E"/>' +
+          '<circle cx="105" cy="80" r="5.6" fill="#17120E"/>' +
+          '<circle cx="65.4" cy="72" r="1.4" fill="#FFFFFF" opacity="0.82"/>' +
+          '<circle cx="103.4" cy="78" r="1.4" fill="#FFFFFF" opacity="0.82"/>' +
+          "</g>" +
+          '<circle cx="86" cy="76" r="5.2" fill="none" stroke="#E56312" stroke-width="2.5"/>' +
+          '<path d="M75 84 Q84 93 94 86" fill="none" stroke="#E05710" stroke-width="2.6" stroke-linecap="round"/>' +
+          "</g>" +
+          "</svg>"
+        );
+      }
+
+      function mountIntroScene(slideEl) {
+        var canvas = slideEl.querySelector("canvas");
+        var ctx = canvas.getContext("2d");
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var w = 420, h = 746;
+        var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+        function resize() {
+          var rect = slideEl.getBoundingClientRect();
+          w = Math.max(240, rect.width || 420);
+          h = Math.max(400, rect.height || 746);
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+
+        // Background twinkling stars
+        var bgStars = [];
+        for (var i = 0; i < 66; i++) {
+          bgStars.push({
+            x: Math.random(),
+            y: Math.random(),
+            r: 0.8 + Math.random() * 2.0,
+            gold: Math.random() > 0.38,
+            phase: Math.random() * Math.PI * 2,
+            spd: 1.0 + Math.random() * 2.2
+          });
+        }
+
+        var raf = null;
+        var paused = false;
+        var t = 0.6;
+        var last = performance.now();
+
+        function draw(now) {
+          var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+          last = now;
+          if (!paused && !reduced) t += dt;
+
+          ctx.clearRect(0, 0, w, h);
+          for (var i = 0; i < bgStars.length; i++) {
+            var s = bgStars[i];
+            var a = 0.22 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.spd + s.phase));
+            ctx.globalAlpha = a;
+            ctx.fillStyle = s.gold ? "#ffe074" : "#d8ecff";
+            ctx.beginPath();
+            ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+
+          raf = window.requestAnimationFrame(draw);
+        }
+
+        window.addEventListener("resize", resize);
+        raf = window.requestAnimationFrame(draw);
+
+        return {
+          pause: function () { paused = true; },
+          play: function () { paused = false; },
+          destroy: function () {
+            if (raf !== null) window.cancelAnimationFrame(raf);
+            window.removeEventListener("resize", resize);
+          }
+        };
+      }
+
+      /* ---------- 12 Slides: Intro + All 10 Animations + Finale ---------- */
+      var SLIDES = [
+        {
+          slug: "acilis",
+          shortLabel: "Açılış",
+          eyebrow: "MAKE-A-WISH TÜRKİYE · 2026",
+          title: "Açılış",
+          tone: "dark",
+          duration: 4600,
+          hasCaption: false,
+          mount: function (el) {
+            el.innerHTML =
+              '<div class="aw-book-slide">' +
+              '<canvas class="aw-book-canvas" aria-hidden="true"></canvas>' +
+              '<div class="aw-book-halftone" aria-hidden="true"></div>' +
+              '<div class="aw-book-content">' +
+              '<h1 class="aw-book-title">2026 Yılı<span>Dernek Serüvenin</span></h1>' +
+              "</div>" +
+              "</div>";
+            return mountIntroScene(el.querySelector(".aw-book-slide"));
+          }
+        },
+        {
+          slug: "dilek-kasifi",
+          shortLabel: "Dilek Kaşifi",
+          eyebrow: "01 / 10 · DİLEK ALIMI",
+          title: "Dilek Kaşifi",
+          quote: "Hocam biz de birileriyiz yani, biz de kendi çapımızda birileriyiz.",
+          desc: "İzci gömleği, kırmızı fuları ve dilek sepetiyle yeni hayallerin izinde.",
+          tone: "light",
+          frame: "wide-dk",
+          duration: 5800,
+          hasCaption: true,
+          mount: function (el) {
+            return DilekKasifi.mount(el, { scene: true, cycle: 1 });
+          }
+        },
+        {
+          slug: "dilek-perisi",
+          shortLabel: "Dilek Perisi",
+          eyebrow: "02 / 10 · DİLEK GERÇEKLEŞTİRME",
+          title: "Dilek Perisi",
+          quote: "İmkansızı başarırım mucize biraz zaman alır.",
+          desc: "Pelerini rüzgârda dalgalanırken ardında yıldız tozları bırakarak dileklere kanat takar.",
+          tone: "dark",
+          frame: "wide-sy",
+          duration: 5800,
+          hasCaption: true,
+          mount: function (el) {
+            return SuperYildiz.mount(el, { theme: "night", speed: 1 });
+          }
+        },
+        {
+          slug: "etkinlik",
+          shortLabel: "Etkinlik",
+          eyebrow: "03 / 10 · ETKİNLİKLER",
+          title: "Etkinlik",
+          quote: "Hadi be abla, kalk kız. Oynayalım azcık.",
+          desc: "Fener ışığında, masal kahramanlarıyla el ele büyüyen kocaman bir şenlik.",
+          tone: "light",
+          duration: 6200,
+          hasCaption: true,
+          mount: function (el) {
+            return EtkinlikAnimasyon.mount(el, { speed: 1 });
+          }
+        },
+        {
+          slug: "arama-perisi",
+          shortLabel: "Arama Perisi",
+          eyebrow: "04 / 10 · AİLE ARAMASI",
+          title: "Arama Perisi",
+          quote: "Telefonun başında dilek ailesi arıyorum.",
+          desc: "Telefonun ucundan dökülen sıcacık bir ses ve ilk umut kıvılcımı.",
+          tone: "dark",
+          duration: 5800,
+          hasCaption: true,
+          mount: function (el) {
+            return AramaPerisi.mount(el, { theme: "night", speed: 1 });
+          }
+        },
+        {
+          slug: "hastane",
+          shortLabel: "Hastane",
+          eyebrow: "05 / 10 · HASTANE & KONUK EVİ",
+          title: "Hastane ve Konuk Evi Ziyareti",
+          quote: "Hocam önemli. Notumu aldım.",
+          desc: "Odalara neşe, boya kalemlerine hayal gücü, yüzlere kocaman gülümsemeler taşır.",
+          tone: "light",
+          duration: 5800,
+          hasCaption: true,
+          mount: function (el) {
+            return HastaneAnimasyon.mount(el, { speed: 1 });
+          }
+        },
+        {
+          slug: "egitim-koordinasyon",
+          shortLabel: "Eğitim Koordinasyon",
+          eyebrow: "06 / 10 · EĞİTİM KOORDİNASYON",
+          title: "Eğitim Koordinasyon",
+          quote: "Bakın burası dilekte çıkar, mutlaka not alın.",
+          desc: "Her yeni gönüllüye bilgiyi, heyecanı ve Make-A-Wish ruhunu aktaran rehberler.",
+          tone: "light",
+          duration: 5800,
+          hasCaption: true,
+          mount: function (el) {
+            return EgitimKoordinasyon.mount(el, { speed: 1 });
+          }
+        },
+        {
+          slug: "aracli-gonullu",
+          shortLabel: "Araçlı Gönüllü",
+          eyebrow: "07 / 10 · ARAÇ DESTEĞİ",
+          title: "Araçlı Gönüllü",
+          quote: "Huhuu açılın yoldan Ferhunde geliyor. Süper bi'şey bu ya!",
+          desc: "Dilekleri şehrin bir ucundan diğerine ulaştıran uçan mavi Vosvos!",
+          tone: "dark",
+          frame: "wide-ag",
+          duration: 5800,
+          hasCaption: true,
+          mount: function (el) {
+            return AracliGonullu.mount(el, { theme: "night", speed: 1, autoplay: true });
+          }
+        },
+        {
+          slug: "ofis-destek",
+          shortLabel: "Ofis Destek",
+          eyebrow: "08 / 10 · OFİS DESTEK",
+          title: "Ofis Destek",
+          quote: "Çalışıyorum, işlerim çok yoğun. Paketlemeye devam, hayata devam.",
+          desc: "Kucak dolusu sürpriz kolisiyle perde arkasındaki görünmez kahramanlar.",
+          tone: "light",
+          duration: 5800,
+          hasCaption: true,
+          mount: function (el) {
+            return OfisDestek.mount(el, { scene: true, cycle: 1.05 });
+          }
+        },
+        {
+          slug: "oyuncak-mucitleri",
+          shortLabel: "Oyuncak Mucitleri",
+          eyebrow: "09 / 10 · OYUNCAK MUCİTLERİ",
+          title: "Oyuncak Mucitleri",
+          quote: "Önemli olan benzemesi değil, önemli olan benim tasarımım. İlginç gibi gözükebilir, ama herkesin farklı bi tasarımı vardır.",
+          desc: "İlmek ilmek sevgiyle dikilen, çocukların kalbine dokunan el yapımı dostlar.",
+          tone: "light",
+          duration: 5800,
+          hasCaption: true,
+          mount: function (el) {
+            return OyuncakMucitleri.mount(el, { speed: 1 });
+          }
+        },
+        {
+          slug: "site-oyun-ekibi",
+          shortLabel: "Site Oyun Ekibi",
+          eyebrow: "10 / 10 · SİTE OYUN EKİBİ",
+          title: "Site Oyun Ekibi",
+          quote: "Bu gönüllü var ya bu alemin oyuncusu falan değil. Bu gönüllü oyunu icat eden gönüllü.",
+          desc: "Dijital dünyada çocuklara oyun, neşe ve keşif dolu sahneler kuran ekip.",
+          tone: "light",
+          duration: 6800,
+          hasCaption: true,
+          mount: function (el) {
+            return SiteOyunEkibiAnimasyon.mount(el, { speed: 1 });
+          }
+        },
+        {
+          slug: "tesekkurler",
+          shortLabel: "Nurcan, Erhan, Fatma Nur & Özlem",
+          title: "Nurcan, Erhan, Fatma Nur & Özlem",
+          tone: "dark",
+          duration: 0, // stays open on finale so visitors can admire & replay
+          hasCaption: false,
+          mount: function (el, helpers) {
+            var stageBox = document.createElement("div");
+            stageBox.style.cssText = "position:absolute;inset:0;";
+            el.appendChild(stageBox);
+
+            var fmApi = FikirlerinMimarlariAnimasyon.mount(stageBox, { speed: 1 });
+
+            var overlay = document.createElement("div");
+            overlay.className = "aw-finale-overlay";
+            overlay.innerHTML =
+              '<span class="aw-finale-chip">BU DÜNYANIN MİMARLARI</span>' +
+              '<h1 class="aw-finale-title">Nurcan, Erhan, Fatma Nur &amp; Özlem</h1>' +
+              '<p class="aw-finale-sub">Fikirleriyle ve emeğiyle hayat veren ekibimiz ✦</p>' +
+              '<div class="aw-finale-row">' +
+              '<button type="button" class="aw-cta aw-cta--gold" id="awReplayBtn">↻ Baştan İzle</button>' +
+              '<button type="button" class="aw-cta aw-cta--ghost" id="awBrowseBtn">☰ Sahneler</button>' +
+              "</div>";
+            el.appendChild(overlay);
+
+            overlay.querySelector("#awReplayBtn").addEventListener("click", function (e) {
+              e.stopPropagation();
+              helpers.goTo(0);
+            });
+            overlay.querySelector("#awBrowseBtn").addEventListener("click", function (e) {
+              e.stopPropagation();
+              helpers.openDrawer();
+            });
+
+            return fmApi;
+          }
+        }
+      ];
+
+      /* ---------- DOM Refs ---------- */
+      var phoneEl = document.getElementById("awPhone");
+      var hostEl = document.getElementById("awStageHost");
+      var barsEl = document.getElementById("awBars");
+      var tapZonesEl = document.getElementById("awTapZones");
+      var prevZone = document.getElementById("awPrevZone");
+      var nextZone = document.getElementById("awNextZone");
+      var deskPrev = document.getElementById("awDeskPrev");
+      var deskNext = document.getElementById("awDeskNext");
+      var pauseBtn = document.getElementById("awPauseBtn");
+      var menuBtn = document.getElementById("awMenuBtn");
+      var captionWrap = document.getElementById("awCaptionWrap");
+      var slideTitle = document.getElementById("awSlideTitle");
+      var slideQuote = document.getElementById("awSlideQuote");
+      var drawerBackdrop = document.getElementById("awDrawerBackdrop");
+      var drawerClose = document.getElementById("awDrawerClose");
+      var drawerList = document.getElementById("awDrawerList");
+
+      /* ---------- Build Progress Bars & Drawer List ---------- */
+      var barFills = [];
+      SLIDES.forEach(function (slide, idx) {
+        var bar = document.createElement("div");
+        bar.className = "aw-bar";
+        var fill = document.createElement("div");
+        fill.className = "aw-bar-fill";
+        bar.appendChild(fill);
+        barsEl.appendChild(bar);
+        barFills.push(fill);
+
+        var pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "aw-scene-pill";
+        pill.setAttribute("data-idx", String(idx));
+        var badge = idx === 0
+          ? "GİRİŞ"
+          : (idx === SLIDES.length - 1
+            ? "FİNAL"
+            : "SAHNE " + (idx < 10 ? "0" + idx : idx));
+        pill.innerHTML = "<small>" + badge + "</small><strong>" + slide.shortLabel + "</strong>";
+        pill.addEventListener("click", function () {
+          closeDrawer();
+          goTo(idx);
+        });
+        drawerList.appendChild(pill);
+      });
+
+      /* ---------- Story Engine State ---------- */
+      var currentIdx = -1;
+      var activeApi = null;
+      var elapsedMs = 0;
+      var userPaused = false;
+      var drawerOpen = false;
+      var holdPaused = false;
+      var isTransitioning = false;
+      var lastTick = performance.now();
+      var switchToken = 0;
+
+      function isEffectivelyPaused() {
+        return userPaused || drawerOpen || holdPaused;
+      }
+
+      function syncActivePause() {
+        var p = isEffectivelyPaused();
+        if (activeApi) {
+          if (p && typeof activeApi.pause === "function") activeApi.pause();
+          else if (!p && typeof activeApi.play === "function") activeApi.play();
+        }
+        pauseBtn.textContent = userPaused ? "▶" : "❚❚";
+        phoneEl.classList.toggle("is-user-paused", userPaused && !drawerOpen);
+      }
+
+      function updateProgressUI() {
+        var slide = SLIDES[currentIdx];
+        for (var i = 0; i < barFills.length; i++) {
+          if (i < currentIdx) {
+            barFills[i].style.width = "100%";
+          } else if (i > currentIdx) {
+            barFills[i].style.width = "0%";
+          } else {
+            var pct = slide && slide.duration > 0 ? Math.min(100, (elapsedMs / slide.duration) * 100) : 100;
+            barFills[i].style.width = pct.toFixed(2) + "%";
+          }
+        }
+      }
+
+      function updateDrawerHighlight() {
+        var pills = drawerList.querySelectorAll(".aw-scene-pill");
+        for (var i = 0; i < pills.length; i++) {
+          pills[i].classList.toggle("is-current", i === currentIdx);
+        }
+      }
+
+      function goTo(index) {
+        var target = Math.max(0, Math.min(SLIDES.length - 1, index));
+        var token = ++switchToken;
+        isTransitioning = true;
+
+        hostEl.classList.add("is-fading");
+
+        window.setTimeout(function () {
+          if (token !== switchToken) return;
+
+          if (activeApi && typeof activeApi.destroy === "function") {
+            try { activeApi.destroy(); } catch (err) { /* safe cleanup */ }
+          }
+          activeApi = null;
+          hostEl.innerHTML = "";
+
+          currentIdx = target;
+          elapsedMs = 0;
+          isTransitioning = false;
+          var slide = SLIDES[currentIdx];
+
+          phoneEl.setAttribute("data-tone", slide.tone || "dark");
+          phoneEl.setAttribute("data-slug", slide.slug || "");
+          if (slide.frame) hostEl.setAttribute("data-frame", slide.frame);
+          else hostEl.removeAttribute("data-frame");
+
+          // Disable tap zones on Outro so CTA buttons are directly clickable
+          tapZonesEl.classList.toggle("is-disabled", currentIdx === SLIDES.length - 1);
+
+          // Show split top title + bottom quote on animation slides when hasCaption is true
+          var showCaption = Boolean(slide.hasCaption && (slide.title || slide.quote));
+          if (showCaption) {
+            slideTitle.textContent = slide.title || "";
+            slideTitle.hidden = !slide.title;
+            slideQuote.textContent = slide.quote || "";
+            slideQuote.hidden = !slide.quote;
+          } else {
+            captionWrap.classList.add("is-hidden");
+            slideTitle.textContent = "";
+            slideTitle.hidden = true;
+            slideQuote.textContent = "";
+            slideQuote.hidden = true;
+          }
+
+          // Mount active animation
+          activeApi = slide.mount(hostEl, {
+            goTo: goTo,
+            openDrawer: openDrawer
+          });
+
+          syncActivePause();
+          updateProgressUI();
+          updateDrawerHighlight();
+
+          // Reveal with smooth fade-in
+          window.requestAnimationFrame(function () {
+            if (token === switchToken) {
+              hostEl.classList.remove("is-fading");
+              if (showCaption) captionWrap.classList.remove("is-hidden");
+            }
+          });
+        }, currentIdx === -1 ? 0 : 170);
+      }
+
+      function nextSlide() {
+        if (currentIdx < SLIDES.length - 1) goTo(currentIdx + 1);
+      }
+
+      function prevSlide() {
+        if (elapsedMs > 1200 && currentIdx > 0 && currentIdx < SLIDES.length - 1) {
+          elapsedMs = 0;
+          updateProgressUI();
+        } else if (currentIdx > 0) {
+          goTo(currentIdx - 1);
+        }
+      }
+
+      function openDrawer() {
+        drawerOpen = true;
+        drawerBackdrop.classList.add("is-open");
+        drawerBackdrop.setAttribute("aria-hidden", "false");
+        syncActivePause();
+      }
+
+      function closeDrawer() {
+        drawerOpen = false;
+        drawerBackdrop.classList.remove("is-open");
+        drawerBackdrop.setAttribute("aria-hidden", "true");
+        syncActivePause();
+      }
+
+      /* ---------- Story Auto-Advance Clock ---------- */
+      function storyLoop(now) {
+        var dt = Math.min(100, Math.max(0, now - lastTick));
+        lastTick = now;
+
+        if (currentIdx >= 0 && !isEffectivelyPaused() && !isTransitioning) {
+          var slide = SLIDES[currentIdx];
+          if (slide.duration > 0) {
+            elapsedMs += dt;
+            if (elapsedMs >= slide.duration) {
+              elapsedMs = slide.duration;
+              updateProgressUI();
+              if (currentIdx < SLIDES.length - 1) {
+                goTo(currentIdx + 1);
+              }
+            } else {
+              updateProgressUI();
+            }
+          }
+        }
+        window.requestAnimationFrame(storyLoop);
+      }
+      window.requestAnimationFrame(storyLoop);
+
+      /* ---------- Controls, Touch Swipe & Press-and-Hold ---------- */
+      function blockNativeCallout(e) {
+        e.preventDefault();
+      }
+      phoneEl.addEventListener("contextmenu", blockNativeCallout);
+      phoneEl.addEventListener("selectstart", blockNativeCallout);
+      phoneEl.addEventListener("dragstart", blockNativeCallout);
+
+      var pressTimer = null;
+      var didLongPress = false;
+      var pointerActive = false;
+      var touchStartX = 0;
+      var touchStartY = 0;
+
+      function startHold() {
+        didLongPress = false;
+        clearTimeout(pressTimer);
+        pressTimer = window.setTimeout(function () {
+          didLongPress = true;
+          holdPaused = true;
+          syncActivePause();
+        }, 220);
+      }
+
+      function endHold() {
+        clearTimeout(pressTimer);
+        if (holdPaused) {
+          holdPaused = false;
+          syncActivePause();
+        }
+      }
+
+      tapZonesEl.addEventListener("touchstart", function (e) {
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+
+      tapZonesEl.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        pointerActive = true;
+        touchStartX = e.clientX;
+        touchStartY = e.clientY;
+        startHold();
+      });
+
+      tapZonesEl.addEventListener("pointermove", function (e) {
+        if (!pointerActive) return;
+        if (Math.hypot(e.clientX - touchStartX, e.clientY - touchStartY) > 12) {
+          clearTimeout(pressTimer);
+        }
+      });
+
+      tapZonesEl.addEventListener("pointerup", function (e) {
+        if (!pointerActive) return;
+        pointerActive = false;
+        var wasHold = didLongPress;
+        endHold();
+        if (wasHold) return;
+        var dx = e.clientX - touchStartX;
+        var dy = e.clientY - touchStartY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) nextSlide();
+          else prevSlide();
+          return;
+        }
+        var targetEl = e.target;
+        if (targetEl && targetEl.closest && targetEl.closest("#awPrevZone")) prevSlide();
+        else if (targetEl && targetEl.closest && targetEl.closest("#awNextZone")) nextSlide();
+      });
+
+      tapZonesEl.addEventListener("pointercancel", function () {
+        pointerActive = false;
+        endHold();
+      });
+      tapZonesEl.addEventListener("pointerleave", function () {
+        pointerActive = false;
+        endHold();
+      });
+
+      prevZone.addEventListener("click", function (e) {
+        if (e.detail !== 0) return;
+        prevSlide();
+      });
+
+      nextZone.addEventListener("click", function (e) {
+        if (e.detail !== 0) return;
+        nextSlide();
+      });
+
+      deskPrev.addEventListener("click", prevSlide);
+      deskNext.addEventListener("click", nextSlide);
+
+      pauseBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        userPaused = !userPaused;
+        syncActivePause();
+      });
+
+      menuBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (drawerOpen) closeDrawer();
+        else openDrawer();
+      });
+
+      drawerClose.addEventListener("click", closeDrawer);
+      drawerBackdrop.addEventListener("click", function (e) {
+        if (e.target === drawerBackdrop) closeDrawer();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.code === "Escape" && drawerOpen) {
+          closeDrawer();
+          return;
+        }
+        if (drawerOpen) return;
+        if (e.code === "ArrowRight") { e.preventDefault(); nextSlide(); }
+        else if (e.code === "ArrowLeft") { e.preventDefault(); prevSlide(); }
+        else if (e.code === "Space") {
+          e.preventDefault();
+          userPaused = !userPaused;
+          syncActivePause();
+        }
+      });
+
+      /* ---------- Initial Slide (supports ?slide=1..12 or ?scene=slug) ---------- */
+      var qs = new URLSearchParams(window.location.search || "");
+      var startIdx = 0;
+      var qScene = (qs.get("scene") || "").toLowerCase();
+      if (qScene) {
+        for (var s = 0; s < SLIDES.length; s++) {
+          if (SLIDES[s].slug === qScene) { startIdx = s; break; }
+        }
+      } else if (qs.get("slide")) {
+        var parsed = parseInt(qs.get("slide"), 10);
+        if (!isNaN(parsed) && parsed >= 1 && parsed <= SLIDES.length) {
+          startIdx = parsed - 1;
+        }
+      }
+
+      goTo(startIdx);
+    })();
+  </script>
+</body>
+
+</html>
