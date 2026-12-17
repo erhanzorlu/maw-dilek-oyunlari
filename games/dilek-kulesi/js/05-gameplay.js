@@ -187,15 +187,29 @@ function spawnParticles(x, y, count, colors, speedRange = [40, 180], sizeRange =
 }
 
 function addFloatingText(text, x, y, color = '#FFD700', scale = 1.0, isMega = false) {
+    // Keep at most 2 floating texts active so the character is never blocked
+    while (floatingTexts.length >= 2) {
+        const dropIdx = floatingTexts.findIndex((ft) => !ft.isMega);
+        floatingTexts.splice(dropIdx >= 0 ? dropIdx : 0, 1);
+    }
+
+    // Spawn cleanly above the character and avoid overlapping existing text
+    let spawnY = y - 22;
+    for (let i = 0; i < floatingTexts.length; i++) {
+        if (Math.abs(floatingTexts[i].y - spawnY) < 26) {
+            spawnY = floatingTexts[i].y - 28;
+        }
+    }
+
     floatingTexts.push({
         text: text,
-        x: Math.max(90, Math.min(V_WIDTH - 90, x)),
-        y: y,
-        vy: isMega ? -75 : -60,
+        x: Math.max(84, Math.min(V_WIDTH - 84, x)),
+        y: spawnY,
+        vy: isMega ? -88 : -78,
         color: color,
-        scale: scale,
-        life: isMega ? 1.6 : 1.35,
-        maxLife: isMega ? 1.6 : 1.35,
+        scale: Math.min(scale, 1.1),
+        life: isMega ? 1.05 : 0.78,
+        maxLife: isMega ? 1.05 : 0.78,
         isMega: isMega,
         seed: Math.random() * 10
     });
@@ -670,7 +684,7 @@ function updateGame(dt) {
                         comboTimer = COMBO_MAX_TIME; // Refills combo timer!
                         updateComboUI();
                     }
-                    addFloatingText("★ DİLEK YILDIZI +250", p.item.x, p.item.y - 12, "#FFD700", 1.0);
+                    addFloatingText("★ +250", p.item.x, p.item.y - 12, "#FFD700", 0.92);
                     spawnParticles(p.item.x, p.item.y, 16, ['#FFD700', '#FFF7B2', '#41B6E6'], [50, 170], [3, 6]);
                     fx.onCollect('WISH_STAR');
                 } else if (p.item.type === 'ROCKET') {
@@ -881,7 +895,7 @@ function handleLandingOnFloor(platform) {
         sfx.playStarCollect();
         spawnImpactRing(player.x, platform.y, 1.4, 0.5, '#FDE047', 48, 0.34);
         spawnParticles(player.x, platform.y, 16, ['#FDE047', '#F472B6', '#FFFFFF'], [70, 210], [3, 6.5]);
-        addFloatingText('⚡ SÜPER YAY!', player.x, platform.y - 26, '#FDE047', 1.15, true);
+        addFloatingText('⚡ YAY!', player.x, platform.y - 26, '#FDE047', 1.0, false);
     }
     const landedFloor = platform.floor;
     const floorDiff = landedFloor - player.lastGroundedFloor;

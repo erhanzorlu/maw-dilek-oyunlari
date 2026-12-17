@@ -1776,14 +1776,14 @@ async function createRenderer(canvasEl, wrapper) {
         for (let i = 0; i < floatingTexts.length; i++) {
             const ft = floatingTexts[i];
             if (!ft.view) {
-                const fontSize = ft.isMega ? Math.round(18 * ft.scale) : Math.round(15 * ft.scale);
+                const fontSize = ft.isMega ? Math.round(15 * ft.scale) : Math.round(12.5 * ft.scale);
                 ft.view = makeText(ft.text, {
                     fontFamily: 'Fredoka, Nunito, sans-serif',
                     fontWeight: '700',
                     fontSize: fontSize,
                     fill: ft.color,
-                    stroke: { color: 0x001845, width: ft.isMega ? 5 : 4, join: 'round' },
-                    dropShadow: { color: 0x000000, alpha: 0.55, blur: 4, distance: 2.5, angle: Math.PI / 2 }
+                    stroke: { color: 0x001845, width: ft.isMega ? 3.5 : 3, join: 'round' },
+                    dropShadow: { color: 0x000000, alpha: 0.45, blur: 3, distance: 2, angle: Math.PI / 2 }
                 });
                 textLayer.addChild(ft.view);
                 activeTextViews.add(ft.view);

@@ -96,12 +96,12 @@ function defeatEnemy(e, viaRocket = false) {
         [3, 6.5]
     );
     addFloatingText(
-        viaRocket ? `🚀 +${pts}` : (isMeteor ? `☄️ GÖKTAŞI YENİLDİ! +${pts}` : `⚡ BULUT YENİLDİ! +${pts}`),
+        viaRocket ? `🚀 +${pts}` : (isMeteor ? `☄️ +${pts}` : `⚡ +${pts}`),
         e.x,
         e.y - 24,
         isMeteor ? '#FDBA74' : '#FDE047',
-        1.12,
-        true
+        1.0,
+        false
     );
 }
 
